@@ -75,20 +75,20 @@ export const ExamPrepHomeSection: React.FC<ExamPrepHomeSectionProps> = ({
         </div>
 
         {/* Main Kind Tabs: Government Jobs | College Entrance */}
-        <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 p-1">
+        <div className="flex flex-wrap sm:inline-flex w-full sm:w-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 p-1 gap-1">
           <button
             type="button"
             onClick={() => {
               setKind('government');
               setShowAll(!compact);
             }}
-            className={`inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer ${
+            className={`flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 min-h-[38px] px-2.5 sm:px-3.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer ${
               kind === 'government'
                 ? 'bg-blue-900 text-white shadow-xs'
                 : 'text-slate-700 dark:text-slate-200 hover:text-blue-900'
             }`}
           >
-            <BookOpen className="w-4 h-4" />
+            <BookOpen className="w-4 h-4 shrink-0" />
             Government Jobs ({govCount})
           </button>
           <button
@@ -97,13 +97,13 @@ export const ExamPrepHomeSection: React.FC<ExamPrepHomeSectionProps> = ({
               setKind('entrance');
               setShowAll(true);
             }}
-            className={`inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer ${
+            className={`flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 min-h-[38px] px-2.5 sm:px-3.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer ${
               kind === 'entrance'
                 ? 'bg-blue-900 text-white shadow-xs'
                 : 'text-slate-700 dark:text-slate-200 hover:text-blue-900'
             }`}
           >
-            <GraduationCap className="w-4 h-4" />
+            <GraduationCap className="w-4 h-4 shrink-0" />
             College Entrance ({entranceCount})
           </button>
         </div>

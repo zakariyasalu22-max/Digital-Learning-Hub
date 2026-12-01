@@ -242,166 +242,202 @@ export const NetworkTab: React.FC = () => {
   };
 
   const handleToggleLike = async (post: NetworkPostDoc) => {
-    const isLiked = likedPostIds.has(post.postId);
-    const now = new Date().toISOString();
-    const batch = writeBatch(db);
-    const likeRef = doc(db, 'posts', post.postId, 'likes', user.uid);
-    const postRef = doc(db, 'posts', post.postId);
+    try {
+      const isLiked = likedPostIds.has(post.postId);
+      const now = new Date().toISOString();
+      const batch = writeBatch(db);
+      const likeRef = doc(db, 'posts', post.postId, 'likes', user.uid);
+      const postRef = doc(db, 'posts', post.postId);
 
-    if (isLiked) {
-      batch.delete(likeRef);
-      batch.update(postRef, {
-        likeCount: Math.max(0, post.likeCount - 1),
-        updatedAt: now,
+      if (isLiked) {
+        batch.delete(likeRef);
+        batch.update(postRef, {
+          likeCount: Math.max(0, post.likeCount - 1),
+          updatedAt: now,
+        });
+      } else {
+        batch.set(likeRef, { uid: user.uid, createdAt: now });
+        batch.update(postRef, {
+          likeCount: post.likeCount + 1,
+          updatedAt: now,
+        });
+      }
+
+      await batch.commit();
+      setLikedPostIds((prev) => {
+        const next = new Set(prev);
+        if (isLiked) next.delete(post.postId);
+        else next.add(post.postId);
+        return next;
       });
-    } else {
-      batch.set(likeRef, { uid: user.uid, createdAt: now });
-      batch.update(postRef, {
-        likeCount: post.likeCount + 1,
-        updatedAt: now,
-      });
+      setPosts((prev) =>
+        prev.map((p) =>
+          p.postId === post.postId
+            ? { ...p, likeCount: isLiked ? Math.max(0, p.likeCount - 1) : p.likeCount + 1 }
+            : p
+        )
+      );
+    } catch (err) {
+      setStatusMsg(err instanceof Error ? err.message : 'Could not update reaction.');
     }
-
-    await batch.commit();
-    setLikedPostIds((prev) => {
-      const next = new Set(prev);
-      if (isLiked) next.delete(post.postId);
-      else next.add(post.postId);
-      return next;
-    });
-    setPosts((prev) =>
-      prev.map((p) =>
-        p.postId === post.postId
-          ? { ...p, likeCount: isLiked ? Math.max(0, p.likeCount - 1) : p.likeCount + 1 }
-          : p
-      )
-    );
   };
 
   const loadComments = async (postId: string) => {
-    const snap = await getDocs(
-      query(collection(db, 'posts', postId, 'comments'), orderBy('createdAt', 'asc'))
-    );
-    setCommentsByPost((prev) => ({
-      ...prev,
-      [postId]: snap.docs.map((d) => d.data() as PostCommentDoc),
-    }));
+    try {
+      const snap = await getDocs(
+        query(collection(db, 'posts', postId, 'comments'), orderBy('createdAt', 'asc'))
+      );
+      setCommentsByPost((prev) => ({
+        ...prev,
+        [postId]: snap.docs.map((d) => d.data() as PostCommentDoc),
+      }));
+    } catch (err) {
+      setStatusMsg(err instanceof Error ? err.message : 'Could not load comments.');
+    }
   };
 
   const handleAddComment = async (post: NetworkPostDoc) => {
     const text = (commentInputs[post.postId] || '').trim();
     if (!text) return;
-    const now = new Date().toISOString();
-    const commentId = `c_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-    const commentDoc: PostCommentDoc = {
-      commentId,
-      authorUid: user.uid,
-      authorName: account.fullName,
-      text: text.slice(0, 500),
-      createdAt: now,
-    };
-    const batch = writeBatch(db);
-    batch.set(doc(db, 'posts', post.postId, 'comments', commentId), commentDoc);
-    batch.update(doc(db, 'posts', post.postId), {
-      commentCount: post.commentCount + 1,
-      updatedAt: now,
-    });
-    await batch.commit();
+    try {
+      const now = new Date().toISOString();
+      const commentId = `c_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const commentDoc: PostCommentDoc = {
+        commentId,
+        authorUid: user.uid,
+        authorName: account.fullName,
+        text: text.slice(0, 500),
+        createdAt: now,
+      };
+      const batch = writeBatch(db);
+      batch.set(doc(db, 'posts', post.postId, 'comments', commentId), commentDoc);
+      batch.update(doc(db, 'posts', post.postId), {
+        commentCount: post.commentCount + 1,
+        updatedAt: now,
+      });
+      await batch.commit();
 
-    setCommentInputs((prev) => ({ ...prev, [post.postId]: '' }));
-    setCommentsByPost((prev) => ({
-      ...prev,
-      [post.postId]: [...(prev[post.postId] || []), commentDoc],
-    }));
-    setPosts((prev) =>
-      prev.map((p) => (p.postId === post.postId ? { ...p, commentCount: p.commentCount + 1 } : p))
-    );
+      setCommentInputs((prev) => ({ ...prev, [post.postId]: '' }));
+      setCommentsByPost((prev) => ({
+        ...prev,
+        [post.postId]: [...(prev[post.postId] || []), commentDoc],
+      }));
+      setPosts((prev) =>
+        prev.map((p) => (p.postId === post.postId ? { ...p, commentCount: p.commentCount + 1 } : p))
+      );
+    } catch (err) {
+      setStatusMsg(err instanceof Error ? err.message : 'Could not post comment.');
+    }
   };
 
   const handleConnect = async (targetUid: string) => {
-    const sorted = [user.uid, targetUid].sort();
-    const connId = `${sorted[0]}_${sorted[1]}`;
-    const now = new Date().toISOString();
-    const connDoc: ConnectionDoc = {
-      connId,
-      userA: sorted[0],
-      userB: sorted[1],
-      requesterUid: user.uid,
-      status: 'pending',
-      createdAt: now,
-      updatedAt: now,
-    };
-    await setDoc(doc(db, 'connections', connId), connDoc);
-    const notifId = `n_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-    await setDoc(doc(db, 'notifications', notifId), {
-      notifId,
-      recipientUid: targetUid,
-      actorUid: user.uid,
-      type: 'connection_request',
-      title: 'New Connection Request',
-      body: `${account.fullName} wants to connect with you.`,
-      read: false,
-      createdAt: now,
-    }).catch(() => {});
-    setConnections((prev) => [...prev.filter((c) => c.connId !== connId), connDoc]);
-    setStatusMsg('Connection request sent!');
+    try {
+      const sorted = [user.uid, targetUid].sort();
+      const connId = `${sorted[0]}_${sorted[1]}`;
+      const now = new Date().toISOString();
+      const connDoc: ConnectionDoc = {
+        connId,
+        userA: sorted[0],
+        userB: sorted[1],
+        requesterUid: user.uid,
+        status: 'pending',
+        createdAt: now,
+        updatedAt: now,
+      };
+      await setDoc(doc(db, 'connections', connId), connDoc);
+      const notifId = `n_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      await setDoc(doc(db, 'notifications', notifId), {
+        notifId,
+        recipientUid: targetUid,
+        actorUid: user.uid,
+        type: 'connection_request',
+        title: 'New Connection Request',
+        body: `${account.fullName} wants to connect with you.`,
+        read: false,
+        createdAt: now,
+      }).catch(() => {});
+      setConnections((prev) => [...prev.filter((c) => c.connId !== connId), connDoc]);
+      setStatusMsg('Connection request sent!');
+    } catch (err) {
+      setStatusMsg(err instanceof Error ? err.message : 'Could not send connection request.');
+    }
   };
 
   const handleRespondConn = async (conn: ConnectionDoc, status: 'accepted' | 'rejected') => {
-    const now = new Date().toISOString();
-    await updateDoc(doc(db, 'connections', conn.connId), { status, updatedAt: now });
-    setConnections((prev) =>
-      prev.map((c) => (c.connId === conn.connId ? { ...c, status } : c))
-    );
+    try {
+      const now = new Date().toISOString();
+      await updateDoc(doc(db, 'connections', conn.connId), { status, updatedAt: now });
+      setConnections((prev) =>
+        prev.map((c) => (c.connId === conn.connId ? { ...c, status } : c))
+      );
+    } catch (err) {
+      setStatusMsg(err instanceof Error ? err.message : 'Could not respond to connection request.');
+    }
   };
 
   const handleDisconnectConn = async (conn: ConnectionDoc) => {
-    await deleteDoc(doc(db, 'connections', conn.connId));
-    setConnections((prev) => prev.filter((c) => c.connId !== conn.connId));
-    if (activeConn?.connId === conn.connId) setActiveConn(null);
-    setStatusMsg('Disconnected.');
+    try {
+      await deleteDoc(doc(db, 'connections', conn.connId));
+      setConnections((prev) => prev.filter((c) => c.connId !== conn.connId));
+      if (activeConn?.connId === conn.connId) setActiveConn(null);
+      setStatusMsg('Disconnected.');
+    } catch (err) {
+      setStatusMsg(err instanceof Error ? err.message : 'Could not disconnect.');
+    }
   };
 
   const handleBlockUser = async (targetUid: string) => {
-    const blockId = `${user.uid}_${targetUid}`;
-    await setDoc(doc(db, 'userBlocks', blockId), {
-      blockerUid: user.uid,
-      blockedUid: targetUid,
-      createdAt: new Date().toISOString(),
-    });
-    setBlockedUids((prev) => new Set(prev).add(targetUid));
-    setStatusMsg('User blocked.');
+    try {
+      const blockId = `${user.uid}_${targetUid}`;
+      await setDoc(doc(db, 'userBlocks', blockId), {
+        blockerUid: user.uid,
+        blockedUid: targetUid,
+        createdAt: new Date().toISOString(),
+      });
+      setBlockedUids((prev) => new Set(prev).add(targetUid));
+      setStatusMsg('User blocked.');
+    } catch (err) {
+      setStatusMsg(err instanceof Error ? err.message : 'Could not block user.');
+    }
   };
 
   const handleReportTarget = async (targetType: 'post' | 'profile', targetId: string) => {
-    const reportId = `rep_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-    await setDoc(doc(db, 'safetyReports', reportId), {
-      reportId,
-      reporterUid: user.uid,
-      targetType,
-      targetId,
-      reason: 'Reported by community member for safety review',
-      status: 'pending',
-      createdAt: new Date().toISOString(),
-    });
-    setStatusMsg('Reported for Admin review.');
+    try {
+      const reportId = `rep_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      await setDoc(doc(db, 'safetyReports', reportId), {
+        reportId,
+        reporterUid: user.uid,
+        targetType,
+        targetId,
+        reason: 'Reported by community member for safety review',
+        status: 'pending',
+        createdAt: new Date().toISOString(),
+      });
+      setStatusMsg('Reported for Admin review.');
+    } catch (err) {
+      setStatusMsg(err instanceof Error ? err.message : 'Could not send report.');
+    }
   };
 
   const handleSendChat = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!activeConn || !chatInput.trim()) return;
-    const recipientUid = activeConn.userA === user.uid ? activeConn.userB : activeConn.userA;
-    const msgId = `m_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-    const msgDoc: ChatMessageDoc = {
-      msgId,
-      senderUid: user.uid,
-      senderName: account.fullName,
-      recipientUid,
-      text: chatInput.trim().slice(0, 1000),
-      createdAt: new Date().toISOString(),
-    };
-    setChatInput('');
-    await setDoc(doc(db, 'chats', activeConn.connId, 'messages', msgId), msgDoc);
+    try {
+      const recipientUid = activeConn.userA === user.uid ? activeConn.userB : activeConn.userA;
+      const msgId = `m_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const msgDoc: ChatMessageDoc = {
+        msgId,
+        senderUid: user.uid,
+        senderName: account.fullName,
+        recipientUid,
+        text: chatInput.trim().slice(0, 1000),
+        createdAt: new Date().toISOString(),
+      };
+      await setDoc(doc(db, 'chats', activeConn.connId, 'messages', msgId), msgDoc);
+      setChatInput('');
+    } catch (err) {
+      setStatusMsg(err instanceof Error ? err.message : 'Could not send message.');
+    }
   };
 
   return (
@@ -691,21 +727,25 @@ export const NetworkTab: React.FC = () => {
                         <button
                           type="button"
                           onClick={async () => {
-                            const fId = `${user.uid}_${prof.uid}`;
-                            if (following) {
-                              await deleteDoc(doc(db, 'follows', fId));
-                              setFollowingUids((p) => {
-                                const n = new Set(p);
-                                n.delete(prof.uid);
-                                return n;
-                              });
-                            } else {
-                              await setDoc(doc(db, 'follows', fId), {
-                                followerUid: user.uid,
-                                targetUid: prof.uid,
-                                createdAt: new Date().toISOString(),
-                              });
-                              setFollowingUids((p) => new Set(p).add(prof.uid));
+                            try {
+                              const fId = `${user.uid}_${prof.uid}`;
+                              if (following) {
+                                await deleteDoc(doc(db, 'follows', fId));
+                                setFollowingUids((p) => {
+                                  const n = new Set(p);
+                                  n.delete(prof.uid);
+                                  return n;
+                                });
+                              } else {
+                                await setDoc(doc(db, 'follows', fId), {
+                                  followerUid: user.uid,
+                                  targetUid: prof.uid,
+                                  createdAt: new Date().toISOString(),
+                                });
+                                setFollowingUids((p) => new Set(p).add(prof.uid));
+                              }
+                            } catch (err) {
+                              setStatusMsg(err instanceof Error ? err.message : 'Could not update follow state.');
                             }
                           }}
                           className="min-h-[36px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer"
@@ -853,10 +893,14 @@ export const NetworkTab: React.FC = () => {
                       <button
                         type="button"
                         onClick={async () => {
-                          await updateDoc(doc(db, 'notifications', n.notifId), { read: true });
-                          setNotifications((prev) =>
-                            prev.map((x) => (x.notifId === n.notifId ? { ...x, read: true } : x))
-                          );
+                          try {
+                            await updateDoc(doc(db, 'notifications', n.notifId), { read: true });
+                            setNotifications((prev) =>
+                              prev.map((x) => (x.notifId === n.notifId ? { ...x, read: true } : x))
+                            );
+                          } catch (err) {
+                            setStatusMsg(err instanceof Error ? err.message : 'Could not mark alert as read.');
+                          }
                         }}
                         className="text-xs font-semibold text-blue-900 dark:text-teal-300 cursor-pointer"
                       >

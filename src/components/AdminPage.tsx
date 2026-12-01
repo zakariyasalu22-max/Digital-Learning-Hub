@@ -60,7 +60,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const [ttsLimitInput, setTtsLimitInput] = useState('400');
   const [ttsLimitMsg, setTtsLimitMsg] = useState<string | null>(null);
   const [adminExams, setAdminExams] = useState<ExamDefinition[]>(EXAMS_CATALOG);
-  const [pdfExamId, setPdfExamId] = useState(EXAMS_CATALOG[0]?.id || 'kerala-psc-ldc');
+  const [pdfExamId, setPdfExamId] = useState(EXAMS_CATALOG[0]?.id || 'kpsc-ldc');
   const [examAdminStatus, setExamAdminStatus] = useState<string | null>(null);
   const [newExamName, setNewExamName] = useState('');
   const [newExamShort, setNewExamShort] = useState('');
@@ -197,12 +197,15 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const handleToggleAi = async () => {
     if (!overview) return;
     setBusyAction('toggle-ai');
+    setError(null);
     try {
       const token = await getIdToken();
       if (!token) return;
       const res = await api.adminToggleAi(token, !overview.aiPaused);
       setOverview({ ...overview, aiPaused: res.aiPaused });
       onAnnouncementChanged?.();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not toggle AI state.');
     } finally {
       setBusyAction(null);
     }
@@ -212,12 +215,15 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     e.preventDefault();
     setBusyAction('ann');
     setAnnSaved(false);
+    setError(null);
     try {
       const token = await getIdToken();
       if (!token) return;
       await api.adminSetAnnouncement(token, { active: annActive, en: annEn, ml: annMl });
       setAnnSaved(true);
       onAnnouncementChanged?.();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not save announcement.');
     } finally {
       setBusyAction(null);
     }
@@ -226,11 +232,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const handleHideToggle = async (key: string, hide: boolean) => {
     if (!overview) return;
     setBusyAction(`hide:${key}`);
+    setError(null);
     try {
       const token = await getIdToken();
       if (!token) return;
       const res = await api.adminHideLesson(token, key, hide);
       setOverview({ ...overview, hiddenLessons: res.hiddenLessons });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not update lesson visibility.');
     } finally {
       setBusyAction(null);
     }
@@ -238,6 +247,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
   const handleRegenerateLesson = async (rep: AdminOverviewData['mistakeReports'][number]) => {
     setBusyAction(`regen:${rep.id}`);
+    setError(null);
     try {
       const token = await getIdToken();
       if (!token) return;
@@ -249,6 +259,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
         uiLang: rep.uiLang,
       });
       await loadAll();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not regenerate lesson.');
     } finally {
       setBusyAction(null);
     }
@@ -256,6 +268,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
   const handleEmployerDecision = async (emp: EmployerDoc, status: 'approved' | 'rejected') => {
     setBusyAction(`emp:${emp.uid}`);
+    setError(null);
     try {
       await updateDoc(doc(db, 'employers', emp.uid), {
         verificationStatus: status,
@@ -264,6 +277,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       setEmployers((prev) =>
         prev.map((x) => (x.uid === emp.uid ? { ...x, verificationStatus: status } : x))
       );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not update employer verification.');
     } finally {
       setBusyAction(null);
     }
@@ -296,6 +311,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       setReports((prev) =>
         prev.map((x) => (x.reportId === rep.reportId ? { ...x, status } : x))
       );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not update report status.');
     } finally {
       setBusyAction(null);
     }
@@ -305,6 +322,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     action: 'start' | 'pause' | 'resume' | 'retry_failed' | 'set_cost_limit'
   ) => {
     setBusyAction(`pregen:${action}`);
+    setError(null);
     try {
       const token = await getIdToken();
       if (!token) return;
@@ -315,6 +333,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
         action === 'set_cost_limit' && Number.isFinite(limitNum) ? limitNum : undefined
       );
       setPregen(updated);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not control background generator.');
     } finally {
       setBusyAction(null);
     }
@@ -395,6 +415,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
         )
       );
       if (previewDoc?.uid === tc.uid) setPreviewDoc(null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not update teacher application.');
     } finally {
       setBusyAction(null);
     }
@@ -404,6 +426,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     e.preventDefault();
     if (!user || !suspendUidInput.trim() || suspendReasonInput.trim().length < 3) return;
     setBusyAction('suspend-user');
+    setError(null);
     try {
       const uid = suspendUidInput.trim();
       const docData: SuspendedUserDoc = {
@@ -416,6 +439,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       setSuspendedUsers((prev) => [docData, ...prev.filter((x) => x.uid !== uid)]);
       setSuspendUidInput('');
       setSuspendReasonInput('');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not suspend user.');
     } finally {
       setBusyAction(null);
     }
@@ -423,9 +448,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
   const handleUnsuspend = async (uid: string) => {
     setBusyAction(`unsusp:${uid}`);
+    setError(null);
     try {
       await deleteDoc(doc(db, 'suspendedUsers', uid));
       setSuspendedUsers((prev) => prev.filter((x) => x.uid !== uid));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not unsuspend user.');
     } finally {
       setBusyAction(null);
     }
@@ -531,11 +559,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
   const handleResolveExamReport = async (reportId: string) => {
     setBusyAction(`exrep:${reportId}`);
+    setError(null);
     try {
       const token = await getIdToken();
       if (!token) return;
       await api.adminResolveExamReport(token, reportId);
       await loadAll();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not resolve exam report.');
     } finally {
       setBusyAction(null);
     }

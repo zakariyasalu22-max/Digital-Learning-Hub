@@ -158,20 +158,24 @@ export const JobsTab: React.FC<JobsTabProps> = ({ onOpenCourse }) => {
 
   const handleToggleSave = async (job: JobListingDoc) => {
     const savedId = `${user.uid}_${job.jobId}`;
-    if (savedIds.has(job.jobId)) {
-      await deleteDoc(doc(db, 'savedJobs', savedId));
-      setSavedIds((prev) => {
-        const next = new Set(prev);
-        next.delete(job.jobId);
-        return next;
-      });
-    } else {
-      await setDoc(doc(db, 'savedJobs', savedId), {
-        uid: user.uid,
-        jobId: job.jobId,
-        createdAt: new Date().toISOString(),
-      });
-      setSavedIds((prev) => new Set(prev).add(job.jobId));
+    try {
+      if (savedIds.has(job.jobId)) {
+        await deleteDoc(doc(db, 'savedJobs', savedId));
+        setSavedIds((prev) => {
+          const next = new Set(prev);
+          next.delete(job.jobId);
+          return next;
+        });
+      } else {
+        await setDoc(doc(db, 'savedJobs', savedId), {
+          uid: user.uid,
+          jobId: job.jobId,
+          createdAt: new Date().toISOString(),
+        });
+        setSavedIds((prev) => new Set(prev).add(job.jobId));
+      }
+    } catch (err) {
+      setStatusMsg(err instanceof Error ? err.message : 'Could not update saved jobs.');
     }
   };
 
@@ -214,18 +218,22 @@ export const JobsTab: React.FC<JobsTabProps> = ({ onOpenCourse }) => {
   };
 
   const handleReportJob = async (job: JobListingDoc) => {
-    const reason = 'Suspicious / possible fee-asking or scam job listing';
-    const reportId = `rep_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-    await setDoc(doc(db, 'safetyReports', reportId), {
-      reportId,
-      reporterUid: user.uid,
-      targetType: 'job',
-      targetId: job.jobId,
-      reason,
-      status: 'pending',
-      createdAt: new Date().toISOString(),
-    });
-    setStatusMsg('Job reported to Owner Admin for safety review.');
+    try {
+      const reason = 'Suspicious / possible fee-asking or scam job listing';
+      const reportId = `rep_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      await setDoc(doc(db, 'safetyReports', reportId), {
+        reportId,
+        reporterUid: user.uid,
+        targetType: 'job',
+        targetId: job.jobId,
+        reason,
+        status: 'pending',
+        createdAt: new Date().toISOString(),
+      });
+      setStatusMsg('Job reported to Owner Admin for safety review.');
+    } catch (err) {
+      setStatusMsg(err instanceof Error ? err.message : 'Could not submit report.');
+    }
   };
 
   const handleAiMatch = async () => {
@@ -784,13 +792,17 @@ export const JobsTab: React.FC<JobsTabProps> = ({ onOpenCourse }) => {
                     <button
                       type="button"
                       onClick={async () => {
-                        await updateDoc(doc(db, 'jobApplications', app.appId), {
-                          status: 'shortlisted',
-                          updatedAt: new Date().toISOString(),
-                        });
-                        setEmployerApps((prev) =>
-                          prev.map((x) => (x.appId === app.appId ? { ...x, status: 'shortlisted' } : x))
-                        );
+                        try {
+                          await updateDoc(doc(db, 'jobApplications', app.appId), {
+                            status: 'shortlisted',
+                            updatedAt: new Date().toISOString(),
+                          });
+                          setEmployerApps((prev) =>
+                            prev.map((x) => (x.appId === app.appId ? { ...x, status: 'shortlisted' } : x))
+                          );
+                        } catch (err) {
+                          setStatusMsg(err instanceof Error ? err.message : 'Could not shortlist applicant.');
+                        }
                       }}
                       className="min-h-[36px] px-3 rounded-lg bg-teal-600 text-white text-xs font-semibold cursor-pointer"
                     >
@@ -800,13 +812,17 @@ export const JobsTab: React.FC<JobsTabProps> = ({ onOpenCourse }) => {
                     <button
                       type="button"
                       onClick={async () => {
-                        await updateDoc(doc(db, 'jobApplications', app.appId), {
-                          status: 'rejected',
-                          updatedAt: new Date().toISOString(),
-                        });
-                        setEmployerApps((prev) =>
-                          prev.map((x) => (x.appId === app.appId ? { ...x, status: 'rejected' } : x))
-                        );
+                        try {
+                          await updateDoc(doc(db, 'jobApplications', app.appId), {
+                            status: 'rejected',
+                            updatedAt: new Date().toISOString(),
+                          });
+                          setEmployerApps((prev) =>
+                            prev.map((x) => (x.appId === app.appId ? { ...x, status: 'rejected' } : x))
+                          );
+                        } catch (err) {
+                          setStatusMsg(err instanceof Error ? err.message : 'Could not update applicant status.');
+                        }
                       }}
                       className="min-h-[36px] px-3 rounded-lg border border-slate-300 text-xs font-semibold cursor-pointer"
                     >

@@ -168,6 +168,29 @@ export async function generateLessonPdf(params: {
                 : ''
             }
 
+            ${
+              lesson.difficultWords && lesson.difficultWords.length > 0
+                ? `
+              <section style="margin-bottom:18px; page-break-inside: avoid;">
+                <h2 style="font-size:15px; color:#1E3A8A; margin:0 0 8px 0;">${uiLang === 'ml' ? 'പ്രധാന പദങ്ങളും സൂത്രവാക്യങ്ങളും (Key Terms & Formulas)' : 'Key Terms & Formulas'}</h2>
+                <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+                  <tbody>
+                    ${lesson.difficultWords
+                      .map(
+                        (dw) => `
+                      <tr>
+                        <td style="padding:7px; border:1px solid #CBD5E1; font-weight:700; width:34%; color:#1E3A8A;">${wrapBidiText(dw.word)}</td>
+                        <td style="padding:7px; border:1px solid #CBD5E1;">${wrapBidiText(dw.meaning)}</td>
+                      </tr>`
+                      )
+                      .join('')}
+                  </tbody>
+                </table>
+              </section>
+            `
+                : ''
+            }
+
             <section style="margin-bottom:16px; page-break-inside: avoid;">
               <h2 style="font-size:15px; color:#1E3A8A; margin:0 0 6px 0;">${uiLang === 'ml' ? 'പ്രധാന ആശയങ്ങൾ (Key Points)' : 'Key Points Summary'}</h2>
               <ul style="margin:0; padding-left:18px; font-size:13px;">
@@ -206,6 +229,14 @@ export async function generateLessonPdf(params: {
                   bullets: lesson.languageItems.slice(0, 8).map(
                     (it) => `${it.script} (${it.pronunciation}) — ${it.meaning}`
                   ),
+                },
+              ]
+            : []),
+          ...(lesson.difficultWords && lesson.difficultWords.length > 0
+            ? [
+                {
+                  title: uiLang === 'ml' ? 'പ്രധാന പദങ്ങൾ (Key Terms)' : 'Key Terms & Formulas',
+                  bullets: lesson.difficultWords.slice(0, 8).map((dw) => `${dw.word}: ${dw.meaning}`),
                 },
               ]
             : []),

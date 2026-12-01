@@ -476,8 +476,12 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
               <button
                 type="button"
                 onClick={async () => {
-                  await syncLearningToCloud();
-                  setCloudMsg('Synced learning progress to cloud.');
+                  try {
+                    await syncLearningToCloud();
+                    setCloudMsg('Synced learning progress to cloud.');
+                  } catch (err) {
+                    setCloudMsg(err instanceof Error ? err.message : 'Cloud sync failed. Please try again.');
+                  }
                 }}
                 className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl bg-blue-900 text-white text-xs font-semibold cursor-pointer"
               >
@@ -488,8 +492,12 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
               <button
                 type="button"
                 onClick={async () => {
-                  const res = await pullLearningFromCloud();
-                  setCloudMsg(res.restored ? 'Restored progress from cloud.' : 'No cloud backup found.');
+                  try {
+                    const res = await pullLearningFromCloud();
+                    setCloudMsg(res.restored ? 'Restored progress from cloud.' : 'No cloud backup found.');
+                  } catch (err) {
+                    setCloudMsg(err instanceof Error ? err.message : 'Could not restore from cloud.');
+                  }
                 }}
                 className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer"
               >

@@ -164,6 +164,9 @@ export const ProfileTab: React.FC = () => {
         handleFirestoreError(err, OperationType.WRITE, `profileResumes/${user.uid}`);
       }
     };
+    reader.onerror = () => {
+      setErrorMsg('Could not read resume PDF file.');
+    };
     reader.readAsDataURL(file);
   };
 

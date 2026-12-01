@@ -127,7 +127,7 @@ class BackgroundPregenerator {
           .join('. ')
           .slice(0, 1800);
         const langHint = uiLang === 'ml' ? 'Malayalam' : 'English';
-        const cacheKey = `${langHint}:${segmentText}`;
+        const cacheKey = `wav-v2:${langHint}:${segmentText}`;
         if (segmentText && !store.getCachedTtsAudio(cacheKey)) {
           add({
             key: `tts:${c.id}:beginner:1:1:${uiLang}`,
@@ -274,7 +274,7 @@ class BackgroundPregenerator {
           .join('. ')
           .slice(0, 1800);
         const langHint = task.uiLang === 'ml' ? 'Malayalam' : 'English';
-        const cacheKey = `${langHint}:${segmentText}`;
+        const cacheKey = `wav-v2:${langHint}:${segmentText}`;
         if (!segmentText || store.getCachedTtsAudio(cacheKey)) return;
         await withGenerationLock(task.key, async () => {
           if (store.getCachedTtsAudio(cacheKey)) return;

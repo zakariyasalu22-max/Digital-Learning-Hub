@@ -346,6 +346,8 @@ export const LessonPage: React.FC<LessonPageProps> = ({
       });
       setOfflineQuizPool(quizPool);
       setSavedOffline(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not save lesson for offline use.');
     } finally {
       setSavingOffline(false);
     }
@@ -734,8 +736,8 @@ export const LessonPage: React.FC<LessonPageProps> = ({
                   {t.lesson.learningGoals}
                 </h2>
                 <ul className="space-y-2">
-                  {lesson.learningGoals.map((goal) => (
-                    <li key={goal} className="flex items-start gap-2.5 text-slate-700 dark:text-slate-300">
+                  {lesson.learningGoals.map((goal, idx) => (
+                    <li key={`${idx}-${goal}`} className="flex items-start gap-2.5 text-slate-700 dark:text-slate-300">
                       <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-1" />
                       <span>{goal}</span>
                     </li>
@@ -896,9 +898,9 @@ export const LessonPage: React.FC<LessonPageProps> = ({
                   {t.lesson.difficultWordsTitle}
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {lesson.difficultWords.map((dw) => (
+                  {lesson.difficultWords.map((dw, idx) => (
                     <div
-                      key={dw.word}
+                      key={`${idx}-${dw.word}`}
                       className="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5"
                     >
                       <div className="font-bold text-sm text-blue-900 dark:text-teal-300">
@@ -919,8 +921,8 @@ export const LessonPage: React.FC<LessonPageProps> = ({
                     {t.lesson.keyPointsTitle}
                   </h2>
                   <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-300">
-                    {lesson.keyPoints.map((kp) => (
-                      <li key={kp} className="flex items-start gap-2">
+                    {lesson.keyPoints.map((kp, idx) => (
+                      <li key={`${idx}-${kp}`} className="flex items-start gap-2">
                         <span className="text-teal-600 font-bold">•</span>
                         <span>{kp}</span>
                       </li>

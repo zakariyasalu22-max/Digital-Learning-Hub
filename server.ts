@@ -1308,7 +1308,7 @@ app.post('/api/certificates/issue', async (req, res) => {
   const sessionId = typeof req.body?.sessionId === 'string' ? req.body.sessionId : '';
   const fullNameRaw = typeof req.body?.fullName === 'string' ? req.body.fullName.trim().replace(/\s+/g, ' ') : '';
 
-  if (!/^[A-Za-z][A-Za-z .'-]{1,78}[A-Za-z.]$/.test(fullNameRaw)) {
+  if (!/^[A-Za-z][A-Za-z .'-]{0,78}[A-Za-z.]$/.test(fullNameRaw)) {
     res.status(400).json({ error: 'Please enter your full name using English letters only (2-80 characters).' });
     return;
   }
@@ -1844,33 +1844,37 @@ app.post('/api/admin/lesson/regenerate', async (req, res) => {
     return;
   }
 
-  const key = lessonKey(valid.courseId, valid.level, moduleIndex, lessonIndex, valid.uiLang);
-  await store.deleteLesson(key);
+  if (store.isAiPaused()) {
+    res.status(503).json({ error: 'AI generation is paused. Existing cached lesson preserved.' });
+    return;
+  }
 
   const course = getCourseById(valid.courseId)!;
   const outline = store.getOutline(valid.courseId, valid.level, valid.uiLang);
   const mod = outline?.modules.find((m) => m.index === moduleIndex);
   const les = mod?.lessons.find((l) => l.index === lessonIndex);
-  if (outline && mod && les && !store.isAiPaused()) {
-    try {
-      const regenerated = await generateAndVerifyLesson(
-        course,
-        valid.level,
-        moduleIndex,
-        mod.title,
-        lessonIndex,
-        les.title,
-        les.summary,
-        valid.uiLang
-      );
-      await store.saveLesson(regenerated);
-      res.json({ regenerated: true, lesson: regenerated });
-      return;
-    } catch (err) {
-      console.error('Admin regenerate error:', err);
-    }
+  if (!outline || !mod || !les) {
+    res.status(404).json({ error: 'Course outline or lesson entry not found. Open the course first.' });
+    return;
   }
-  res.json({ regenerated: true, clearedCache: true });
+
+  try {
+    const regenerated = await generateAndVerifyLesson(
+      course,
+      valid.level,
+      moduleIndex,
+      mod.title,
+      lessonIndex,
+      les.title,
+      les.summary,
+      valid.uiLang
+    );
+    await store.saveLesson(regenerated);
+    res.json({ regenerated: true, lesson: regenerated });
+  } catch (err) {
+    console.error('Admin regenerate error:', err);
+    res.status(500).json({ error: 'Failed to regenerate lesson. Existing cached lesson was preserved.' });
+  }
 });
 
 // 19. Verified User AI Endpoints (Jobs Skill Matching & Safety Scam/Spam Screening)
@@ -2433,6 +2437,7 @@ app.get('/api/exams/current-affairs', async (req, res) => {
   } catch (err) {
     if (err instanceof Error && err.message === '__LIMIT_HANDLED__') return;
     console.error('Current affairs error:', err);
+    void store.addErrorLog('api/exams/current-affairs', err instanceof Error ? err.message : 'Current affairs failed');
     res.status(500).json({ error: 'Could not load current affairs right now.' });
   }
 });
@@ -2547,6 +2552,18 @@ async function startServer() {
           .replace(
             'transport.connect(createHMRHandler(handleMessage));',
             '/* HMR disabled: skip WebSocket connection */'
+          )
+          .replace(
+            'else throw new SendBeforeConnectError("send was called before connect");',
+            'else return;'
+          )
+          .replace(
+            'else throw new SendBeforeConnectError("invoke was called before connect");',
+            'else return;'
+          )
+          .replace(
+            'const socket = new WebSocket(socketUrl, "vite-ping");',
+            'return false; const socket = null;'
           )
           .replace(
             'ws.send(JSON.stringify(data));',

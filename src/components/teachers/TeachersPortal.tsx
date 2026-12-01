@@ -1065,9 +1065,13 @@ export const TeachersPortal: React.FC<TeachersPortalProps> = ({
                           <button
                             type="button"
                             onClick={async () => {
-                              const now = new Date().toISOString();
-                              await updateDoc(doc(db, 'connections', conn.connId), { status: 'accepted', updatedAt: now });
-                              setConnections((prev) => prev.map((x) => (x.connId === conn.connId ? { ...x, status: 'accepted', updatedAt: now } : x)));
+                              try {
+                                const now = new Date().toISOString();
+                                await updateDoc(doc(db, 'connections', conn.connId), { status: 'accepted', updatedAt: now });
+                                setConnections((prev) => prev.map((x) => (x.connId === conn.connId ? { ...x, status: 'accepted', updatedAt: now } : x)));
+                              } catch (err) {
+                                setBanner({ type: 'err', text: err instanceof Error ? err.message : 'Could not accept connection.' });
+                              }
                             }}
                             className="px-2.5 py-1 rounded-lg bg-teal-600 text-white font-semibold cursor-pointer"
                           >
@@ -1076,9 +1080,13 @@ export const TeachersPortal: React.FC<TeachersPortalProps> = ({
                           <button
                             type="button"
                             onClick={async () => {
-                              const now = new Date().toISOString();
-                              await updateDoc(doc(db, 'connections', conn.connId), { status: 'rejected', updatedAt: now });
-                              setConnections((prev) => prev.map((x) => (x.connId === conn.connId ? { ...x, status: 'rejected', updatedAt: now } : x)));
+                              try {
+                                const now = new Date().toISOString();
+                                await updateDoc(doc(db, 'connections', conn.connId), { status: 'rejected', updatedAt: now });
+                                setConnections((prev) => prev.map((x) => (x.connId === conn.connId ? { ...x, status: 'rejected', updatedAt: now } : x)));
+                              } catch (err) {
+                                setBanner({ type: 'err', text: err instanceof Error ? err.message : 'Could not decline connection.' });
+                              }
                             }}
                             className="px-2.5 py-1 rounded-lg border border-slate-300 font-semibold cursor-pointer"
                           >
@@ -1130,20 +1138,24 @@ export const TeachersPortal: React.FC<TeachersPortalProps> = ({
                             type="button"
                             disabled={isSuspended}
                             onClick={async () => {
-                              const [userA, userB] = [user.uid, peer.uid].sort();
-                              const now = new Date().toISOString();
-                              const nextConn: ConnectionDoc = {
-                                connId,
-                                userA,
-                                userB,
-                                requesterUid: user.uid,
-                                status: 'pending',
-                                createdAt: now,
-                                updatedAt: now,
-                              };
-                              await setDoc(doc(db, 'connections', connId), nextConn);
-                              setConnections((prev) => [...prev.filter((c) => c.connId !== connId), nextConn]);
-                              setBanner({ type: 'ok', text: `Connection request sent to ${peer.name}.` });
+                              try {
+                                const [userA, userB] = [user.uid, peer.uid].sort();
+                                const now = new Date().toISOString();
+                                const nextConn: ConnectionDoc = {
+                                  connId,
+                                  userA,
+                                  userB,
+                                  requesterUid: user.uid,
+                                  status: 'pending',
+                                  createdAt: now,
+                                  updatedAt: now,
+                                };
+                                await setDoc(doc(db, 'connections', connId), nextConn);
+                                setConnections((prev) => [...prev.filter((c) => c.connId !== connId), nextConn]);
+                                setBanner({ type: 'ok', text: `Connection request sent to ${peer.name}.` });
+                              } catch (err) {
+                                setBanner({ type: 'err', text: err instanceof Error ? err.message : 'Could not send connection request.' });
+                              }
                             }}
                             className="px-3 py-1.5 rounded-lg bg-blue-900 text-white font-semibold cursor-pointer"
                           >
@@ -1165,9 +1177,13 @@ export const TeachersPortal: React.FC<TeachersPortalProps> = ({
                             <button
                               type="button"
                               onClick={async () => {
-                                await deleteDoc(doc(db, 'connections', conn.connId));
-                                setConnections((prev) => prev.filter((c) => c.connId !== conn.connId));
-                                if (activePeerConn?.connId === conn.connId) setActivePeerConn(null);
+                                try {
+                                  await deleteDoc(doc(db, 'connections', conn.connId));
+                                  setConnections((prev) => prev.filter((c) => c.connId !== conn.connId));
+                                  if (activePeerConn?.connId === conn.connId) setActivePeerConn(null);
+                                } catch (err) {
+                                  setBanner({ type: 'err', text: err instanceof Error ? err.message : 'Could not disconnect.' });
+                                }
                               }}
                               className="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold cursor-pointer"
                             >
@@ -1224,26 +1240,30 @@ export const TeachersPortal: React.FC<TeachersPortalProps> = ({
                       e.preventDefault();
                       const text = peerChatInput.trim();
                       if (!text || isSuspended) return;
-                      const peerUid = activePeerConn.userA === user.uid ? activePeerConn.userB : activePeerConn.userA;
-                      const token = await getIdToken();
-                      if (token) {
-                        const screen = await api.screenSafety(token, { contentType: 'message', text });
-                        if (!screen.safe) {
-                          setBanner({ type: 'err', text: `Message blocked: ${screen.reason}` });
-                          return;
+                      try {
+                        const peerUid = activePeerConn.userA === user.uid ? activePeerConn.userB : activePeerConn.userA;
+                        const token = await getIdToken();
+                        if (token) {
+                          const screen = await api.screenSafety(token, { contentType: 'message', text });
+                          if (!screen.safe) {
+                            setBanner({ type: 'err', text: `Message blocked: ${screen.reason}` });
+                            return;
+                          }
                         }
+                        const msgId = `pm_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+                        const msg: ChatMessageDoc = {
+                          msgId,
+                          senderUid: user.uid,
+                          senderName: account.fullName,
+                          recipientUid: peerUid,
+                          text: text.slice(0, 1000),
+                          createdAt: new Date().toISOString(),
+                        };
+                        await setDoc(doc(db, 'chats', activePeerConn.connId, 'messages', msgId), msg);
+                        setPeerChatInput('');
+                      } catch (err) {
+                        setBanner({ type: 'err', text: err instanceof Error ? err.message : 'Could not send message.' });
                       }
-                      const msgId = `pm_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-                      const msg: ChatMessageDoc = {
-                        msgId,
-                        senderUid: user.uid,
-                        senderName: account.fullName,
-                        recipientUid: peerUid,
-                        text: text.slice(0, 1000),
-                        createdAt: new Date().toISOString(),
-                      };
-                      setPeerChatInput('');
-                      await setDoc(doc(db, 'chats', activePeerConn.connId, 'messages', msgId), msg);
                     }}
                     className="flex gap-2 pt-2 border-t border-slate-100 dark:border-slate-800"
                   >
@@ -1593,8 +1613,12 @@ export const TeachersPortal: React.FC<TeachersPortalProps> = ({
                   onChange={async (e) => {
                     const f = e.target.files?.[0];
                     if (!f) return;
-                    const dataUrl = await compressPhotoToDataUrl(f);
-                    setTpPhoto(dataUrl);
+                    try {
+                      const dataUrl = await compressPhotoToDataUrl(f);
+                      setTpPhoto(dataUrl);
+                    } catch {
+                      setBanner({ type: 'err', text: 'Could not read selected profile photo.' });
+                    }
                   }}
                   className="block w-full text-xs"
                 />
@@ -1629,8 +1653,12 @@ export const TeachersPortal: React.FC<TeachersPortalProps> = ({
                         setBanner({ type: 'err', text: 'Allowed types: PDF, PNG, JPG, WEBP.' });
                         return;
                       }
-                      const dataUrl = await readFileAsDataUrl(f);
-                      setVerDocFile({ fileName: f.name, mimeType: mime, dataUrl });
+                      try {
+                        const dataUrl = await readFileAsDataUrl(f);
+                        setVerDocFile({ fileName: f.name, mimeType: mime, dataUrl });
+                      } catch {
+                        setBanner({ type: 'err', text: 'Could not read verification file.' });
+                      }
                     }}
                     className="text-xs"
                   />

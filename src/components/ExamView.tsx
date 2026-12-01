@@ -119,7 +119,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
     return () => {
       active = false;
     };
-  }, [courseId, level]);
+  }, [courseId, level, lessonLang]);
 
   const handleSubmit = async () => {
     if (!sessionId || submitting || result) return;
@@ -268,7 +268,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
               <input
                 type="text"
                 required
-                pattern="[A-Za-z][A-Za-z .'-]{1,78}[A-Za-z.]"
+                pattern="[A-Za-z][A-Za-z .'-]{0,78}[A-Za-z.]"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Amina Rahman"

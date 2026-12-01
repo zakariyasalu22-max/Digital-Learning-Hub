@@ -67,6 +67,7 @@ export const MyLearningPage: React.FC<MyLearningPageProps> = ({
 
   // Offline saved state
   const [offlineItems, setOfflineItems] = useState<OfflineLessonPackage[]>([]);
+  const [offlineErr, setOfflineErr] = useState<string | null>(null);
 
   // Career tools sub-tab
   const [careerMode, setCareerMode] = useState<'resume' | 'interview'>('resume');
@@ -99,13 +100,24 @@ export const MyLearningPage: React.FC<MyLearningPageProps> = ({
   const [recorderRef, setRecorderRef] = useState<MediaRecorder | null>(null);
 
   const refreshOffline = async () => {
-    const items = await listOfflineLessons();
-    setOfflineItems(items);
+    try {
+      const items = await listOfflineLessons();
+      setOfflineItems(items);
+    } catch {
+      setOfflineErr('Could not read offline storage on this browser.');
+    }
   };
 
   useEffect(() => {
     void refreshOffline();
   }, [tab]);
+
+  useEffect(() => {
+    if (!state.resumeDraft) return;
+    setResume((prev) =>
+      JSON.stringify(prev) === JSON.stringify(state.resumeDraft) ? prev : state.resumeDraft!
+    );
+  }, [state.resumeDraft]);
 
   useEffect(() => {
     saveResumeDraft(resume);
@@ -403,8 +415,13 @@ export const MyLearningPage: React.FC<MyLearningPageProps> = ({
               <button
                 type="button"
                 onClick={async () => {
-                  await clearAllOfflineLessons();
-                  await refreshOffline();
+                  setOfflineErr(null);
+                  try {
+                    await clearAllOfflineLessons();
+                    await refreshOffline();
+                  } catch {
+                    setOfflineErr('Could not clear offline lessons. Please try again.');
+                  }
                 }}
                 className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-xl border border-red-300 dark:border-red-800 text-red-700 dark:text-red-300 text-xs font-semibold cursor-pointer"
               >
@@ -413,6 +430,12 @@ export const MyLearningPage: React.FC<MyLearningPageProps> = ({
               </button>
             )}
           </div>
+
+          {offlineErr && (
+            <div className="rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/30 p-3 text-xs font-semibold text-red-700 dark:text-red-300">
+              {offlineErr}
+            </div>
+          )}
 
           {offlineItems.length === 0 ? (
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center space-y-2">
@@ -454,8 +477,13 @@ export const MyLearningPage: React.FC<MyLearningPageProps> = ({
                     <button
                       type="button"
                       onClick={async () => {
-                        await deleteOfflineLesson(pkg.key);
-                        await refreshOffline();
+                        setOfflineErr(null);
+                        try {
+                          await deleteOfflineLesson(pkg.key);
+                          await refreshOffline();
+                        } catch {
+                          setOfflineErr('Could not delete offline lesson. Please try again.');
+                        }
                       }}
                       className="min-h-[40px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-red-600 cursor-pointer"
                     >
@@ -486,7 +514,7 @@ export const MyLearningPage: React.FC<MyLearningPageProps> = ({
                 key={i}
                 type="button"
                 onClick={() => {
-                  if (bm.moduleIndex && bm.lessonIndex) {
+                  if (bm.moduleIndex !== undefined && bm.lessonIndex !== undefined) {
                     onOpenLesson(bm.courseId, bm.level, bm.moduleIndex, bm.lessonIndex);
                   } else {
                     onOpenCourse(bm.courseId, bm.level);

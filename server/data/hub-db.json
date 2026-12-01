@@ -3426,7 +3426,79 @@
   "examCooldowns": {},
   "certificates": {},
   "reportCounts": {},
-  "backups": {},
+  "backups": {
+    "DLHB-1EFDBE3D311F5F1C491865FE": {
+      "code": "DLHB-1EFDBE3D311F5F1C491865FE",
+      "createdAt": "2026-12-01T08:14:49.831Z",
+      "enrolledCourses": [],
+      "completedLessons": [],
+      "bookmarks": [],
+      "quizScores": {},
+      "certificateIds": [],
+      "streakDays": 0,
+      "earnedBadges": []
+    },
+    "DLHB-BE4DA9771C36C162C878A420": {
+      "code": "DLHB-BE4DA9771C36C162C878A420",
+      "createdAt": "2026-12-01T08:37:13.457Z",
+      "enrolledCourses": [
+        {
+          "courseId": "seo",
+          "level": "beginner",
+          "startedAt": "2026-11-29T07:46:38.473Z",
+          "lastOpened": {
+            "moduleIndex": 1,
+            "lessonIndex": 1,
+            "title": "What Is SEO and Why Websites Need It"
+          }
+        },
+        {
+          "courseId": "graphic-design",
+          "level": "beginner",
+          "startedAt": "2026-11-30T09:32:07.901Z",
+          "lastOpened": {
+            "moduleIndex": 2,
+            "lessonIndex": 1,
+            "title": "The Pen Tool Fundamentals"
+          }
+        },
+        {
+          "courseId": "seo",
+          "level": "intermediate",
+          "startedAt": "2026-11-30T09:08:09.681Z"
+        },
+        {
+          "courseId": "online-advertising",
+          "level": "beginner",
+          "startedAt": "2026-11-30T09:05:50.724Z"
+        },
+        {
+          "courseId": "social-media-marketing",
+          "level": "beginner",
+          "startedAt": "2026-11-30T09:05:35.806Z"
+        },
+        {
+          "courseId": "vibe-coding",
+          "level": "beginner",
+          "startedAt": "2026-11-29T08:41:47.279Z",
+          "lastOpened": {
+            "moduleIndex": 1,
+            "lessonIndex": 1,
+            "title": "What is Vibe Coding?"
+          }
+        }
+      ],
+      "completedLessons": [],
+      "bookmarks": [],
+      "quizScores": {},
+      "certificateIds": [],
+      "streakDays": 3,
+      "lastStudyDate": "2026-12-01",
+      "earnedBadges": [
+        "streak_3"
+      ]
+    }
+  },
   "mistakeReports": [],
   "feedbackList": [
     {
@@ -3439,6 +3511,24 @@
     }
   ],
   "errorLogs": [
+    {
+      "id": "err_1796114100053_qn2q",
+      "source": "api/exams/current-affairs",
+      "message": "{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: ",
+      "createdAt": "2026-12-01T08:35:00.053Z"
+    },
+    {
+      "id": "err_1796113801478_0qoh",
+      "source": "api/tts",
+      "message": "{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: ",
+      "createdAt": "2026-12-01T08:30:01.478Z"
+    },
+    {
+      "id": "err_1796113795637_r0sq",
+      "source": "api/tts",
+      "message": "{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: ",
+      "createdAt": "2026-12-01T08:29:55.637Z"
+    },
     {
       "id": "err_1796030440559_so50",
       "source": "api/tts",
@@ -3532,7 +3622,7 @@
   ],
   "courseHits": {
     "excel": 12,
-    "seo": 20,
+    "seo": 32,
     "social-media-marketing": 1,
     "video-editing": 5,
     "power-bi": 1
@@ -3546,9 +3636,9 @@
     "updatedAt": "2026-11-29T08:04:47.267Z"
   },
   "dailyUsage": {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "aiGenerations": 8,
-    "tutorCalls": 0,
+    "tutorCalls": 3,
     "speakingCalls": 0,
     "ttsCalls": 9
   },
@@ -3618,7 +3708,166 @@
   "customExams": {},
   "examLessons": {},
   "examQuizzes": {},
-  "examMockSessions": {},
+  "examMockSessions": {
+    "EXMOCK-a5b5990e7bf4b666": {
+      "sessionId": "EXMOCK-a5b5990e7bf4b666",
+      "examId": "kpsc-ldc",
+      "mode": "mock",
+      "questions": [
+        {
+          "id": "kpsc_q10",
+          "subjectId": "gk-india-world",
+          "subjectName": "General Knowledge, History & Geography",
+          "topicTitle": "Indian Freedom Struggle (1857–1947)",
+          "prompt": "Who started the newspaper \"Swadeshabhimani\" in 1905?",
+          "options": [
+            "K. Ramakrishna Pillai",
+            "Vakkom Abdul Khader Moulavi",
+            "C. Kesavan",
+            "T.K. Madhavan"
+          ],
+          "correctAnswer": "Vakkom Abdul Khader Moulavi",
+          "explanation": "Vakkom Moulavi founded Swadeshabhimani in 1905; Swadeshabhimani Ramakrishna Pillai served as its famous editor."
+        },
+        {
+          "id": "kpsc_q4",
+          "subjectId": "gk-india-world",
+          "subjectName": "General Knowledge, History & Geography",
+          "topicTitle": "Kerala Rivers, Mountains & Districts",
+          "prompt": "Which is the longest river flowing through Kerala?",
+          "options": [
+            "Bharathapuzha",
+            "Periyar",
+            "Pamba",
+            "Chaliyar"
+          ],
+          "correctAnswer": "Periyar",
+          "explanation": "Periyar (244 km) is the longest river in Kerala, followed by Bharathapuzha (209 km)."
+        },
+        {
+          "id": "kpsc_q9",
+          "subjectId": "malayalam-grammar",
+          "subjectName": "Malayalam Language & Grammar",
+          "topicTitle": "Malayalam Sandhi, Samasam & Correct Spelling",
+          "prompt": "\"നന്മ\" എന്ന പദം പിരിച്ചെഴുതുമ്പോൾ ലഭിക്കുന്ന ശരിയായ രൂപം ഏത്?",
+          "options": [
+            "നൽ + മ",
+            "നന് + മ",
+            "നല + മ",
+            "നാൾ + മ"
+          ],
+          "correctAnswer": "നൽ + മ",
+          "explanation": "\"നൽ + മ\" ചേരുമ്പോൾ ആദേശസന്ധി പ്രകാരം \"നന്മ\" ആകുന്നു."
+        },
+        {
+          "id": "kpsc_q1",
+          "subjectId": "gk-india-world",
+          "subjectName": "General Knowledge, History & Geography",
+          "topicTitle": "Kerala Renaissance & Social Reformers",
+          "prompt": "Who founded the Sadhu Jana Paripalana Sangham (SJPS) in 1907?",
+          "options": [
+            "Sree Narayana Guru",
+            "Ayyankali",
+            "Mannathu Padmanabhan",
+            "Chattambi Swamikal"
+          ],
+          "correctAnswer": "Ayyankali",
+          "explanation": "Ayyankali founded the Sadhu Jana Paripalana Sangham in 1907 to advance education and rights of marginalized communities."
+        },
+        {
+          "id": "kpsc_q8",
+          "subjectId": "general-english",
+          "subjectName": "General English",
+          "topicTitle": "Tenses, Articles, Prepositions & Question Tags",
+          "prompt": "Choose the correct question tag: \"She rarely visits the library, ___?\"",
+          "options": [
+            "does she",
+            "doesn't she",
+            "is she",
+            "isn't she"
+          ],
+          "correctAnswer": "does she",
+          "explanation": "\"Rarely\" makes the statement negative in sense, so the positive tag \"does she\" is required."
+        },
+        {
+          "id": "kpsc_q2",
+          "subjectId": "gk-india-world",
+          "subjectName": "General Knowledge, History & Geography",
+          "topicTitle": "Kerala Renaissance & Social Reformers",
+          "prompt": "On which date was the historic Temple Entry Proclamation issued in Travancore?",
+          "options": [
+            "1924 March 30",
+            "1931 November 1",
+            "1936 November 12",
+            "1947 August 15"
+          ],
+          "correctAnswer": "1936 November 12",
+          "explanation": "Maharaja Sree Chithira Thirunal Balarama Varma issued the Travancore Temple Entry Proclamation on 12 November 1936."
+        },
+        {
+          "id": "kpsc_q6",
+          "subjectId": "arithmetic-mental",
+          "subjectName": "Simple Arithmetic & Mental Ability",
+          "topicTitle": "Percentages, Profit & Loss, Simple Interest",
+          "prompt": "If a shirt costing ₹500 is sold for ₹575, what is the profit percentage?",
+          "options": [
+            "12%",
+            "15%",
+            "18%",
+            "20%"
+          ],
+          "correctAnswer": "15%",
+          "explanation": "Profit = ₹575 − ₹500 = ₹75. Profit % = (75 / 500) × 100 = 15%."
+        },
+        {
+          "id": "kpsc_q7",
+          "subjectId": "arithmetic-mental",
+          "subjectName": "Simple Arithmetic & Mental Ability",
+          "topicTitle": "Ratio, Time & Work, Speed & Distance",
+          "prompt": "A can finish a job in 12 days and B in 6 days. Working together, how many days will they take?",
+          "options": [
+            "3 days",
+            "4 days",
+            "5 days",
+            "6 days"
+          ],
+          "correctAnswer": "4 days",
+          "explanation": "Combined daily work = 1/12 + 1/6 = 3/12 = 1/4, so together they finish in 4 days."
+        },
+        {
+          "id": "kpsc_q3",
+          "subjectId": "gk-india-world",
+          "subjectName": "General Knowledge, History & Geography",
+          "topicTitle": "Indian Constitution, Fundamental Rights & Duties",
+          "prompt": "Which Article of the Indian Constitution abolishes Untouchability?",
+          "options": [
+            "Article 14",
+            "Article 17",
+            "Article 21",
+            "Article 32"
+          ],
+          "correctAnswer": "Article 17",
+          "explanation": "Article 17 under Fundamental Rights explicitly abolishes untouchability and forbids its practice in any form."
+        },
+        {
+          "id": "kpsc_q5",
+          "subjectId": "current-affairs-science",
+          "subjectName": "Current Affairs & Everyday Science",
+          "topicTitle": "Human Body, Vitamins & Deficiency Diseases",
+          "prompt": "Deficiency of Vitamin C causes which disease?",
+          "options": [
+            "Rickets",
+            "Beri-Beri",
+            "Scurvy",
+            "Night Blindness"
+          ],
+          "correctAnswer": "Scurvy",
+          "explanation": "Vitamin C (Ascorbic acid) deficiency causes Scurvy (bleeding gums). Vitamin D deficiency causes Rickets."
+        }
+      ],
+      "createdAt": "2026-12-01T08:14:49.805Z"
+    }
+  },
   "currentAffairsCache": {},
   "examMistakeReports": []
 }

@@ -51,8 +51,14 @@ function sanitizeSvg(rawSvg?: string | null): string {
   if (!rawSvg || !rawSvg.trim().startsWith('<svg')) return '';
   return rawSvg
     .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<(foreignObject|iframe|object|embed|style|link|meta|image|feImage)\b[\s\S]*?<\/\1>/gi, '')
+    .replace(/<(foreignObject|iframe|object|embed|style|link|meta|image|feImage)\b[^>]*\/?>/gi, '')
     .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-    .replace(/javascript:/gi, '');
+    .replace(/\s(?:xlink:)?href\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/gi, (_m, _all, d, s, u) => {
+      const val = (d ?? s ?? u ?? '').replace(/[\u0000-\u0020]+/g, '');
+      return val.startsWith('#') ? ` href="${val}"` : '';
+    })
+    .replace(/(?:javascript|vbscript|data\s*:)/gi, '');
 }
 
 export const ExamDetailView: React.FC<ExamDetailViewProps> = ({
@@ -235,10 +241,7 @@ export const ExamDetailView: React.FC<ExamDetailViewProps> = ({
           memoryAudioUrls.current[cacheKey] = objUrl;
         } else {
           const langName = targetLang === 'ml' ? 'Malayalam' : 'English';
-          const blob =
-            targetLang === 'ml'
-              ? await api.fetchTtsAudioBlobStrict(seg.text, langName)
-              : await api.fetchTtsAudioBlob(seg.text, langName);
+          const blob = await api.fetchTtsAudioBlobStrict(seg.text, langName);
           if (!blob) {
             throw new Error('Server-side voice-over is temporarily unavailable.');
           }
@@ -336,6 +339,26 @@ export const ExamDetailView: React.FC<ExamDetailViewProps> = ({
     }) | null
   >(null);
   const [mockLoading, setMockLoading] = useState(false);
+  const autoSubmittedRef = useRef(false);
+
+  useEffect(() => {
+    autoSubmittedRef.current = false;
+    setMockSessionId(null);
+    setMockQuestions([]);
+    setMockAnswers({});
+    setMockSecondsLeft(0);
+    setMockResult(null);
+    setPracticeQuestions([]);
+    setPracticeAnswers({});
+    setPracticeChecked(false);
+    setPracticeError(null);
+    setLesson(null);
+    setAltLessons({});
+    setActiveSegIdx(0);
+    setAudioError(null);
+    setShowReportBox(false);
+    setReportMsg(null);
+  }, [exam.id]);
 
   useEffect(() => {
     if (!mockSessionId || mockResult || mockSecondsLeft <= 0) return;
@@ -344,6 +367,13 @@ export const ExamDetailView: React.FC<ExamDetailViewProps> = ({
     }, 1000);
     return () => window.clearInterval(id);
   }, [mockSessionId, mockResult, mockSecondsLeft]);
+
+  useEffect(() => {
+    if (mockSessionId && !mockResult && mockSecondsLeft === 0 && !mockLoading && !autoSubmittedRef.current) {
+      autoSubmittedRef.current = true;
+      void handleSubmitMock();
+    }
+  }, [mockSessionId, mockResult, mockSecondsLeft, mockLoading]);
 
   const handleLoadPractice = async (mode: 'topic' | 'daily') => {
     setPracticeLoading(true);
@@ -362,6 +392,7 @@ export const ExamDetailView: React.FC<ExamDetailViewProps> = ({
   };
 
   const handleStartMock = async () => {
+    autoSubmittedRef.current = false;
     setMockLoading(true);
     setPracticeError(null);
     setMockResult(null);
@@ -727,6 +758,10 @@ export const ExamDetailView: React.FC<ExamDetailViewProps> = ({
                     value={selectedTopicId}
                     onChange={(e) => {
                       stopExamAudio();
+                      setActiveSegIdx(0);
+                      setAudioError(null);
+                      setShowReportBox(false);
+                      setReportMsg(null);
                       setSelectedTopicId(e.target.value);
                     }}
                     className="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-medium"
@@ -838,6 +873,8 @@ export const ExamDetailView: React.FC<ExamDetailViewProps> = ({
                       type="button"
                       onClick={() => {
                         stopExamAudio();
+                        setActiveSegIdx(0);
+                        setAudioError(null);
                         setAudioLang('en');
                       }}
                       className={`px-3 py-1.5 rounded-lg cursor-pointer ${
@@ -850,6 +887,8 @@ export const ExamDetailView: React.FC<ExamDetailViewProps> = ({
                       type="button"
                       onClick={() => {
                         stopExamAudio();
+                        setActiveSegIdx(0);
+                        setAudioError(null);
                         setAudioLang('ml');
                       }}
                       className={`px-3 py-1.5 rounded-lg cursor-pointer ${
