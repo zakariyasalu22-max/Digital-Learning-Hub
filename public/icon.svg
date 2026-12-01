@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A" />
+      <stop offset="100%" stop-color="#0F265C" />
+    </linearGradient>
+    <linearGradient id="sparkGrad" x1="310" y1="70" x2="420" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+  <!-- Open Book -->
+  <path d="M112 178C112 164.745 122.745 154 136 154H232C245.255 154 256 164.745 256 178V364C256 355.163 245.255 348 232 348H136C122.745 348 112 337.255 112 324V178Z" fill="#FFFFFF" />
+  <path d="M400 178C400 164.745 389.255 154 376 154H280C266.745 154 256 164.745 256 178V364C256 355.163 266.745 348 280 348H376C389.255 348 400 337.255 400 324V178Z" fill="#E0F2FE" />
+  <!-- Teal Page Lines & Accent -->
+  <rect x="144" y="200" width="80" height="14" rx="7" fill="#0D9488" />
+  <rect x="144" y="232" width="66" height="12" rx="6" fill="#94A3B8" />
+  <rect x="144" y="262" width="74" height="12" rx="6" fill="#94A3B8" />
+  <rect x="288" y="200" width="80" height="14" rx="7" fill="#0D9488" />
+  <rect x="288" y="232" width="66" height="12" rx="6" fill="#64748B" />
+  <rect x="288" y="262" width="74" height="12" rx="6" fill="#64748B" />
+  <!-- Book Spine Base -->
+  <path d="M104 342C104 342 184 378 256 378C328 378 408 342 408 342" stroke="#0D9488" stroke-width="16" stroke-linecap="round" />
+  <!-- Digital Spark -->
+  <path d="M356 78L371 117L410 132L371 147L356 186L341 147L302 132L341 117L356 78Z" fill="url(#sparkGrad)" />
+  <circle cx="292" cy="96" r="10" fill="#2DD4BF" />
+</svg>

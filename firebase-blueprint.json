@@ -1,0 +1,456 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private 18+ account metadata and PII for authenticated users of Jobs, Network, and Teacher Connect.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "dob": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "is18Plus": { "type": "boolean" },
+        "termsAcceptedAt": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["uid", "fullName", "dob", "is18Plus", "termsAcceptedAt", "createdAt", "updatedAt"]
+    },
+    "UserLearningSync": {
+      "title": "UserLearningSync",
+      "description": "Device learning progress and verified certificate IDs synced for logged-in users.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "enrolledCount": { "type": "integer" },
+        "completedCount": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "badges": { "type": "array" },
+        "certificateIds": { "type": "array" },
+        "snapshotJson": { "type": "string", "maxLength": 100000 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["uid", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Professional 18+ profile for Jobs and Networking (PII phone/email excluded unless opted in).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "headline": { "type": "string", "maxLength": 140 },
+        "about": { "type": "string", "maxLength": 1500 },
+        "location": { "type": "string", "maxLength": 100 },
+        "photoDataUrl": { "type": "string", "maxLength": 220000 },
+        "skills": { "type": "array" },
+        "languages": { "type": "array" },
+        "education": { "type": "array" },
+        "experience": { "type": "array" },
+        "projects": { "type": "array" },
+        "verifiedCertIds": { "type": "array" },
+        "showEmail": { "type": "boolean" },
+        "showPhone": { "type": "boolean" },
+        "publicEmail": { "type": "string", "maxLength": 120 },
+        "publicPhone": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["uid", "fullName", "headline", "createdAt", "updatedAt"]
+    },
+    "ProfileResume": {
+      "title": "ProfileResume",
+      "description": "PDF resume owned by a user, shared only with employers they applied to.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "dataUrl": { "type": "string", "minLength": 10, "maxLength": 750000 },
+        "allowedEmployerUids": { "type": "array" },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["uid", "fileName", "dataUrl", "allowedEmployerUids", "updatedAt"]
+    },
+    "Employer": {
+      "title": "Employer",
+      "description": "Employer organization profile requiring admin verification before publishing jobs.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "industry": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "website": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "contactEmail": { "type": "string", "maxLength": 120 },
+        "verificationStatus": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["uid", "companyName", "industry", "location", "description", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "JobListing": {
+      "title": "JobListing",
+      "description": "Verified employer job posting without registration fees or scams.",
+      "type": "object",
+      "properties": {
+        "jobId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 20, "maxLength": 3000 },
+        "skills": { "type": "array" },
+        "location": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "isRemote": { "type": "boolean" },
+        "jobType": { "type": "string", "enum": ["full_time", "part_time", "internship", "freelance", "contract"] },
+        "salary": { "type": "string", "maxLength": 80 },
+        "lastDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "status": { "type": "string", "enum": ["open", "closed", "removed"] },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["jobId", "employerUid", "companyName", "title", "description", "skills", "location", "isRemote", "jobType", "lastDate", "status", "createdAt", "updatedAt"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Candidate application to a job posting.",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicantUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicantName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "headline": { "type": "string", "maxLength": 140 },
+        "jobTitle": { "type": "string", "maxLength": 120 },
+        "companyName": { "type": "string", "maxLength": 120 },
+        "coverNote": { "type": "string", "maxLength": 1000 },
+        "hasResume": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["applied", "shortlisted", "rejected"] },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["appId", "jobId", "employerUid", "applicantUid", "applicantName", "status", "createdAt", "updatedAt"]
+    },
+    "Connection": {
+      "title": "Connection",
+      "description": "Two-user connection request / accepted link.",
+      "type": "object",
+      "properties": {
+        "connId": { "type": "string", "minLength": 1, "maxLength": 260, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userA": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userB": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["connId", "userA", "userB", "requesterUid", "status", "createdAt", "updatedAt"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "Follower relationship between two users.",
+      "type": "object",
+      "properties": {
+        "followerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["followerUid", "targetUid", "createdAt"]
+    },
+    "NetworkPost": {
+      "title": "NetworkPost",
+      "description": "Community feed post (text and optional compressed image).",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "authorHeadline": { "type": "string", "maxLength": 140 },
+        "text": { "type": "string", "minLength": 2, "maxLength": 1500 },
+        "imageDataUrl": { "type": "string", "maxLength": 280000 },
+        "likeCount": { "type": "integer" },
+        "commentCount": { "type": "integer" },
+        "flagged": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["postId", "authorUid", "authorName", "text", "likeCount", "commentCount", "createdAt", "updatedAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Post like record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment on a community post.",
+      "type": "object",
+      "properties": {
+        "commentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["commentId", "authorUid", "authorName", "text", "createdAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Private 1-on-1 message strictly between accepted connections.",
+      "type": "object",
+      "properties": {
+        "msgId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["msgId", "senderUid", "senderName", "recipientUid", "text", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification for connections, applications, classes, or safety updates.",
+      "type": "object",
+      "properties": {
+        "notifId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["connection_request", "connection_accepted", "job_status", "comment", "system", "class_request", "class_accepted", "class_scheduled", "class_review", "teacher_status"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["notifId", "recipientUid", "actorUid", "type", "title", "body", "read", "createdAt"]
+    },
+    "SafetyReport": {
+      "title": "SafetyReport",
+      "description": "User abuse/scam report reviewed by admin.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["profile", "job", "post", "comment", "message", "teacher", "class_note", "teacher_review", "teacher_message"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "reason": { "type": "string", "minLength": 4, "maxLength": 500 },
+        "aiFlagReason": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["reportId", "reporterUid", "targetType", "targetId", "reason", "status", "createdAt"]
+    },
+    "UserBlock": {
+      "title": "UserBlock",
+      "description": "Per-user block record hiding another user's posts, messages, and profile interactions.",
+      "type": "object",
+      "properties": {
+        "blockerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "blockedUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["blockerUid", "blockedUid", "createdAt"]
+    },
+    "SavedJob": {
+      "title": "SavedJob",
+      "description": "Bookmarked job reference owned by a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["uid", "jobId", "createdAt"]
+    },
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "18+ online teacher profile requiring admin approval before public listing; Verified badge strictly admin-controlled.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "headline": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "photoDataUrl": { "type": "string", "maxLength": 220000 },
+        "subjects": { "type": "array" },
+        "classesTaught": { "type": "array" },
+        "syllabi": { "type": "array" },
+        "languagesTaught": { "type": "array" },
+        "experienceYears": { "type": "integer" },
+        "experienceSummary": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "qualifications": { "type": "array" },
+        "qualificationsVerificationStatus": { "type": "string", "enum": ["self_declared", "verified"] },
+        "classType": { "type": "string", "enum": ["one_to_one", "group", "both"] },
+        "availableDays": { "type": "array" },
+        "availableTimeRange": { "type": "string", "minLength": 3, "maxLength": 60 },
+        "timingSlot": { "type": "string", "enum": ["Morning", "Afternoon", "Evening", "Weekend", "Flexible"] },
+        "timezone": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "feeDisplay": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "feeAmount": { "type": "number" },
+        "feePeriod": { "type": "string", "enum": ["per_hour", "per_month"] },
+        "isFree": { "type": "boolean" },
+        "approvalStatus": { "type": "string", "enum": ["pending", "approved", "rejected", "suspended"] },
+        "verifiedBadge": { "type": "boolean" },
+        "ratingAverage": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["uid", "fullName", "headline", "subjects", "languagesTaught", "experienceYears", "experienceSummary", "qualifications", "qualificationsVerificationStatus", "classType", "availableDays", "availableTimeRange", "timezone", "feeDisplay", "isFree", "approvalStatus", "verifiedBadge", "ratingAverage", "ratingCount", "createdAt", "updatedAt"]
+    },
+    "TeacherVerificationDoc": {
+      "title": "TeacherVerificationDoc",
+      "description": "Private identity or qualification document readable strictly by owner and admin, deleted immediately after review.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "docType": { "type": "string", "enum": ["id_proof", "qualification"] },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mimeType": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "dataUrl": { "type": "string", "minLength": 10, "maxLength": 750000 },
+        "submittedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["uid", "docType", "fileName", "mimeType", "dataUrl", "submittedAt"]
+    },
+    "ClassRequest": {
+      "title": "ClassRequest",
+      "description": "Online class request from 18+ adult learner or parent/guardian managing a child's classes.",
+      "type": "object",
+      "properties": {
+        "reqId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "studentParentUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "bookerMode": { "type": "string", "enum": ["adult_self", "child_via_parent"] },
+        "learnerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "learnerAgeGroup": { "type": "string", "enum": ["18_plus", "under_18_parent_managed"] },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "preferredTime": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "message": { "type": "string", "minLength": 4, "maxLength": 600 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined", "cancelled"] },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["reqId", "teacherUid", "teacherName", "studentParentUid", "requesterName", "bookerMode", "learnerName", "learnerAgeGroup", "subject", "preferredTime", "message", "status", "createdAt", "updatedAt"]
+    },
+    "TeacherChatMessage": {
+      "title": "TeacherChatMessage",
+      "description": "Class chat message strictly between accepted teacher and 18+ student/parent (no direct child chat).",
+      "type": "object",
+      "properties": {
+        "msgId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reqId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["msgId", "reqId", "senderUid", "senderName", "recipientUid", "text", "createdAt"]
+    },
+    "OnlineClass": {
+      "title": "OnlineClass",
+      "description": "Scheduled online class with Meet/Zoom link visible strictly to accepted students/parents and teacher.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "classType": { "type": "string", "enum": ["one_to_one", "group"] },
+        "scheduledAtIso": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "durationMinutes": { "type": "integer" },
+        "timezone": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "meetLink": { "type": "string", "minLength": 12, "maxLength": 260, "pattern": "^https://([a-z0-9-]+\\.)?(meet\\.google\\.com|zoom\\.us)/.*$" },
+        "acceptedUids": { "type": "array" },
+        "attendedUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["scheduled", "rescheduled", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["classId", "teacherUid", "teacherName", "title", "subject", "classType", "scheduledAtIso", "durationMinutes", "timezone", "meetLink", "acceptedUids", "attendedUids", "status", "createdAt", "updatedAt"]
+    },
+    "ClassNote": {
+      "title": "ClassNote",
+      "description": "Study note or limited-type file shared strictly within an accepted online class.",
+      "type": "object",
+      "properties": {
+        "noteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "fileName": { "type": "string", "maxLength": 120 },
+        "mimeType": { "type": "string", "maxLength": 80 },
+        "fileDataUrl": { "type": "string", "maxLength": 450000 },
+        "participantUids": { "type": "array" },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["noteId", "classId", "authorUid", "authorName", "title", "text", "participantUids", "createdAt"]
+    },
+    "TeacherReview": {
+      "title": "TeacherReview",
+      "description": "Verified review (strictly once per teacher) allowed only after teacher marks student/parent attended.",
+      "type": "object",
+      "properties": {
+        "reviewId": { "type": "string", "minLength": 1, "maxLength": 260, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reviewerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reviewerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "minLength": 4, "maxLength": 600 },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["reviewId", "teacherUid", "reviewerUid", "reviewerName", "classId", "rating", "comment", "createdAt"]
+    },
+    "SuspendedUser": {
+      "title": "SuspendedUser",
+      "description": "Admin-managed account suspension blocking Jobs, Network, and Teacher Connect actions.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "suspendedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["uid", "reason", "suspendedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/userAccounts/{uid}": { "schema": { "$ref": "#/entities/UserAccount" }, "description": "Private 18+ account info and PII." },
+    "/userLearningSync/{uid}": { "schema": { "$ref": "#/entities/UserLearningSync" }, "description": "Synced learning progress for authenticated users." },
+    "/profiles/{uid}": { "schema": { "$ref": "#/entities/PublicProfile" }, "description": "18+ professional profile for jobs and networking." },
+    "/profileResumes/{uid}": { "schema": { "$ref": "#/entities/ProfileResume" }, "description": "Owner PDF resume accessible only to owner and applied employers." },
+    "/employers/{uid}": { "schema": { "$ref": "#/entities/Employer" }, "description": "Employer registration and admin verification status." },
+    "/jobs/{jobId}": { "schema": { "$ref": "#/entities/JobListing" }, "description": "Job postings from approved employers." },
+    "/jobApplications/{appId}": { "schema": { "$ref": "#/entities/JobApplication" }, "description": "Job applications." },
+    "/savedJobs/{savedId}": { "schema": { "$ref": "#/entities/SavedJob" }, "description": "Saved jobs per user." },
+    "/connections/{connId}": { "schema": { "$ref": "#/entities/Connection" }, "description": "User connection requests and accepted connections." },
+    "/follows/{followId}": { "schema": { "$ref": "#/entities/Follow" }, "description": "User follow relationships." },
+    "/posts/{postId}": { "schema": { "$ref": "#/entities/NetworkPost" }, "description": "Community feed posts." },
+    "/posts/{postId}/likes/{uid}": { "schema": { "$ref": "#/entities/PostLike" }, "description": "Post likes." },
+    "/posts/{postId}/comments/{commentId}": { "schema": { "$ref": "#/entities/PostComment" }, "description": "Post comments." },
+    "/chats/{connId}/messages/{msgId}": { "schema": { "$ref": "#/entities/ChatMessage" }, "description": "Private chat messages between accepted connections." },
+    "/notifications/{notifId}": { "schema": { "$ref": "#/entities/NotificationItem" }, "description": "User notifications." },
+    "/safetyReports/{reportId}": { "schema": { "$ref": "#/entities/SafetyReport" }, "description": "Safety reports for admin moderation." },
+    "/userBlocks/{blockId}": { "schema": { "$ref": "#/entities/UserBlock" }, "description": "User blocks." },
+    "/teacherProfiles/{uid}": { "schema": { "$ref": "#/entities/TeacherProfile" }, "description": "Online teacher directory profiles requiring admin approval." },
+    "/teacherVerifications/{uid}": { "schema": { "$ref": "#/entities/TeacherVerificationDoc" }, "description": "Private verification documents deleted by admin immediately after review." },
+    "/classRequests/{reqId}": { "schema": { "$ref": "#/entities/ClassRequest" }, "description": "Class requests sent by 18+ adults or parent/guardian accounts." },
+    "/teacherChats/{reqId}/messages/{msgId}": { "schema": { "$ref": "#/entities/TeacherChatMessage" }, "description": "Accepted-only chat between teacher and 18+ adult/parent." },
+    "/onlineClasses/{classId}": { "schema": { "$ref": "#/entities/OnlineClass" }, "description": "Scheduled online classes with private Meet/Zoom link restricted to accepted participants." },
+    "/onlineClasses/{classId}/notes/{noteId}": { "schema": { "$ref": "#/entities/ClassNote" }, "description": "Notes and limited files shared within an online class." },
+    "/teacherReviews/{reviewId}": { "schema": { "$ref": "#/entities/TeacherReview" }, "description": "Verified attended-only teacher reviews (once per teacher)." },
+    "/suspendedUsers/{uid}": { "schema": { "$ref": "#/entities/SuspendedUser" }, "description": "Admin-managed suspended user registry." }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Digital Learning Hub",
+  "description": "A 100% free digital learning platform for digital skills and languages in English and Malayalam. Founded by Muhammad Zakariya.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,3624 @@
+{
+  "outlines": {
+    "seo:beginner:en": {
+      "courseId": "seo",
+      "level": "beginner",
+      "uiLang": "en",
+      "generatedAt": "2026-11-29T07:46:35.127Z",
+      "modules": [
+        {
+          "index": 1,
+          "title": "How Search Engines Work and SEO Basics",
+          "description": "Learn the core ideas behind Search Engine Optimization and explore how search engines discover, organize, and display web pages on your screen.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "What Is SEO and Why Websites Need It",
+              "summary": "Discover what Search Engine Optimization means and how unpaid organic search results differ from paid advertisements at the top of a search page. You will explore real search layouts in your web browser.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Crawling, Indexing, and Ranking Explained",
+              "summary": "Understand the three main steps search engines use to read websites, store page information in a massive digital library, and decide which pages appear first for a search query.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Exploring Search Results in Incognito Mode",
+              "summary": "Open a private or incognito browser window using the top-right browser menu to view unbiased search results, featured snippets, and related search panels without saved personal history.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "title": "Finding the Right Keywords",
+          "description": "Practice discovering the exact words and phrases people type into search engines using free digital tools and simple spreadsheets.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Understanding Search Intent",
+              "summary": "Learn the four main reasons people search online—to learn, find a specific site, compare options, or buy—and match your content ideas to what users actually want to see.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Using Search Bar Autocomplete for Ideas",
+              "summary": "Type starter words into a search bar to view live autocomplete dropdown suggestions and expand the People Also Ask accordion panels to collect natural question-based keywords.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Navigating Google Keyword Planner",
+              "summary": "Open the Tools menu in Google Ads, select Keyword Planner, and click Discover new keywords to view search volume ranges and competition levels. Menu labels may vary slightly by account view.",
+              "estimatedMinutes": 12
+            },
+            {
+              "index": 4,
+              "title": "Organizing Keywords in a Spreadsheet",
+              "summary": "Export or copy your keyword list into Google Sheets or Excel, create columns for topic, intent, and priority, and use the Sort and Filter buttons to build a clean content plan.",
+              "estimatedMinutes": 8
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "title": "On-Page SEO Essentials",
+          "description": "Step through the exact editor panels inside a website builder or Content Management System (CMS) to make individual web pages clear for both readers and search engines.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Writing Title Tags and Meta Descriptions",
+              "summary": "Locate the SEO settings panel below your page editor in a CMS like WordPress (using an SEO plugin) or Shopify, fill in the Title and Meta Description input fields, and preview how your snippet looks.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Structuring Pages with Heading Tags",
+              "summary": "Use the formatting toolbar dropdown in your text editor to assign a single H1 heading for your main title and organize sections cleanly with H2 and H3 subheadings.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Creating Clean URLs and Internal Links",
+              "summary": "Open the Permalink or URL Slug box in the right-hand Document sidebar to shorten your page address, then highlight text and click the Insert Link icon to connect related pages on your own site.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 4,
+              "title": "Optimizing Images with Descriptive Alt Text",
+              "summary": "Click an image inside your Media Library or page block, locate the Alt Text input field in the Image Settings panel, and write a brief description that helps search engines and screen readers understand the visual.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "title": "Technical SEO Fundamentals for Beginners",
+          "description": "Use free web diagnostic tools to check your website health, submit site maps, and make sure your pages load smoothly on mobile screens.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Getting Started with Google Search Console",
+              "summary": "Walk through the digital setup screen in Google Search Console, choose between Domain or URL prefix property panels, and follow the step-by-step verification prompts for your website.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Submitting Your XML Sitemap",
+              "summary": "Select the Sitemaps tab in the left navigation sidebar of Google Search Console, type your sitemap file path into the Add a new sitemap field, and click the Submit button. Exact button placement may vary slightly with updates.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Testing Page Speed and Mobile Readiness",
+              "summary": "Paste your page address into PageSpeed Insights, click the Analyze button, and switch between the Mobile and Desktop tabs at the top to read your performance scores and improvement suggestions.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 4,
+              "title": "Checking Individual Pages with URL Inspection",
+              "summary": "Use the top search bar labeled Inspect any URL in Google Search Console to check whether a page is indexed, view the crawl status panel, and click Request Indexing after updating content.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "title": "Off-Page SEO and Tracking Your Progress",
+          "description": "Understand how links from other websites build trust and learn how to read simple performance charts to track your growth over time.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "What Are Backlinks and Why Quality Matters",
+              "summary": "Learn how links from reputable external websites act as helpful recommendations, and discover safe digital ways to earn mentions through helpful guides and online profiles.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Viewing Your Links Report",
+              "summary": "Open the Links tab near the bottom of the left sidebar in Google Search Console to explore the External links and Internal links panels and see which pages attract the most links.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Reading Clicks and Impressions in Performance Reports",
+              "summary": "Click the Performance tab in Google Search Console, adjust the Date filter button at the top, and review the Total clicks, Total impressions, and Queries table below the chart to spot your top-performing topics.",
+              "estimatedMinutes": 10
+            }
+          ]
+        }
+      ]
+    },
+    "excel:beginner:en": {
+      "courseId": "excel",
+      "level": "beginner",
+      "uiLang": "en",
+      "generatedAt": "2026-11-29T08:08:38.018Z",
+      "modules": [
+        {
+          "index": 1,
+          "title": "Getting Started with the Excel Workspace",
+          "description": "Build confidence opening Microsoft Excel, understanding the screen layout, and entering your first office data. Note that exact menu names and icons may vary slightly depending on your Excel version.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Exploring the Excel Interface",
+              "summary": "Take a guided tour of the Excel window, including the Ribbon tabs, Quick Access Toolbar, Name Box, Formula Bar, and worksheet grid. Learn how menu layouts can vary slightly across software versions.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Creating, Saving, and Opening Workbooks",
+              "summary": "Use the File tab to open Backstage view, start a blank workbook, and save your work safely using the Save As command in standard .xlsx format.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Entering and Editing Data in Cells",
+              "summary": "Practice clicking cells, typing text and numbers, confirming entries with Enter or Tab, and fixing mistakes using the Undo and Redo buttons on the Quick Access Toolbar.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 4,
+              "title": "Navigating and Managing Worksheets",
+              "summary": "Learn how to add new sheets with the Plus button, double-click sheet tabs to rename them, and reorder or delete tabs to keep office files tidy.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "title": "Formatting Spreadsheets for Office Use",
+          "description": "Turn plain numbers and text into clean, easy-to-read office sheets using the formatting tools on the Home tab.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Adjusting Rows, Columns, and Cell Alignment",
+              "summary": "Resize columns and rows by dragging borders or using AutoFit, and tidy up headings with the Wrap Text and Merge & Center buttons in the Alignment group.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Styling Text, Borders, and Cell Shading",
+              "summary": "Use the Font group on the Home tab to change font styles, apply Fill Color shading to headers, and add gridlines using the Borders dropdown menu.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Formatting Numbers, Dates, and Currency",
+              "summary": "Select cells and use the Number group dropdown to apply Date, Comma Style, and Accounting Number Format settings so financial figures align neatly.",
+              "estimatedMinutes": 12
+            },
+            {
+              "index": 4,
+              "title": "Copying Styles Quickly with Format Painter",
+              "summary": "Save time by using the Format Painter paintbrush button in the Clipboard group and applying built-in Cell Styles for consistent office reports.",
+              "estimatedMinutes": 8
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "title": "Basic Calculations with Formulas and Functions",
+          "description": "Let Excel do the math for daily office budgets and expense logs using simple formulas and built-in functions.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Writing Your First Arithmetic Formulas",
+              "summary": "Start formulas with an equals sign (=) in the Formula Bar and combine cell references with +, -, *, and / operators for addition, subtraction, multiplication, and division.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Using AutoSum and Essential Functions",
+              "summary": "Click the AutoSum button on the Home tab to total columns quickly, and practice typing SUM, AVERAGE, COUNT, MIN, and MAX functions for office summaries.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Copying Formulas with the Fill Handle",
+              "summary": "Drag the small square Fill Handle at the corner of a selected cell to copy formulas down a column, and learn how to lock a reference cell using dollar signs ($).",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 4,
+              "title": "Understanding and Fixing Common Formula Errors",
+              "summary": "Recognize common signs like ####, #DIV/0!, and #VALUE!, and inspect the Formula Bar step by step to correct typos or column widths.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "title": "Organizing and Reviewing Office Data",
+          "description": "Manage growing lists of inventory, attendance, or office expenses with sorting, filtering, and table tools.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Sorting Lists Alphabetically and Numerically",
+              "summary": "Use the Sort & Filter button on the Home or Data tab to arrange names from A to Z or sort expense amounts from highest to lowest.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Filtering Data to Find Specific Records",
+              "summary": "Turn on Filter dropdown arrows in column headers to show only the rows matching a specific category, date, or value, then clear filters when finished.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Freezing Panes and Finding Data Quickly",
+              "summary": "Keep header rows visible while scrolling using Freeze Panes on the View tab, and use the Find & Select tool to search or replace words across a sheet.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 4,
+              "title": "Converting Data Ranges into Excel Tables",
+              "summary": "Click the Table button on the Insert tab to turn a list into a structured Excel Table, unlocking the Table Design tab with Banded Rows and a Total Row checkbox.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "title": "Visualizing Data and Preparing Reports",
+          "description": "Present office figures clearly with simple charts and prepare clean digital or printable reports.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Creating Basic Column and Pie Charts",
+              "summary": "Highlight your summary data, open the Insert tab, and use the Charts group to build a Column chart for comparisons or a Pie chart for budget shares.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Customizing Chart Titles and Labels",
+              "summary": "Use the Chart Design tab and the Add Chart Element menu (or the Plus icon beside your chart) to edit the Chart Title, turn on Data Labels, and adjust the Legend.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Setting Up Pages and Exporting to PDF",
+              "summary": "Open the Page Layout tab to adjust Orientation, Margins, and Print Area, then use File > Export to save your spreadsheet as a clean, shareable PDF document.",
+              "estimatedMinutes": 10
+            }
+          ]
+        }
+      ]
+    },
+    "social-media-marketing:beginner:en": {
+      "courseId": "social-media-marketing",
+      "level": "beginner",
+      "uiLang": "en",
+      "generatedAt": "2026-11-29T08:17:54.413Z",
+      "modules": [
+        {
+          "index": 1,
+          "title": "Setting Up Digital Profiles for Marketing",
+          "description": "Learn how to turn personal social accounts into professional business profiles using built-in platform settings and management dashboards.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Switching to a Professional Account",
+              "summary": "Open the Instagram app settings menu, navigate to Account type and tools, and tap Switch to professional account. Follow the on-screen prompts to select a category, noting that menu names can vary slightly by app version.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Optimizing Your Bio and Action Buttons",
+              "summary": "Use the Edit Profile panel to upload a clear logo, write a short value statement, and configure Contact options or Call-to-Action buttons so visitors can reach you digitally.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Connecting Accounts in Meta Business Suite",
+              "summary": "Open Meta Business Suite in your web browser, go to the Settings panel, and link your Facebook Page and Instagram account to manage both from one workspace.",
+              "estimatedMinutes": 12
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "title": "Creating Visual Content and Captions",
+          "description": "Discover step-by-step workflows for designing graphics, editing short videos, and writing clear captions using accessible online tools.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Designing Social Graphics in Canva",
+              "summary": "Log into Canva, select an Instagram Post or Story template from the search bar, and customize text, fonts, and brand colors using the left-hand editing panel before clicking Share and Download.",
+              "estimatedMinutes": 12
+            },
+            {
+              "index": 2,
+              "title": "Editing Short Videos in CapCut",
+              "summary": "Start a new project in CapCut, import video clips onto the timeline, use the Split button to trim pauses, add Text or Auto Captions from the bottom toolbar, and export in high resolution.",
+              "estimatedMinutes": 12
+            },
+            {
+              "index": 3,
+              "title": "Writing Clear Captions and Selecting Hashtags",
+              "summary": "Structure your post text with a clear opening hook, helpful details, and a direct call to action, then use the platform search bar to find relevant, simple hashtags.",
+              "estimatedMinutes": 8
+            },
+            {
+              "index": 4,
+              "title": "Organizing a Digital Content Calendar",
+              "summary": "Set up a simple weekly table in Google Sheets with columns for Date, Platform, Content Type, Caption, and Status to keep your upcoming posts organized.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "title": "Publishing, Scheduling, and Community Management",
+          "description": "Master the workflow of planning posts in advance and responding to audience messages efficiently inside unified digital dashboards.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Scheduling Posts in Meta Business Suite",
+              "summary": "Open the Planner tab in Meta Business Suite, click the Create Post button, upload your media, paste your caption, and select Schedule instead of Publish Now to pick a future date and time.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Managing Comments and Messages in the Inbox",
+              "summary": "Navigate to the Inbox panel in Meta Business Suite to view Facebook comments, Instagram comments, and direct messages in one place, and set up Saved Replies for frequent questions.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Using Interactive Story Stickers to Spark Engagement",
+              "summary": "Create a Story, tap the Sticker icon at the top of the screen, and add Poll or Question stickers so followers can interact directly with your updates.",
+              "estimatedMinutes": 8
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "title": "Reading Basic Analytics and Insights",
+          "description": "Understand how to open built-in reporting dashboards and interpret beginner metrics to see which posts your audience enjoys most.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Navigating the Insights Dashboard",
+              "summary": "Click the Professional Dashboard button on your profile or open the Insights tab in Meta Business Suite to view your account performance over the last 7 or 30 days.",
+              "estimatedMinutes": 8
+            },
+            {
+              "index": 2,
+              "title": "Understanding Reach, Impressions, and Engagement",
+              "summary": "Locate the Accounts Reached and Accounts Engaged panels inside Insights to learn the difference between unique viewers, total views, and actions like likes, saves, and shares.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Finding Your Top-Performing Posts",
+              "summary": "Open the Content tab within Insights, use the Sort or Filter dropdown menus to rank posts by Reach or Saves, and note what topics worked best for future planning.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "title": "Beginner Basics of Social Media Ads",
+          "description": "Explore how paid promotions work in digital marketing tools, including setting a safe daily budget and choosing a target audience.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Comparing the Boost Post Button and Ads Manager",
+              "summary": "Learn when to use the simple Boost Post button directly under a post versus opening Meta Ads Manager from the All Tools menu for more detailed settings, keeping in mind interface labels may vary by update.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Setting Your Campaign Objective and Budget",
+              "summary": "Click the green Create button in Meta Ads Manager, choose a beginner objective like Traffic or Engagement, and adjust the Daily Budget field to control exactly how much you spend.",
+              "estimatedMinutes": 12
+            },
+            {
+              "index": 3,
+              "title": "Selecting a Basic Target Audience",
+              "summary": "Scroll to the Audience section in the ad set panel, enter your target Locations, set the Age and Gender sliders, and type broad topics into the Detailed Targeting box before reviewing your setup.",
+              "estimatedMinutes": 10
+            }
+          ]
+        }
+      ]
+    },
+    "video-editing:beginner:en": {
+      "courseId": "video-editing",
+      "level": "beginner",
+      "uiLang": "en",
+      "generatedAt": "2026-11-29T08:36:15.085Z",
+      "modules": [
+        {
+          "index": 1,
+          "title": "Introduction to Video Editing Fundamentals",
+          "description": "Understand the core concepts of non-linear editing and set up your digital workspace for a smooth workflow.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Understanding the Timeline and Project Workspace",
+              "summary": "Learn to navigate the interface, including the Project Panel, Source Monitor, and Timeline, which are common to most professional software.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "File Management and Importing Media",
+              "summary": "Discover how to organize your assets into folders and import video, audio, and image files into your project library.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Project Settings and Sequence Setup",
+              "summary": "Learn how to configure frame rates, resolution, and aspect ratios to match your source footage correctly.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "title": "Mastering the Cutting Techniques",
+          "description": "Learn the essential skills of trimming, slicing, and arranging your clips to build a coherent story.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "The Razor Tool and Blade Edits",
+              "summary": "Practice splitting clips and removing unwanted footage using the razor or blade tool found in your editing toolbar.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Ripple Edits and Gap Removal",
+              "summary": "Use ripple editing techniques to automatically shift surrounding clips when you add or delete segments, saving you time.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Using Markers for Organization",
+              "summary": "Learn to place markers on your timeline to highlight specific beats, dialogue, or points where you want to add transitions.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "title": "Adding Audio and Visual Flair",
+          "description": "Enhance your video by adding music, sound effects, and basic visual transitions between clips.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Working with Audio Tracks",
+              "summary": "Import music and sound effects, adjust clip volume, and learn the basics of audio gain for consistent levels.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Applying Transitions",
+              "summary": "Explore common transitions like dissolves and wipes. Note that names may vary based on your software version.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Text and Title Basics",
+              "summary": "Use the Text Tool to create simple title cards and lower-third overlays to introduce speakers or locations.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "title": "Basic Color and Speed Adjustments",
+          "description": "Learn how to improve the look of your footage and manipulate time to create professional effects.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Color Correction Basics",
+              "summary": "Adjust brightness, contrast, and white balance to fix underexposed or color-shifted clips.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Speed and Duration Controls",
+              "summary": "Master the speed/duration dialog box to create slow-motion or fast-motion effects on your clips.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Frame Hold and Freezing",
+              "summary": "Learn how to freeze a single frame of video to emphasize a moment or create a title screen.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "title": "Exporting Your Final Masterpiece",
+          "description": "Prepare your timeline for the final output so it can be shared across various digital platforms.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Understanding Export Formats and Codecs",
+              "summary": "Learn the difference between common formats like MP4 and MOV and choose the best settings for your project.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Rendering and Exporting",
+              "summary": "Configure your final export settings, select your destination folder, and initiate the rendering process.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Reviewing Your Export",
+              "summary": "Learn the best practices for checking your exported file for synchronization issues or playback errors before sharing.",
+              "estimatedMinutes": 10
+            }
+          ]
+        }
+      ]
+    },
+    "power-bi:advanced:en": {
+      "courseId": "power-bi",
+      "level": "advanced",
+      "uiLang": "en",
+      "generatedAt": "2026-11-29T08:38:07.168Z",
+      "modules": [
+        {
+          "index": 1,
+          "title": "Advanced Data Modeling with DAX",
+          "description": "Master complex calculation logic using Data Analysis Expressions to drive deeper insights.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Deep Dive into Iterator Functions",
+              "summary": "Learn how to use SUMX, AVERAGEX, and RANKX to perform row-by-row calculations effectively.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Time Intelligence Patterns",
+              "summary": "Implement advanced time-based calculations like Year-to-Date, Same Period Last Year, and Rolling Averages.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Managing Complex Relationships",
+              "summary": "Understand how to handle many-to-many relationships and use CROSSFILTER to control data flow.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "title": "Advanced Visualization Techniques",
+          "description": "Go beyond standard charts to build interactive and highly customized report interfaces.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Custom Visuals and Tooltips",
+              "summary": "Create personalized report-page tooltips and integrate custom visuals from the marketplace.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Dynamic Formatting with Measures",
+              "summary": "Use DAX to dynamically change the colors and labels of visuals based on user selection.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Bookmarks and Selection Panes",
+              "summary": "Build app-like navigation and toggles using the Bookmark and Selection panes.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "title": "Power Query M Advanced Transformations",
+          "description": "Optimize your data preparation workflows using the Advanced Editor and M language.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Introduction to the M Language",
+              "summary": "Explore the Advanced Editor to write custom M code for complex data cleaning tasks.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Parameterizing Queries",
+              "summary": "Use Parameters to create flexible reports that can switch data sources without manual editing.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Query Folding and Performance",
+              "summary": "Learn how to ensure your transformations push back to the source database for faster loading.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "title": "Performance Optimization and Governance",
+          "description": "Learn how to monitor, debug, and secure your Power BI reports for enterprise use.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Using Performance Analyzer",
+              "summary": "Identify slow visuals and complex DAX queries using the built-in Performance Analyzer panel.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Row-Level Security (RLS)",
+              "summary": "Define security roles to restrict data access based on user credentials.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Dataset Best Practices",
+              "summary": "Optimize model size and schema design to improve refresh times and overall responsiveness.",
+              "estimatedMinutes": 10
+            }
+          ]
+        }
+      ]
+    },
+    "seo:beginner:ml": {
+      "courseId": "seo",
+      "level": "beginner",
+      "uiLang": "ml",
+      "generatedAt": "2026-11-30T09:26:12.536Z",
+      "modules": [
+        {
+          "index": 1,
+          "title": "SEO അടിസ്ഥാനങ്ങൾ (SEO Basics)",
+          "description": "സെർച്ച് എഞ്ചിൻ ഒപ്റ്റിമൈസേഷൻ എന്നാൽ എന്താണെന്നും അത് എങ്ങനെ പ്രവർത്തിക്കുന്നുവെന്നും മനസ്സിലാക്കാം.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "SEO എന്താണ്?",
+              "summary": "സെർച്ച് എഞ്ചിനുകളിൽ (Search Engines) നിങ്ങളുടെ വെബ്‌സൈറ്റ് മുന്നിലെത്തിക്കാനുള്ള അടിസ്ഥാന തത്വങ്ങൾ.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "സെർച്ച് എഞ്ചിനുകൾ എങ്ങനെ പ്രവർത്തിക്കുന്നു?",
+              "summary": "Google പോലുള്ള സെർച്ച് എഞ്ചിനുകൾ എങ്ങനെ വെബ് പേജുകൾ ക്രോൾ (Crawling) ചെയ്യുകയും ഇൻഡെക്സ് (Indexing) ചെയ്യുകയും ചെയ്യുന്നു എന്ന് പഠിക്കാം.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "SEO-യുടെ പ്രാധാന്യം",
+              "summary": "വെബ്‌സൈറ്റിലേക്ക് സൗജന്യ ട്രാഫിക് (Organic Traffic) എത്തിക്കാൻ SEO എങ്ങനെ സഹായിക്കുന്നു.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "title": "കീവേഡ് റിസർച്ച് (Keyword Research)",
+          "description": "ഉപയോക്താക്കൾ എന്താണ് തിരയുന്നത് എന്ന് കണ്ടെത്തുന്നതിനുള്ള രീതികൾ.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "കീവേഡ് എന്നാൽ എന്ത്?",
+              "summary": "ഉപയോക്താക്കൾ സെർച്ച് ബാറിൽ ടൈപ്പ് ചെയ്യുന്ന വാക്കുകളാണ് കീവേഡുകൾ. ഇവ എങ്ങനെ തിരഞ്ഞെടുക്കാം.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Keyword Research ടൂളുകൾ",
+              "summary": "Google Keyword Planner പോലുള്ള ടൂളുകൾ ഉപയോഗിച്ച് കീവേഡുകൾ കണ്ടെത്തുന്നത് എങ്ങനെ.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Short-tail vs Long-tail കീവേഡുകൾ",
+              "summary": "കുറഞ്ഞ വാക്കുകളും കൂടുതൽ വാക്കുകളും ഉള്ള കീവേഡുകൾ തമ്മിലുള്ള വ്യത്യാസം.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "title": "ഓൺ-പേജ് SEO (On-Page SEO)",
+          "description": "വെബ്‌സൈറ്റിലെ ഓരോ പേജും മെച്ചപ്പെടുത്തുന്നതിനുള്ള മാർഗ്ഗങ്ങൾ.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Title Tag, Meta Description",
+              "summary": "സെർച്ച് റിസൾട്ടിൽ കാണുന്ന തലക്കെട്ടും വിവരണവും എങ്ങനെ ആകർഷകമാക്കാം.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Heading Tags (H1, H2, H3)",
+              "summary": "കണ്ടന്റ് ശരിയായി ക്രമീകരിക്കാൻ Heading ടാഗുകൾ ഉപയോഗിക്കുന്ന രീതി.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "ഇമേജ് ഒപ്റ്റിമൈസേഷൻ (Image Optimization)",
+              "summary": "ചിത്രങ്ങളുടെ ഫയൽ സൈസ് കുറയ്ക്കുകയും Alt Text ചേർക്കുകയും ചെയ്യുന്നത് വഴി SEO മെച്ചപ്പെടുത്താം.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "title": "ഓഫ്-പേജ് SEO (Off-Page SEO)",
+          "description": "വെബ്‌സൈറ്റിന് പുറത്തുള്ള കാര്യങ്ങൾ വഴി റാങ്കിംഗ് മെച്ചപ്പെടുത്തുന്നു.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "ബാക്ക്‌ലിങ്കുകൾ (Backlinks) എന്താണ്?",
+              "summary": "മറ്റ് വെബ്‌സൈറ്റുകളിൽ നിന്ന് നിങ്ങളുടെ സൈറ്റിലേക്കുള്ള ലിങ്കുകളുടെ പ്രാധാന്യം.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Link Building രീതികൾ",
+              "summary": "ഗുണനിലവാരമുള്ള വെബ്സൈറ്റുകളിൽ നിന്ന് ലിങ്കുകൾ നേടാനുള്ള പ്രായോഗിക വഴികൾ.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "സോഷ്യൽ മീഡിയയും SEO-യും",
+              "summary": "സോഷ്യൽ മീഡിയയിലൂടെ വെബ്സൈറ്റ് ട്രാഫിക് വർദ്ധിപ്പിക്കുന്നത് എങ്ങനെ.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "title": "SEO ടൂളുകളും റിപ്പോർട്ടിംഗും",
+          "description": "പ്രകടനങ്ങൾ വിലയിരുത്തുന്നതിനുള്ള പ്രധാന ടൂളുകൾ.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Google Search Console",
+              "summary": "വെബ്‌സൈറ്റിന്റെ പ്രകടനം വിലയിരുത്താൻ Google-ന്റെ സൗജന്യ ടൂൾ എങ്ങനെ സെറ്റപ്പ് ചെയ്യാം.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Google Analytics",
+              "summary": "സൈറ്റിലേക്ക് എത്ര ആളുകൾ വരുന്നുണ്ടെന്നും അവർ എന്താണ് ചെയ്യുന്നതെന്നും നിരീക്ഷിക്കാം.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "റിപ്പോർട്ട് തയ്യാറാക്കൽ",
+              "summary": "SEO പ്രവർത്തനങ്ങളുടെ ഫലങ്ങൾ എങ്ങനെ പരിശോധിക്കുകയും മെച്ചപ്പെടുത്തുകയും ചെയ്യാം.",
+              "estimatedMinutes": 10
+            }
+          ]
+        }
+      ]
+    },
+    "excel:beginner:ml": {
+      "courseId": "excel",
+      "level": "beginner",
+      "uiLang": "ml",
+      "generatedAt": "2026-11-30T09:26:37.620Z",
+      "modules": [
+        {
+          "index": 1,
+          "title": "മൈക്രോസോഫ്റ്റ് എക്സൽ അടിസ്ഥാനങ്ങൾ (Excel Basics)",
+          "description": "എക്സൽ ഇന്റർഫേസ് പരിചയപ്പെടലും ബേസിക് സെറ്റിങ്‌സും മനസ്സിലാക്കാം.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Excel Interface പരിചയപ്പെടാം",
+              "summary": "Excel തുറക്കുമ്പോൾ കാണുന്ന Ribbon, Tabs, Quick Access Toolbar എന്നിവയെക്കുറിച്ച് മനസ്സിലാക്കാം.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Worksheet കൈകാര്യം ചെയ്യൽ",
+              "summary": "പുതിയ Worksheet ചേർക്കുന്നതും പേര് മാറ്റുന്നതും Tab കളർ ചെയ്യുന്നതും എങ്ങനെ എന്ന് പഠിക്കാം.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Data Entry എളുപ്പമാക്കാം",
+              "summary": "സെല്ലുകളിൽ വിവരങ്ങൾ ടൈപ്പ് ചെയ്യുന്നതും, എഡിറ്റ് ചെയ്യുന്നതും, ഡിലീറ്റ് ചെയ്യുന്നതും പഠിക്കാം.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "title": "Data Formatting രീതികൾ",
+          "description": "ഡാറ്റ ഭംഗിയാക്കാനും വായിക്കാൻ എളുപ്പമാക്കാനും സഹായിക്കുന്ന ടൂളുകൾ.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Font and Alignment",
+              "summary": "അക്ഷരങ്ങളുടെ വലിപ്പം, ബോൾഡ് (Bold), നിറം എന്നിവ മാറ്റാനും ടെക്സ്റ്റ് അലൈൻ ചെയ്യാനും പഠിക്കാം.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Cells and Borders",
+              "summary": "സെല്ലുകൾക്ക് ബോർഡർ (Border) നൽകുന്നതും, സെല്ലുകളുടെ വലിപ്പം (Row Height/Column Width) ക്രമീകരിക്കുന്നതും പഠിക്കാം.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Number Formatting",
+              "summary": "സംഖ്യകളെ കറൻസി (Currency), ഡേറ്റ് (Date), അല്ലെങ്കിൽ ശതമാനം (Percentage) ഫോർമാറ്റിലേക്ക് മാറ്റാം.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "title": "ലളിതമായ കണക്കുകൂട്ടലുകൾ (Basic Calculations)",
+          "description": "എക്സലിലെ ഫോർമുലകൾ ഉപയോഗിച്ച് വേഗത്തിൽ കണക്കുകൾ ചെയ്യാൻ പഠിക്കാം.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Basic Arithmetic",
+              "summary": "സെല്ലുകൾ ഉപയോഗിച്ച് കൂട്ടൽ (+), കുറയ്ക്കൽ (-), ഗുണനം (*), ഹരണം (/) എന്നിവ ചെയ്യാം.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "AutoSum ഉപയോഗിക്കാം",
+              "summary": "AutoSum ബട്ടൺ ഉപയോഗിച്ച് പെട്ടെന്ന് സംഖ്യകളുടെ തുക (Sum) കാണാൻ പഠിക്കാം.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Basic Functions",
+              "summary": "AVERAGE, MIN, MAX എന്നീ ലളിതമായ ഫങ്ക്ഷനുകൾ ഉപയോഗിച്ച് വിവരങ്ങൾ വിശകലനം ചെയ്യാം.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "title": "ഡാറ്റ മാനേജ്‌മെന്റ് (Data Management)",
+          "description": "കൂടുതൽ ഡാറ്റ കൈകാര്യം ചെയ്യാനും ക്രമീകരിക്കാനും സഹായിക്കുന്ന ടൂളുകൾ.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Sorting and Filtering",
+              "summary": "ഡാറ്റയെ അക്ഷരമാലാക്രമത്തിലോ സംഖ്യകളുടെ അടിസ്ഥാനത്തിലോ ക്രമീകരിക്കാനും ഫിൽറ്റർ (Filter) ചെയ്യാനും പഠിക്കാം.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Find and Replace",
+              "summary": "വലിയ ലിസ്റ്റുകളിൽ നിന്ന് വിവരങ്ങൾ തിരയാനും (Find), തെറ്റായ വിവരങ്ങൾ തിരുത്താനും (Replace) പഠിക്കാം.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Freeze Panes",
+              "summary": "സ്ക്രോൾ ചെയ്യുമ്പോൾ ഹെഡിംഗുകൾ മറഞ്ഞുപോകാതിരിക്കാൻ Freeze Panes ടൂൾ ഉപയോഗിക്കാം.",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "title": "പ്രിന്റിംഗും ഫയൽ സേവിംഗും",
+          "description": "തയ്യാറാക്കിയ ഡാറ്റ പ്രിന്റ് എടുക്കാനും സേവ് ചെയ്യാനുമുള്ള മാർഗ്ഗങ്ങൾ.",
+          "lessons": [
+            {
+              "index": 1,
+              "title": "Page Setup",
+              "summary": "പേജ് സൈസ് (A4/Legal), മാർജിൻ (Margin) എന്നിവ ക്രമീകരിക്കാം.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 2,
+              "title": "Print Preview and Print",
+              "summary": "പ്രിന്റ് എടുക്കുന്നതിന് മുൻപ് പ്രിവ്യൂ നോക്കി സെറ്റിങ്‌സ് ശരിയാക്കാം.",
+              "estimatedMinutes": 10
+            },
+            {
+              "index": 3,
+              "title": "Saving Files",
+              "summary": "ഫയലുകൾ വ്യത്യസ്ത ഫോർമാറ്റുകളിൽ (Excel Workbook/PDF) സേവ് ചെയ്യാൻ പഠിക്കാം.",
+              "estimatedMinutes": 10
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "lessons": {
+    "seo:beginner:1:1:en": {
+      "courseId": "seo",
+      "level": "beginner",
+      "moduleIndex": 1,
+      "lessonIndex": 1,
+      "uiLang": "en",
+      "title": "What Is SEO and Why Websites Need It",
+      "learningGoals": [
+        "Define Search Engine Optimization (SEO) in simple terms.",
+        "Distinguish between unpaid organic search results and paid advertisements.",
+        "Identify the main parts of a Search Engine Results Page (SERP) inside a web browser.",
+        "Explain why websites need SEO to attract steady, long-term visitors."
+      ],
+      "sections": [
+        {
+          "heading": "1. What Is Search Engine Optimization (SEO)?",
+          "explanation": "Search Engine Optimization, or SEO, is the practice of improving a website so search engines can easily understand its content and show it to people searching for related topics. Search engines want to give users the most helpful, accurate answers. When a website uses clear headings, relevant words, and helpful information, search engines reward it by placing it higher on the results page.",
+          "example": "Imagine you write a digital guide on how to care for indoor plants. By giving the page a clear title like Beginner Guide to Indoor Plant Care and organizing watering tips into simple sections, someone searching for how to keep a houseplant alive is much more likely to find your guide.",
+          "steps": [
+            "Open your web browser (such as Chrome, Edge, Firefox, or Safari).",
+            "Click the three-dot or three-line Menu button in the top-right corner of the browser window.",
+            "Select New Incognito Window or New Private Window so your personal search history does not change the results.",
+            "Type a simple question like how to brew green tea into the address bar and press Enter."
+          ]
+        },
+        {
+          "heading": "2. Organic Results vs. Paid Advertisements",
+          "explanation": "When you search for something online, the page of results you see is called a Search Engine Results Page (SERP). Most SERPs display two main types of listings: paid advertisements and organic results. Paid advertisements appear when businesses pay the search engine to show their link at the very top or bottom of the page, usually marked with a small label such as Sponsored or Ad. Organic results are unpaid listings selected automatically by the search engine because their content matches what the user is looking for.",
+          "example": "If you search for noise cancelling headphones, the first few links or product boxes at the top are often marked Sponsored because electronics stores paid for that placement. Just below those ads, you will see unpaid organic results such as independent tech review articles and buying guides.",
+          "steps": [
+            "Look at the top of your search results page in the private browser window.",
+            "Scan above the first few website titles to spot any bold label that says Sponsored or Ad.",
+            "Scroll down past the labeled ads until you reach the first website link without a Sponsored or Ad tag.",
+            "Notice that organic results do not require the website owner to pay each time someone clicks the link."
+          ]
+        },
+        {
+          "heading": "3. Anatomy of an Organic Search Result",
+          "explanation": "Each organic listing on a search results page gives you a quick preview before you click. This preview usually contains three visible parts: the web address (URL) or site name at the top, the clickable blue Title Link in the middle, and a short two-line summary called a snippet underneath. Website creators optimize these parts so both search engines and human readers instantly know what the page is about.",
+          "example": "A cooking website might show the site name at the top, a clear Title Link reading Easy 15-Minute Vegetable Soup Recipe, and a snippet describing the ingredients and cooking time. This clear preview helps a hungry searcher feel confident clicking the link.",
+          "steps": [
+            "Hover your mouse cursor over an organic blue Title Link without clicking it to see the full web address preview in the bottom-left corner of your browser.",
+            "Read the short gray text snippet directly beneath the Title Link to see which words match your search.",
+            "Click the Title Link to open the webpage, then look at the browser tab at the top of the screen to see how the page title matches what appeared in the search results."
+          ]
+        },
+        {
+          "heading": "4. Why Websites Need SEO",
+          "explanation": "Almost every website needs visitors, whether it is an online store, a personal blog, a school resource, or a local service page. Paying for advertisements can bring quick visitors, but the traffic stops the moment you stop paying. SEO helps websites earn free, continuous visibility from people who are actively looking for information, products, or solutions. Users also tend to trust organic results because websites cannot simply buy their way into top organic spots.",
+          "example": "A free online math tutoring site publishes clear step-by-step algebra lessons. Because the pages are well-organized and easy for search engines to read, students discover those lessons every day through organic search without the tutoring site spending money on daily ads.",
+          "steps": [
+            "Return to your search results tab by clicking the Back arrow button in the top-left corner of your browser.",
+            "Press Ctrl+F on Windows (or Command+F on Mac) to open the Find in Page search bar inside your browser.",
+            "Type one key word from your original search query into the Find box and press Enter.",
+            "Observe how often that word appears highlighted in the organic Title Links and snippets, showing why matching user search words helps websites get noticed."
+          ]
+        }
+      ],
+      "diagramOrTable": {
+        "caption": "Organic Search Results vs. Paid Advertisements",
+        "headers": [
+          "Feature",
+          "Organic Search Results",
+          "Paid Advertisements"
+        ],
+        "rows": [
+          [
+            "Cost to Website Owner",
+            "Free per click (earned through quality and relevance)",
+            "Paid per click or per view by the advertiser"
+          ],
+          [
+            "Page Label",
+            "No ad label shown",
+            "Marked with a Sponsored or Ad tag"
+          ],
+          [
+            "Typical Position",
+            "Middle and main area of the results page",
+            "Very top or bottom of the results page"
+          ],
+          [
+            "How Placement Is Decided",
+            "Search engine algorithms evaluating relevance and helpfulness",
+            "Advertising budget, bidding, and ad relevance"
+          ],
+          [
+            "Long-Term Effect",
+            "Can keep bringing visitors over time without ongoing ad spend",
+            "Stops appearing as soon as the ad budget ends"
+          ]
+        ]
+      },
+      "languageItems": [],
+      "difficultWords": [
+        {
+          "word": "SEO (Search Engine Optimization)",
+          "meaning": "The process of improving a website so it appears higher in unpaid search engine results."
+        },
+        {
+          "word": "SERP (Search Engine Results Page)",
+          "meaning": "The webpage displayed by a search engine right after you type a query and press Enter."
+        },
+        {
+          "word": "Organic Results",
+          "meaning": "Unpaid website listings shown because the search engine considers them relevant and helpful."
+        },
+        {
+          "word": "Paid Advertisements",
+          "meaning": "Promoted links marked Sponsored or Ad that businesses pay to display on a search results page."
+        },
+        {
+          "word": "Snippet",
+          "meaning": "The short preview text shown below a clickable Title Link on a search results page."
+        }
+      ],
+      "keyPoints": [
+        "SEO helps search engines understand your website and match it to what people are searching for.",
+        "Paid advertisements are labeled Sponsored or Ad and require ongoing payment, while organic results are free to earn.",
+        "A standard organic search listing includes a site name or URL, a clickable Title Link, and a descriptive snippet.",
+        "Using a Private or Incognito browser window lets you view search results with less influence from your personal history.",
+        "Strong SEO builds lasting, trustworthy website traffic without paying for every single click."
+      ],
+      "practiceActivity": "Open a New Incognito Window or New Private Window in your web browser and search for best free photo editing software. Count how many results at the top have a Sponsored or Ad label, then scroll to the first organic result without an ad label. Write down or note in a digital notepad the exact Title Link and one helpful detail from its snippet that explains why it matches the search.",
+      "softwareNote": "Menu labels such as New Incognito Window, New Private Window, and Find in Page, as well as the exact wording of Sponsored or Ad tags, may vary slightly depending on your web browser, device, and search engine version.",
+      "generatedAt": "2026-11-29T07:51:54.135Z",
+      "verified": true
+    },
+    "excel:beginner:1:1:en": {
+      "courseId": "excel",
+      "level": "beginner",
+      "moduleIndex": 1,
+      "lessonIndex": 1,
+      "uiLang": "en",
+      "title": "Exploring the Excel Interface",
+      "learningGoals": [
+        "Identify the main parts of the Excel window, including the Ribbon and Quick Access Toolbar.",
+        "Locate and use the Name Box and Formula Bar to track and edit data.",
+        "Navigate the worksheet grid using columns, rows, cells, and sheet tabs.",
+        "Recognize how menu layouts and icons can vary slightly across different Excel versions."
+      ],
+      "sections": [
+        {
+          "heading": "The Top Command Center: Quick Access Toolbar and Ribbon",
+          "explanation": "At the very top of your Excel window sits the Quick Access Toolbar, a small strip of icons for tasks you use often, such as Save, Undo, and Redo. Directly below it is the Ribbon, which is the wide horizontal strip holding all of Excel's main tools. The Ribbon is organized into tabs like Home, Insert, Page Layout, and Formulas. Clicking a tab reveals groups of related buttons, such as Font or Alignment on the Home tab.",
+          "example": "Imagine you are creating a monthly household expense tracker and accidentally delete a number. Instead of searching through menus, you can immediately click the curved Undo arrow on the Quick Access Toolbar to bring your number back, and then click the Home tab on the Ribbon to make your column headings bold.",
+          "steps": [
+            "Open a blank workbook in Microsoft Excel and look at the top-left corner above the menus to locate the Save, Undo, and Redo icons on the Quick Access Toolbar.",
+            "Click the small downward arrow next to the Quick Access Toolbar to see a list of extra shortcuts you can turn on or off.",
+            "Click through the Ribbon tabs such as Home, Insert, and View to watch the tool buttons change below."
+          ]
+        },
+        {
+          "heading": "Tracking Your Data: The Name Box and Formula Bar",
+          "explanation": "Just below the Ribbon, you will find two essential boxes side by side. On the left is the Name Box, which always displays the address of the cell you currently have selected. Next to it is the long white strip called the Formula Bar, which shows the exact text, number, or calculation typed inside that selected cell. Typing directly in the Formula Bar is helpful when you want to edit long text or formulas cleanly.",
+          "example": "Suppose you are building a college project budget and cell C5 displays the total 250. When you click cell C5, the Name Box confirms you are in C5, while the Formula Bar might reveal the underlying calculation =C2+C3+C4 rather than just the number 250.",
+          "steps": [
+            "Click any empty rectangle in the grid and look at the Name Box on the left to read its column letter and row number.",
+            "Click inside the white Formula Bar area, type Hello Excel, and press the Enter key on your keyboard.",
+            "Click back on that same cell and notice how the text appears both inside the cell and inside the Formula Bar."
+          ]
+        },
+        {
+          "heading": "The Worksheet Grid: Columns, Rows, Cells, and Sheet Tabs",
+          "explanation": "The large grid taking up most of the screen is your worksheet. Vertical sections running up and down are called columns and are labeled with letters (A, B, C, and so on). Horizontal sections running left to right are called rows and are labeled with numbers (1, 2, 3, and so on). Every single box where a column and row meet is called a cell. At the bottom-left of the grid, you will see Sheet Tabs (such as Sheet1) that let you organize separate pages inside one workbook file.",
+          "example": "If you are organizing a weekly study schedule, you can put days of the week across Row 1 in columns B through F, list hours down Column A, and use Sheet1 for Fall Semester and add a second tab for Spring Semester.",
+          "steps": [
+            "Move your mouse over the letter B at the top of the grid and click it to highlight the entire column, then click the number 4 on the left to highlight Row 4.",
+            "Click the box where column B and row 4 meet to make B4 your active cell, then use the arrow keys on your keyboard to move around the grid.",
+            "Look at the bottom-left corner of the window, click the plus (+) button next to Sheet1 to add a new worksheet tab, and click Sheet1 to switch back."
+          ]
+        },
+        {
+          "heading": "How the Interface Varies Across Versions",
+          "explanation": "While the core parts of Excel stay the same, the exact look of buttons and menus can differ slightly depending on whether you use Microsoft 365, Excel 2021, Excel 2019, Excel for Mac, or Excel for the Web in your browser. For example, Excel for the Web sometimes displays a simpler, single-line Ribbon by default, and Mac users see an extra top menu bar outside the Excel window. Knowing where core tools live helps you adapt quickly on any computer.",
+          "example": "If you practice at home on Windows Microsoft 365 and later open your file on a school Chromebook using Excel for the Web, the Quick Access Toolbar may be hidden or simplified, and the Ribbon might appear in a compact single row until you switch it to the Classic Ribbon view.",
+          "steps": [
+            "Look at the far right side of the Ribbon for a small upward arrow or Ribbon Display Options icon to see how you can collapse or expand your Ribbon for more screen space.",
+            "If you are using Excel for the Web, check the top-right corner of the Ribbon for a toggle or dropdown that switches between Simplified Ribbon and Classic Ribbon."
+          ]
+        }
+      ],
+      "diagramOrTable": {
+        "caption": "Quick Reference Guide to the Excel Workspace",
+        "headers": [
+          "Interface Element",
+          "Where to Find It",
+          "Main Purpose"
+        ],
+        "rows": [
+          [
+            "Quick Access Toolbar",
+            "Top-left corner above the Ribbon",
+            "Gives one-click access to Save, Undo, and Redo"
+          ],
+          [
+            "Ribbon",
+            "Wide strip across the upper window",
+            "Holds tabbed tool groups like Home, Insert, and View"
+          ],
+          [
+            "Name Box",
+            "Left side directly below the Ribbon",
+            "Shows the address of the active cell and lets you jump to cells"
+          ],
+          [
+            "Formula Bar",
+            "Long white box next to the Name Box",
+            "Displays and edits the exact text, number, or formula in a cell"
+          ],
+          [
+            "Columns and Rows",
+            "Top letters (A, B, C) and left numbers (1, 2, 3)",
+            "Form the grid coordinates that identify every cell"
+          ],
+          [
+            "Sheet Tabs",
+            "Bottom-left corner of the grid",
+            "Allows switching between or adding worksheets inside one file"
+          ]
+        ]
+      },
+      "languageItems": [],
+      "difficultWords": [
+        {
+          "word": "Ribbon",
+          "meaning": "The wide strip of tabs and tool buttons across the top of the Excel window."
+        },
+        {
+          "word": "Quick Access Toolbar",
+          "meaning": "A small, customizable bar at the very top of Excel that holds one-click buttons like Save and Undo."
+        },
+        {
+          "word": "Name Box",
+          "meaning": "The small box to the left of the Formula Bar that displays the address of the currently selected cell."
+        },
+        {
+          "word": "Formula Bar",
+          "meaning": "The white bar above the worksheet grid where you can view, enter, or edit the exact contents of a cell."
+        },
+        {
+          "word": "Active Cell",
+          "meaning": "The currently selected box in the worksheet grid, outlined with a thick border and ready for typing."
+        }
+      ],
+      "keyPoints": [
+        "The Ribbon organizes Excel commands into clear tabs like Home, Insert, and Formulas.",
+        "The Quick Access Toolbar keeps everyday actions like Save, Undo, and Redo within immediate reach.",
+        "Every cell has a unique address made of its column letter and row number, always shown in the Name Box.",
+        "The Formula Bar displays the true content or formula inside a cell, making editing easy.",
+        "One Excel workbook can contain multiple pages managed through the Sheet Tabs at the bottom-left.",
+        "Button shapes and Ribbon spacing may vary slightly across desktop, Mac, and web browser versions of Excel."
+      ],
+      "practiceActivity": "Take 3 minutes to explore Excel hands-on: Open a new blank workbook in your Excel app or browser. First, click the Insert tab on the Ribbon, then switch back to the Home tab. Next, click inside the Name Box, type D5, and press Enter to watch Excel jump straight to cell D5. Click inside the Formula Bar, type My First Spreadsheet, and press Enter. Finally, click the Undo button on the Quick Access Toolbar (or press Ctrl+Z on Windows / Cmd+Z on Mac) to remove the text, then click Redo to bring it back.",
+      "softwareNote": "Menu labels, icon styles, and default layouts may vary slightly depending on whether you use Microsoft 365, Excel 2019/2021, Excel for Mac, or Excel for the Web.",
+      "generatedAt": "2026-11-29T08:09:37.577Z",
+      "verified": true
+    },
+    "seo:beginner:1:2:en": {
+      "courseId": "seo",
+      "level": "beginner",
+      "moduleIndex": 1,
+      "lessonIndex": 2,
+      "uiLang": "en",
+      "title": "Crawling, Indexing, and Ranking Explained",
+      "learningGoals": [
+        "Understand how search engine crawlers discover new and updated web pages across the internet.",
+        "Explain how indexing organizes page content into a massive digital library and what controls whether a page is stored.",
+        "Identify the main factors search engines use to rank pages for a user's search query.",
+        "Use built-in browser tools and search console panels to inspect crawling, indexing, and ranking signals."
+      ],
+      "sections": [
+        {
+          "heading": "Step 1: Crawling (Discovering Web Pages)",
+          "explanation": "Crawling is the discovery phase. Search engines send out automated programs called crawlers (or spiders) to browse the web. Crawlers start from known web addresses and sitemaps, download page files, and follow hyperlinks to find new or updated pages. Site owners can tell crawlers which areas they are allowed or blocked from visiting using a special text file called robots.txt or through server access and login settings.",
+          "example": "Imagine an online bakery publishes a new page for Vegan Chocolate Cupcakes and adds a link to it on the homepage menu. The next time a search engine crawler visits the homepage, it sees that new link, follows it, and reads the cupcake page. Meanwhile, the bakery's private staff login folder is blocked in its robots.txt file so crawlers skip it.",
+          "steps": [
+            "Open a desktop web browser such as Google Chrome or Microsoft Edge and go to a public website you own or regularly visit.",
+            "Click the browser address bar at the top, add /robots.txt right after the main domain name, and press Enter to open the site's crawler instructions.",
+            "Read the text lines for User-agent (which names the crawler) and Disallow (which lists folders or pages crawlers are blocked from visiting, such as /admin/ or /checkout/).",
+            "Check whether important public pages are free from Disallow rules or password locks, keeping in mind that crawler blocking happens via robots.txt or server/authentication settings rather than noindex or nofollow meta tags."
+          ]
+        },
+        {
+          "heading": "Step 2: Indexing (Storing Pages in the Digital Library)",
+          "explanation": "After a crawler reads a page, the search engine processes and stores the information in a huge database called the index. Think of the index like a giant digital library catalog. During indexing, the search engine analyzes text headings, page titles, image descriptions, and links to understand what the page is about. Even if a crawler can read a page, a site owner can prevent it from being stored in the index by adding a noindex meta tag in the page's HTML code.",
+          "example": "Our online bakery wants its Vegan Chocolate Cupcakes page stored in the search index so hungry shoppers can find it. However, it places a noindex tag on its Order Confirmation thank-you page. The crawler still visits that thank-you page to read the tag, sees noindex, and leaves it out of the public search library.",
+          "steps": [
+            "Right-click on an empty area of any webpage in your browser and select Inspect from the menu (or press Ctrl+Shift+I on Windows / Cmd+Option+I on Mac) to open Developer Tools.",
+            "Click the Elements tab in the Developer Tools panel, then press Ctrl+F (or Cmd+F on Mac) to open the small code search bar.",
+            "Type robots into the search bar and press Enter to check if the page has a meta name='robots' tag inside the <head> section.",
+            "Check the tag's content value: if it includes noindex, the page will not be stored in search results; if you manage the site in Google Search Console, you can also paste the page address into the top URL Inspection bar and open the Page indexing panel to confirm its status."
+          ]
+        },
+        {
+          "heading": "Step 3: Ranking (Ordering the Best Results)",
+          "explanation": "When someone types a query into a search bar, the search engine searches its index—not the live web—and uses complex formulas called algorithms to rank matching pages from most helpful to least helpful. Ranking considers whether the page's words match the searcher's intent, how clear the headings and titles are, how fast the page loads, whether it works well on mobile screens, and whether other trustworthy websites link to it.",
+          "example": "When a user searches for 'best vegan chocolate cupcakes delivery', the search engine checks its index for pages about vegan cupcakes and delivery. A page with a clear title, detailed ingredient list, fast loading speed, and positive customer reviews will rank higher than a slow page that only mentions cupcakes once.",
+          "steps": [
+            "Open an Incognito or Private browsing window (from the browser's top-right three-dot menu) so your personal search history does not change the results.",
+            "Type a clear search phrase into a search engine and look at the top three organic (non-ad) results, paying attention to their clickable blue titles and short descriptions.",
+            "Open the top-ranking page, right-click it, choose Inspect, and search for <title> and <h1> in the Elements panel to see how clearly the page states its main topic.",
+            "Compare that page's speed, mobile layout, and clarity against a page further down the results list to spot why the top page earns a better rank."
+          ]
+        },
+        {
+          "heading": "Step 4: Checking All Three Stages Together",
+          "explanation": "To succeed with SEO, a page must pass all three stages in order: if a page cannot be crawled, it usually cannot be indexed; if it is not indexed, it cannot rank at all. Using built-in search operators and site management dashboards helps you verify each stage digitally without guessing.",
+          "example": "Suppose the bakery launches a Holiday Cookie Box page, waits a few days, and wonders why nobody finds it on search engines. By running a quick site check, the owner discovers the page was accidentally left out of the index and fixes the setting.",
+          "steps": [
+            "In a search engine bar, type site: followed immediately by a website's domain name (with no space after the colon) and press Enter to see pages currently stored in the index.",
+            "Add a specific keyword after the domain (for example, site:domainname cupcakes) to check if a particular page is indexed.",
+            "If you have access to Google Search Console, open the left sidebar, click Indexing and then Pages to view charts of indexed pages versus pages excluded by robots.txt or noindex tags.",
+            "Use the top URL Inspection search box in Google Search Console and click Test Live URL to confirm whether a crawler can reach the page right now."
+          ]
+        }
+      ],
+      "diagramOrTable": {
+        "caption": "Summary of the Three Search Engine Stages",
+        "headers": [
+          "Stage",
+          "Main Goal",
+          "What Happens Behind the Scenes",
+          "Key Digital Controls & Signals"
+        ],
+        "rows": [
+          [
+            "1. Crawling",
+            "Discover pages",
+            "Automated bots follow links and sitemaps to download and read web page files.",
+            "robots.txt (Disallow rules), internal links, XML sitemaps, server access settings"
+          ],
+          [
+            "2. Indexing",
+            "Store and organize",
+            "Search engines analyze text, headings, and media, then save page info in a digital library.",
+            "Meta robots tags (index / noindex), clear HTML titles, canonical tags"
+          ],
+          [
+            "3. Ranking",
+            "Order best results",
+            "Algorithms match user queries to indexed pages based on relevance, quality, and usability.",
+            "Search intent match, clear headings, page speed, mobile-friendliness, helpful content"
+          ]
+        ]
+      },
+      "languageItems": [],
+      "difficultWords": [
+        {
+          "word": "Crawler (Spider)",
+          "meaning": "An automated program used by search engines to visit web pages, read their code, and follow links to discover content."
+        },
+        {
+          "word": "Index",
+          "meaning": "A massive, organized digital library where search engines store information about every web page they plan to show in search results."
+        },
+        {
+          "word": "robots.txt",
+          "meaning": "A plain text file placed in a website's main folder that tells search engine crawlers which parts of the site they may or may not access."
+        },
+        {
+          "word": "Meta Robots Tag (noindex / nofollow)",
+          "meaning": "A line of HTML code inside a page's head section; noindex tells search engines not to store the page in the index, while nofollow tells crawlers not to follow links on that page."
+        },
+        {
+          "word": "Ranking Algorithm",
+          "meaning": "A set of automated rules a search engine uses to score indexed pages and decide which ones appear first for a specific search query."
+        }
+      ],
+      "keyPoints": [
+        "Search engines work in three sequential stages: crawling to discover pages, indexing to store and understand them, and ranking to order the best results.",
+        "Crawling is controlled at the access level through robots.txt Disallow rules, server responses, or password protection—not by noindex tags.",
+        "A page with a noindex meta tag is still crawled so the bot can read the instruction, which then prevents the page from being stored in the search index.",
+        "A page must be indexed before it has any chance of ranking for a search query.",
+        "You can inspect crawling, indexing, and ranking signals directly using browser Developer Tools (Inspect), the site: search operator, and Google Search Console."
+      ],
+      "practiceActivity": "3-Minute Digital Check: Open a desktop web browser and visit a public website you use often (such as a favorite news site, school portal, or online store). First, add /robots.txt to the end of its domain in the address bar and press Enter to spot at least one Disallow rule. Second, go back to the homepage, right-click anywhere, click Inspect, open the Elements tab, press Ctrl+F (or Cmd+F), and search for <title> to read the exact page title search engines use during indexing. Finally, open a new tab, type site: followed by that website's domain name into a search engine, and see how many of its pages appear in the index.",
+      "softwareNote": "Menu labels, keyboard shortcuts, and panel layouts may vary slightly depending on your web browser (such as Google Chrome, Microsoft Edge, Firefox, or Safari), your operating system, and updates to tools like Google Search Console.",
+      "generatedAt": "2026-11-29T08:19:47.412Z",
+      "verified": true
+    },
+    "seo:beginner:1:3:en": {
+      "courseId": "seo",
+      "level": "beginner",
+      "moduleIndex": 1,
+      "lessonIndex": 3,
+      "uiLang": "en",
+      "title": "Exploring Search Results in Incognito Mode",
+      "learningGoals": [
+        "Understand why personal browsing history affects search results.",
+        "Learn the function of Incognito or Private browsing modes.",
+        "Master the steps to open a private window in common web browsers.",
+        "Identify key elements of a search engine results page (SERP)."
+      ],
+      "sections": [
+        {
+          "heading": "Why Search Results Vary",
+          "explanation": "Search engines use your past history, location, and device information to customize what they show you. This is called personalization. While convenient, it makes it hard to see what a neutral, unbiased search result looks like.",
+          "example": "If you search for 'weather' at home, Google shows your local city. If a person in another country searches the same thing, they see their local weather instead.",
+          "steps": [
+            "Open your preferred web browser.",
+            "Perform a search for a broad term like 'best laptops'.",
+            "Observe how the results might prioritize sites you have visited before."
+          ]
+        },
+        {
+          "heading": "Using Incognito Mode",
+          "explanation": "Incognito or Private mode is a browser feature that ignores your saved cookies, search history, and cache. It gives you a 'clean slate,' allowing you to see results as a new visitor would see them.",
+          "example": "An SEO student wants to see if their blog post ranks for a specific keyword without their personal browsing history inflating their position.",
+          "steps": [
+            "Click the three-dot or three-line menu icon at the top-right corner of your browser.",
+            "Select 'New Incognito Window' (Chrome) or 'New Private Window' (Firefox/Edge).",
+            "Notice how the browser window changes color or displays a privacy icon."
+          ]
+        },
+        {
+          "heading": "Analyzing the SERP",
+          "explanation": "Once you are in an Incognito window, you can view the Search Engine Results Page (SERP) without bias. You will see features like featured snippets (the direct answer box), organic results, and the 'People also ask' section.",
+          "example": "When searching for 'How to make bread,' you might see a step-by-step list at the very top of the page before any website links appear.",
+          "steps": [
+            "In your private window, go to your favorite search engine.",
+            "Type in a search query.",
+            "Scroll down to distinguish between ads, organic links, and informational snippets."
+          ]
+        }
+      ],
+      "diagramOrTable": {
+        "caption": "Comparison of Standard vs. Incognito Browsing",
+        "headers": [
+          "Feature",
+          "Standard Mode",
+          "Incognito Mode"
+        ],
+        "rows": [
+          [
+            "Browsing History",
+            "Saved",
+            "Not Saved"
+          ],
+          [
+            "Cookies",
+            "Used",
+            "Ignored"
+          ],
+          [
+            "Search Bias",
+            "Personalized",
+            "Neutral"
+          ],
+          [
+            "Best Used For",
+            "Convenience",
+            "SEO Research"
+          ]
+        ]
+      },
+      "languageItems": [],
+      "difficultWords": [
+        {
+          "word": "Incognito",
+          "meaning": "A browsing mode that does not save your history or cookies."
+        },
+        {
+          "word": "SERP",
+          "meaning": "Search Engine Results Page; the page you see after entering a query."
+        },
+        {
+          "word": "Personalization",
+          "meaning": "When software changes its output based on your specific past behavior."
+        },
+        {
+          "word": "Organic",
+          "meaning": "Unpaid search results that appear because the search engine finds them relevant."
+        },
+        {
+          "word": "Cache",
+          "meaning": "Temporary storage files browsers keep to load websites faster."
+        }
+      ],
+      "keyPoints": [
+        "Standard browsing uses your history to personalize search results.",
+        "Incognito mode creates a temporary, isolated session.",
+        "Private windows are essential for SEO research to ensure neutrality.",
+        "SERPs contain various elements like ads, organic results, and snippets.",
+        "Browser settings menus are usually located in the top-right corner."
+      ],
+      "practiceActivity": "Open an Incognito window right now. Search for a generic topic like 'how to plant tomatoes' and count how many 'People also ask' questions appear before you reach the bottom of the first page.",
+      "softwareNote": "The labels used to open private windows may vary; for example, Google Chrome uses 'New Incognito window,' while Microsoft Edge and Firefox use 'New InPrivate window' or 'New Private window.' Look for a secret agent or glasses icon in the menu.",
+      "generatedAt": "2026-11-29T08:36:16.305Z",
+      "verified": true
+    },
+    "video-editing:beginner:1:1:en": {
+      "courseId": "video-editing",
+      "level": "beginner",
+      "moduleIndex": 1,
+      "lessonIndex": 1,
+      "uiLang": "en",
+      "title": "Understanding the Timeline and Project Workspace",
+      "learningGoals": [
+        "Identify the four main panels used in professional video editing software.",
+        "Learn how to import and organize media files within the Project Panel.",
+        "Master the basic workflow of moving clips from the Source Monitor to the Timeline."
+      ],
+      "sections": [
+        {
+          "heading": "The Project Panel: Your Digital Filing Cabinet",
+          "explanation": "The Project Panel is where you store, organize, and manage all your raw media files. Think of it as a virtual folder that holds your video clips, audio files, and images before you start building your story.",
+          "example": "Imagine a chef gathering all ingredients on a counter before starting to cook; the Project Panel is that counter.",
+          "steps": [
+            "Open your software and locate the panel labeled Project, Media, or Bin.",
+            "Right-click within the empty space of this panel and select Import to choose video files from your computer.",
+            "Drag and drop your files into folders or \"bins\" to keep your project organized by clip type or scene."
+          ]
+        },
+        {
+          "heading": "Source Monitor: Previewing Before You Edit",
+          "explanation": "The Source Monitor allows you to view your raw footage before placing it into your final video. It is the best place to trim unnecessary parts off a clip so you only work with the footage you actually need.",
+          "example": "You are creating a highlight reel of a sporting event and use the Source Monitor to find the exact two seconds where the goal was scored.",
+          "steps": [
+            "Double-click any video clip in your Project Panel to open it in the Source Monitor.",
+            "Use the playhead slider or the spacebar to watch the clip and find your starting point.",
+            "Click the Mark In icon (usually a bracket symbol) to set the start and the Mark Out icon to set the end of your selection."
+          ]
+        },
+        {
+          "heading": "The Timeline: Constructing Your Story",
+          "explanation": "The Timeline is the heart of your project where you physically arrange your clips in order over time. It is a linear workspace where you layer video and audio tracks to build the final sequence.",
+          "example": "Think of the Timeline like a digital canvas where you glue your chosen film strips together in the specific order the audience will see them.",
+          "steps": [
+            "Click and drag your trimmed selection from the Source Monitor down into the empty space labeled Timeline.",
+            "Use the Selection Tool (often an arrow icon) to drag your clips side-by-side so there are no empty gaps between them.",
+            "Press the spacebar to watch your sequence play back in the Program Monitor to see your edits in action."
+          ]
+        }
+      ],
+      "diagramOrTable": {
+        "caption": "Essential Interface Components",
+        "headers": [
+          "Panel Name",
+          "Primary Purpose",
+          "Digital Function"
+        ],
+        "rows": [
+          [
+            "Project Panel",
+            "Storage",
+            "Managing imported media assets"
+          ],
+          [
+            "Source Monitor",
+            "Reviewing",
+            "Trimming raw clips for length"
+          ],
+          [
+            "Timeline",
+            "Assembly",
+            "Sequencing clips into a finished video"
+          ]
+        ]
+      },
+      "languageItems": [],
+      "difficultWords": [
+        {
+          "word": "Playhead",
+          "meaning": "The vertical line that shows exactly which frame you are currently viewing."
+        },
+        {
+          "word": "Sequence",
+          "meaning": "The finished arrangement of clips placed on the Timeline."
+        },
+        {
+          "word": "Bin",
+          "meaning": "A digital folder used to organize media within the project."
+        },
+        {
+          "word": "Track",
+          "meaning": "A specific layer on the Timeline used to organize different video or audio clips."
+        }
+      ],
+      "keyPoints": [
+        "Always keep your files organized in the Project Panel to save time during editing.",
+        "Use the Source Monitor to trim clips before moving them to the Timeline to keep your workspace clean.",
+        "The Timeline is where the final story takes shape through sequence and timing.",
+        "Mastering the movement between monitors and the timeline is the core workflow of every professional editor."
+      ],
+      "practiceActivity": "Spend 3 minutes importing five short video clips into your software, previewing each in the Source Monitor, and dragging them onto the Timeline in an order that tells a simple story.",
+      "softwareNote": "Please note that specific menu labels and icon designs may vary slightly depending on your software version or brand.",
+      "generatedAt": "2026-11-29T08:36:23.965Z",
+      "verified": true
+    },
+    "video-editing:beginner:1:2:en": {
+      "courseId": "video-editing",
+      "level": "beginner",
+      "moduleIndex": 1,
+      "lessonIndex": 2,
+      "uiLang": "en",
+      "title": "Mastering File Management and Importing in Video Editing",
+      "learningGoals": [
+        "Learn the professional best practice for organizing project folders.",
+        "Understand the importance of localizing assets before starting a project.",
+        "Discover how to use the Project Panel to import video, audio, and images.",
+        "Develop a consistent naming convention to save time during editing."
+      ],
+      "sections": [
+        {
+          "heading": "The Importance of Folder Organization",
+          "explanation": "Before opening your software, you must organize your files on your computer. Keeping assets like raw footage, music, and images in separate, logical folders prevents 'media offline' errors and makes finding files easier as your project grows.",
+          "example": "Imagine trying to find one specific photo in a box of 1,000 unsorted pictures versus one neatly labeled album. A structured folder saves you hours of searching.",
+          "steps": [
+            "Create a main folder named with the project date and title.",
+            "Inside that, create subfolders: 'Video_Footage', 'Audio_Assets', 'Graphics', and 'Exports'.",
+            "Move all your source files into their matching subfolders before launching your editor."
+          ]
+        },
+        {
+          "heading": "Using the Project Panel",
+          "explanation": "The Project Panel is your home base. It acts as a catalog for all the files you intend to use in your video. Importing a file does not change its location on your hard drive; it simply creates a digital 'link' for the software to read that file.",
+          "example": "Think of the Project Panel like a library card catalog. It tells the software exactly where to find the 'book' (your video file) when you need to read it.",
+          "steps": [
+            "Locate the 'Project Panel' (usually in the bottom-left of your workspace).",
+            "Right-click in an empty space within the panel and select 'Import'.",
+            "Navigate to your organized subfolders and select the files you need.",
+            "Click 'Open' or 'Import' to add them to your workspace."
+          ]
+        },
+        {
+          "heading": "Efficient Naming Conventions",
+          "explanation": "Giving your files clear, descriptive names instead of 'IMG_001.mp4' or 'Audio_Final_V2_Final.wav' is crucial. Consistent names allow you to search and filter assets instantly.",
+          "example": "Renaming a file from 'DSCC99.mov' to 'Interview_John_Take01.mov' allows you to identify the content without having to open the video file.",
+          "steps": [
+            "Click the file name in your folder window.",
+            "Press F2 (or click twice slowly) to enter rename mode.",
+            "Type a name that includes the subject and the take or version number.",
+            "Avoid using symbols like #, !, or & in file names to prevent technical issues."
+          ]
+        }
+      ],
+      "diagramOrTable": {
+        "caption": "Suggested Project Folder Structure",
+        "headers": [
+          "Folder Name",
+          "Content Description",
+          "Benefit"
+        ],
+        "rows": [
+          [
+            "Video_Footage",
+            "Raw camera clips",
+            "Keeps high-resolution clips organized"
+          ],
+          [
+            "Audio_Assets",
+            "Music, SFX, Voiceovers",
+            "Prevents mixing audio with video files"
+          ],
+          [
+            "Graphics",
+            "Logos, Titles, Overlays",
+            "Maintains visual asset consistency"
+          ],
+          [
+            "Exports",
+            "Final finished renders",
+            "Keeps your final delivery files separate"
+          ]
+        ]
+      },
+      "languageItems": [],
+      "difficultWords": [
+        {
+          "word": "Asset",
+          "meaning": "Any piece of media used in your project, such as a video clip, song, or image."
+        },
+        {
+          "word": "Media Offline",
+          "meaning": "An error that occurs when the editing software cannot find the location of a file on your computer."
+        },
+        {
+          "word": "Workspace",
+          "meaning": "The layout of your screen including all the panels and toolbars you see in the software."
+        },
+        {
+          "word": "Source File",
+          "meaning": "The original, raw media file that you shot or downloaded before editing."
+        },
+        {
+          "word": "Naming Convention",
+          "meaning": "A consistent rule set used for naming files to keep them organized."
+        }
+      ],
+      "keyPoints": [
+        "Always organize files in folders on your computer before importing them.",
+        "The Project Panel is for organization, not for permanent file storage.",
+        "Importing a file links it to your project rather than copying the data.",
+        "Renaming files makes searching for specific clips significantly faster.",
+        "Keep your file structure consistent across all your editing projects."
+      ],
+      "practiceActivity": "Spend 3 minutes on your computer right now: Create a folder named 'Demo_Project', place at least one image and one video inside, and then successfully import those files into your editing software's Project Panel.",
+      "softwareNote": "Please note that software interfaces and menu labels may vary slightly depending on the brand (e.g., Adobe Premiere, DaVinci Resolve, Final Cut Pro) and the specific version you are using.",
+      "generatedAt": "2026-11-29T08:36:26.737Z",
+      "verified": true
+    },
+    "video-editing:beginner:1:3:en": {
+      "courseId": "video-editing",
+      "level": "beginner",
+      "moduleIndex": 1,
+      "lessonIndex": 3,
+      "uiLang": "en",
+      "title": "Mastering Project Settings and Sequence Setup",
+      "learningGoals": [
+        "Understand how resolution impacts video quality",
+        "Learn the importance of matching frame rates to source footage",
+        "Configure a sequence that fits your delivery platform",
+        "Identify the relationship between aspect ratios and video orientation"
+      ],
+      "sections": [
+        {
+          "heading": "Understanding Resolution and Aspect Ratio",
+          "explanation": "Resolution defines the number of pixels in your video, determining clarity, while aspect ratio is the proportional relationship between the width and height of your video frame.",
+          "example": "Creating a standard 16:9 widescreen video for YouTube versus a 9:16 vertical video for mobile social media feeds.",
+          "steps": [
+            "Open your video editing software and select 'New Project'.",
+            "Navigate to the sequence or project settings panel.",
+            "Choose your resolution preset, such as 1920x1080 for HD or 3840x2160 for 4K.",
+            "Ensure your aspect ratio matches your intended final output device."
+          ]
+        },
+        {
+          "heading": "Setting the Correct Frame Rate",
+          "explanation": "Frame rate, measured in frames per second (fps), is how many individual images appear in one second of video. Choosing the right rate ensures smooth motion that matches your original footage.",
+          "example": "Matching a 24fps cinema look for a short film or using 60fps for high-action gaming highlights.",
+          "steps": [
+            "Check the properties of your imported source clips.",
+            "In your sequence settings, set the timebase to match your primary footage.",
+            "Confirm the setting to avoid stuttering or sync issues during playback.",
+            "Lock the settings to prevent accidental changes during the edit."
+          ]
+        },
+        {
+          "heading": "Creating and Saving a Custom Sequence",
+          "explanation": "A sequence acts as your digital workspace or 'canvas' where you arrange your clips. Saving custom presets allows you to quickly jump into your preferred settings every time you start a new edit.",
+          "example": "A content creator saves a 'Vlog' preset so they never have to manually re-configure settings for their camera's unique output.",
+          "steps": [
+            "Once settings are adjusted in the sequence dialog, look for a 'Save Preset' button.",
+            "Name your preset clearly, such as 'YouTube_HD_24fps'.",
+            "Click 'OK' or 'Create' to initialize your workspace.",
+            "Drag your first video clip onto the blank timeline."
+          ]
+        }
+      ],
+      "diagramOrTable": {
+        "caption": "Common Video Standard References",
+        "headers": [
+          "Type",
+          "Resolution",
+          "Typical Use"
+        ],
+        "rows": [
+          [
+            "HD",
+            "1920x1080",
+            "Standard YouTube"
+          ],
+          [
+            "4K UHD",
+            "3840x2160",
+            "High-Quality Cinema"
+          ],
+          [
+            "Vertical",
+            "1080x1920",
+            "Mobile/TikTok Stories"
+          ]
+        ]
+      },
+      "languageItems": [],
+      "difficultWords": [
+        {
+          "word": "Resolution",
+          "meaning": "The total number of pixels that make up the image on screen."
+        },
+        {
+          "word": "Aspect Ratio",
+          "meaning": "The proportional relationship between the width and the height of the video frame."
+        },
+        {
+          "word": "Frame Rate",
+          "meaning": "The speed at which individual frames appear in a sequence, measured in frames per second."
+        },
+        {
+          "word": "Preset",
+          "meaning": "A saved configuration of settings that can be applied instantly."
+        },
+        {
+          "word": "Timeline",
+          "meaning": "The area in the interface where you arrange and edit your video clips chronologically."
+        }
+      ],
+      "keyPoints": [
+        "Always match your sequence settings to your source footage to avoid quality loss.",
+        "1080p and 4K are the industry standards for digital video resolution.",
+        "High frame rates are better for slow-motion effects, while 24fps provides a cinematic feel.",
+        "Always use a sequence preset if you edit for the same platform frequently.",
+        "Double-check your aspect ratio before editing to avoid black bars on the sides of your video."
+      ],
+      "practiceActivity": "Open your software and create a new project. Import one video clip from your computer. Look at the properties of that clip, then create a sequence that perfectly matches that clip's resolution and frame rate. Take a screenshot of your successful settings dialog.",
+      "softwareNote": "Note: Menu labels, interface layouts, and button icons may differ slightly across software versions or brands (e.g., Adobe Premiere Pro vs. DaVinci Resolve vs. Final Cut Pro). Always check your software's specific Help menu if a term looks different.",
+      "generatedAt": "2026-11-29T08:36:39.145Z",
+      "verified": true
+    },
+    "video-editing:beginner:2:1:en": {
+      "courseId": "video-editing",
+      "level": "beginner",
+      "moduleIndex": 2,
+      "lessonIndex": 1,
+      "uiLang": "en",
+      "title": "Mastering the Cutting Techniques: The Razor Tool",
+      "learningGoals": [
+        "Identify the Razor tool within your editing interface.",
+        "Execute precise blade edits to split video clips.",
+        "Learn to remove unwanted segments using Ripple Delete.",
+        "Understand the importance of non-destructive editing."
+      ],
+      "sections": [
+        {
+          "heading": "Locating the Razor Tool",
+          "explanation": "The Razor tool is your digital 'scissors.' It allows you to slice a single long clip into smaller, manageable pieces so you can rearrange or delete parts of your footage.",
+          "example": "If you filmed a 30-second clip but only want the middle 10 seconds, you use the Razor tool to cut the beginning and end off.",
+          "steps": [
+            "Find the Tools panel in your editing software, usually located near the Timeline.",
+            "Click the icon that looks like a razor blade or use the keyboard shortcut (often 'C').",
+            "Move your cursor over the Timeline; it will turn into the Razor icon."
+          ]
+        },
+        {
+          "heading": "Performing Your First Edit",
+          "explanation": "Once the Razor tool is selected, you can click anywhere on your clip to create a 'Blade Edit.' This creates a clear split in the media.",
+          "example": "You have a clip of a dog running, but the dog pauses in the middle. You cut before and after the pause to remove it.",
+          "steps": [
+            "Align your playhead with the exact frame where you want the cut to start.",
+            "Click directly on the clip in the timeline with the Razor tool.",
+            "Move to the end of the unwanted section and click again to complete the second cut."
+          ]
+        },
+        {
+          "heading": "Removing Unwanted Footage",
+          "explanation": "After slicing the clip, you must remove the middle piece. The most efficient way to do this without leaving a black gap is called Ripple Delete.",
+          "example": "After deleting a bad take, you want the rest of the movie to automatically shift left to fill the space.",
+          "steps": [
+            "Switch back to your Selection tool (usually the arrow icon or press 'V').",
+            "Click the middle segment you just cut out so it is highlighted.",
+            "Right-click and select 'Ripple Delete' or 'Delete' depending on your software's behavior."
+          ]
+        }
+      ],
+      "diagramOrTable": {
+        "caption": "Common Editing Tools and Shortcuts",
+        "headers": [
+          "Tool Name",
+          "Purpose",
+          "Typical Shortcut"
+        ],
+        "rows": [
+          [
+            "Selection Tool",
+            "Selecting and moving clips",
+            "V"
+          ],
+          [
+            "Razor Tool",
+            "Splitting clips into pieces",
+            "C"
+          ],
+          [
+            "Ripple Edit",
+            "Adjusting lengths and shifting clips",
+            "B or R"
+          ],
+          [
+            "Undo",
+            "Reverting the last action",
+            "Ctrl + Z"
+          ]
+        ]
+      },
+      "languageItems": [],
+      "difficultWords": [
+        {
+          "word": "Timeline",
+          "meaning": "The main area where you place your video clips to arrange them in order."
+        },
+        {
+          "word": "Playhead",
+          "meaning": "The blue line or marker that shows exactly which frame you are currently viewing."
+        },
+        {
+          "word": "Ripple Delete",
+          "meaning": "A method of deleting that automatically closes the gap left by the removed clip."
+        },
+        {
+          "word": "Non-destructive",
+          "meaning": "An editing style where you can always undo your cuts and get your original footage back."
+        }
+      ],
+      "keyPoints": [
+        "Always press 'V' to return to your Selection tool after making cuts.",
+        "The Razor tool acts like a pair of scissors to create splits.",
+        "Cutting at the right moment makes your video flow smoothly.",
+        "Ripple deleting saves time by closing gaps automatically.",
+        "Keyboard shortcuts make your editing workflow much faster."
+      ],
+      "practiceActivity": "Open a project with a 30-second video clip. Use the Razor tool to make three cuts to remove the middle 5 seconds of the footage, then ripple delete the gap so the remaining parts join together seamlessly.",
+      "softwareNote": "Please note that software interfaces, icon designs, and menu labels can vary slightly depending on the specific program (e.g., Premiere Pro, DaVinci Resolve, Final Cut) and the version you are using.",
+      "generatedAt": "2026-11-29T08:37:54.965Z",
+      "verified": true
+    },
+    "video-editing:beginner:2:2:en": {
+      "courseId": "video-editing",
+      "level": "beginner",
+      "moduleIndex": 2,
+      "lessonIndex": 2,
+      "uiLang": "en",
+      "title": "Mastering Ripple Edits and Gap Removal",
+      "learningGoals": [
+        "Understand the core difference between standard edits and ripple edits.",
+        "Master the ripple delete tool to eliminate timeline gaps efficiently.",
+        "Learn to identify and clean up unintentional gaps in your sequence.",
+        "Improve your overall workflow speed by automating clip adjustments."
+      ],
+      "sections": [
+        {
+          "heading": "Understanding the Ripple Edit",
+          "explanation": "A standard delete removes a clip and leaves a hole (a gap) in your timeline. A ripple edit removes the clip and automatically slides all subsequent clips to the left to fill that empty space, keeping your project cohesive.",
+          "example": "If you are editing a vlog and decide to remove a 5-second boring clip in the middle of your video, a ripple edit will snap the rest of your video forward so there is no black screen or silence.",
+          "steps": [
+            "Select your video clip on the timeline.",
+            "Right-click the clip to open the context menu.",
+            "Choose 'Ripple Delete' or press the designated keyboard shortcut.",
+            "Watch as the subsequent clips snap into place instantly."
+          ]
+        },
+        {
+          "heading": "Removing Gaps Manually",
+          "explanation": "Sometimes you may accidentally leave a tiny gap between two clips that causes a flicker of black frames. You can easily remove these by clicking on the empty space directly.",
+          "example": "During a documentary project, you realize there is a tiny 1-frame gap between your narrator and a B-roll clip, causing a distracting flash. Removing the gap ensures a smooth transition.",
+          "steps": [
+            "Identify the grey or black empty space between two clips.",
+            "Right-click directly on the empty gap in the timeline.",
+            "Select 'Ripple Delete' or 'Close Gap' from the pop-up menu.",
+            "Confirm that the clips have moved to touch each other seamlessly."
+          ]
+        },
+        {
+          "heading": "Using Selection Tools for Speed",
+          "explanation": "Advanced editors use the 'Track Select' tool to move everything after a certain point. This is useful when you want to insert a clip in the middle of a complex sequence without manually moving every single file.",
+          "example": "You have a 10-minute edit and decide to add a new title card at the 2-minute mark. Instead of dragging 50 clips, you move everything forward at once.",
+          "steps": [
+            "Select the 'Track Select Forward' tool from your toolbar (often looks like a double arrow).",
+            "Click on the timeline where you want to create space.",
+            "Drag the group of clips to the right to create an opening.",
+            "Drop your new clip into the newly created space."
+          ]
+        }
+      ],
+      "diagramOrTable": {
+        "caption": "Comparison of Standard Edit vs. Ripple Edit",
+        "headers": [
+          "Action Type",
+          "Clip Deletion",
+          "Surrounding Clips",
+          "Best For"
+        ],
+        "rows": [
+          [
+            "Standard Delete",
+            "Clips removed",
+            "Stay in place",
+            "Removing clips while keeping timing intact"
+          ],
+          [
+            "Ripple Delete",
+            "Clips removed",
+            "Shift to fill space",
+            "Cleaning up rough cuts and silence"
+          ]
+        ]
+      },
+      "languageItems": [],
+      "difficultWords": [
+        {
+          "word": "Timeline",
+          "meaning": "The main area where you place and arrange your video, audio, and image clips in order."
+        },
+        {
+          "word": "Sequence",
+          "meaning": "The finished arrangement of clips that forms your actual video project."
+        },
+        {
+          "word": "Context Menu",
+          "meaning": "The small menu that appears when you right-click on an item in the software."
+        },
+        {
+          "word": "Cohesive",
+          "meaning": "When elements fit together well and make logical sense as a whole."
+        },
+        {
+          "word": "Frame",
+          "meaning": "The smallest single still image that makes up a piece of video."
+        }
+      ],
+      "keyPoints": [
+        "Ripple editing prevents 'black holes' in your timeline.",
+        "Always zoom into your timeline to check for tiny, unintended gaps.",
+        "Keyboard shortcuts for ripple delete will save you hours of work over time.",
+        "Moving many clips at once is safer than dragging them individually.",
+        "Clean timelines lead to faster rendering and fewer export errors."
+      ],
+      "practiceActivity": "Open your editing software, place three short video clips in a row on the timeline with small gaps between them. Use the 'Ripple Delete' or 'Close Gap' function to join them together into one seamless block. Try this twice to get comfortable with the shortcut keys.",
+      "softwareNote": "Please note that tool icons, menu labels (e.g., 'Ripple Delete' vs 'Close Gap'), and keyboard shortcuts may vary slightly depending on your specific software version or brand.",
+      "generatedAt": "2026-11-29T08:38:03.058Z",
+      "verified": true
+    },
+    "power-bi:advanced:2:1:en": {
+      "courseId": "power-bi",
+      "level": "advanced",
+      "moduleIndex": 2,
+      "lessonIndex": 1,
+      "uiLang": "en",
+      "title": "Custom Visuals and Tooltips",
+      "learningGoals": [
+        "Master the creation of interactive report-page tooltips to provide deep-dive data.",
+        "Learn how to browse, import, and configure custom visuals from the Power BI marketplace.",
+        "Combine these techniques to build professional-grade, highly engaging data dashboards."
+      ],
+      "sections": [
+        {
+          "heading": "Designing Interactive Report-Page Tooltips",
+          "explanation": "A report-page tooltip allows you to display a hidden, mini-report when a user hovers over a data point. This keeps your main dashboard clean while providing extra detail upon request.",
+          "example": "Hovering over a total sales bar to see a breakdown of sales by specific product categories in a mini-chart.",
+          "steps": [
+            "Click the plus (+) icon at the bottom of the screen to add a new report page and name it Tooltip.",
+            "Go to the Format pane, select Page Information, and toggle the Allow use as tooltip switch to On.",
+            "In the Canvas settings, set the Page Size to Tooltip and add your preferred charts to this page."
+          ]
+        },
+        {
+          "heading": "Integrating Custom Visuals",
+          "explanation": "While standard visuals are powerful, the marketplace offers hundreds of specialized charts built by the community. These visuals allow you to represent complex data that standard templates cannot handle.",
+          "example": "Using a custom Sunburst chart or a specialized Gauge to better visualize hierarchical data or progress tracking.",
+          "steps": [
+            "Navigate to the Visualizations pane and click the three dots (...) icon to select Get more visuals.",
+            "Use the search bar to find a specific visual, then click the Add button to import it into your report.",
+            "Select the new icon that appears in your Visualizations pane to add it to your report canvas and drag your data fields into it."
+          ]
+        },
+        {
+          "heading": "Linking Tooltips to Visuals",
+          "explanation": "Once you have created a tooltip page, you must tell your main report visuals to use it. This connection enables the \"hover-to-reveal\" functionality across your dashboard.",
+          "example": "Enabling a detailed regional breakdown to appear whenever a user moves their mouse over a global map visual.",
+          "steps": [
+            "Click on the main chart visual you want to update on your primary report page.",
+            "Open the Format pane, navigate to the Tooltips section, and toggle the switch to On.",
+            "Under the Type dropdown, select Report page and choose the name of your Tooltip page in the Page dropdown."
+          ]
+        }
+      ],
+      "diagramOrTable": {
+        "caption": "Comparison of Visual Types",
+        "headers": [
+          "Visual Category",
+          "Best For",
+          "Complexity"
+        ],
+        "rows": [
+          [
+            "Standard Visuals",
+            "General Reporting",
+            "Low"
+          ],
+          [
+            "Custom Visuals",
+            "Specialized Metrics",
+            "Medium"
+          ],
+          [
+            "Report Tooltips",
+            "Detailed Analysis",
+            "High"
+          ]
+        ]
+      },
+      "languageItems": [],
+      "difficultWords": [
+        {
+          "word": "Marketplace",
+          "meaning": "A digital repository within Power BI used to download extra chart types."
+        },
+        {
+          "word": "Canvas",
+          "meaning": "The main white workspace area where you place and arrange your data visuals."
+        },
+        {
+          "word": "Tooltip",
+          "meaning": "A small pop-up window that appears when you hover your cursor over an element."
+        },
+        {
+          "word": "Toggle",
+          "meaning": "A switch in the software interface that turns a specific feature on or off."
+        }
+      ],
+      "keyPoints": [
+        "Always keep tooltip pages small in size to ensure they remain readable as a quick-view aid.",
+        "Only use custom visuals that are Microsoft-certified to ensure they meet security and performance standards.",
+        "Tooltips should add context to a visual, not repeat the data already visible on the main page.",
+        "You can set any page in your report to act as a tooltip by adjusting the Page Information settings."
+      ],
+      "practiceActivity": "Create a simple bar chart on a new page, enable it as a tooltip, and link it to a card visual on your home page to practice the hover effect.",
+      "softwareNote": "Please note that menu labels and button icons may vary slightly based on your specific software version or update.",
+      "generatedAt": "2026-11-29T08:38:12.041Z",
+      "verified": true
+    },
+    "power-bi:advanced:2:2:en": {
+      "courseId": "power-bi",
+      "level": "advanced",
+      "moduleIndex": 2,
+      "lessonIndex": 2,
+      "uiLang": "en",
+      "title": "Mastering Dynamic Formatting with Measures in Power BI",
+      "learningGoals": [
+        "Understand how to use DAX to create conditional formatting logic",
+        "Apply dynamic colors to visual elements based on data thresholds",
+        "Use dynamic labels to change report titles based on slicer selections"
+      ],
+      "sections": [
+        {
+          "heading": "Introduction to Field Value Formatting",
+          "explanation": "Standard formatting is static, but dynamic formatting uses DAX measures to determine the color of bars, lines, or labels based on your data values.",
+          "example": "Changing a bar chart color to red if sales are below target and green if they are above target.",
+          "steps": [
+            "Create a new measure using the IF function to return hex color codes.",
+            "Select your visual on the report canvas.",
+            "Navigate to the Format pane, then open the Data colors section.",
+            "Click the fx button next to the color picker to open the conditional formatting dialog."
+          ]
+        },
+        {
+          "heading": "Creating Dynamic Titles with DAX",
+          "explanation": "You can make your report titles update automatically to reflect what the user is currently looking at, such as the selected category or time period.",
+          "example": "A title that changes from 'Sales Analysis: 2023' to 'Sales Analysis: 2024' when a user clicks a slicer.",
+          "steps": [
+            "Create a measure that concatenates static text with your selected value, such as 'Sales for ' & SELECTEDVALUE(Table[Year]).",
+            "Select your visual and go to the Format pane.",
+            "Expand the Title settings.",
+            "Click the fx button located inside the Title text input area."
+          ]
+        },
+        {
+          "heading": "Applying Field Values to Formatting",
+          "explanation": "By pointing your visual formatting options to a DAX measure instead of a hard-coded value, Power BI calculates the style every time the report refreshes.",
+          "example": "Changing the font color of a KPI card based on whether the performance percentage is positive or negative.",
+          "steps": [
+            "In the conditional formatting dialog, change the 'Format style' dropdown to 'Field value'.",
+            "Select the measure you created that contains the logic or colors.",
+            "Click OK to apply the dynamic behavior."
+          ]
+        }
+      ],
+      "diagramOrTable": {
+        "caption": "Dynamic Formatting Reference",
+        "headers": [
+          "Feature",
+          "DAX Function",
+          "Formatting Method"
+        ],
+        "rows": [
+          [
+            "Colors",
+            "IF or SWITCH",
+            "Field value via fx button"
+          ],
+          [
+            "Titles",
+            "SELECTEDVALUE & Concatenation",
+            "Field value via Title settings"
+          ],
+          [
+            "Icons",
+            "SWITCH",
+            "Field value in Conditional Formatting"
+          ]
+        ]
+      },
+      "languageItems": [],
+      "difficultWords": [
+        {
+          "word": "DAX",
+          "meaning": "Data Analysis Expressions, the formula language used in Power BI."
+        },
+        {
+          "word": "Hex Code",
+          "meaning": "A six-digit code used to represent specific colors in digital design."
+        },
+        {
+          "word": "Measure",
+          "meaning": "A DAX calculation that aggregates data based on the current context of a report."
+        },
+        {
+          "word": "Conditional Formatting",
+          "meaning": "Setting rules so that the appearance of a visual changes automatically based on data values."
+        },
+        {
+          "word": "Concatenate",
+          "meaning": "Joining two or more pieces of text together."
+        }
+      ],
+      "keyPoints": [
+        "Dynamic formatting uses the 'Field value' option in the conditional formatting menu.",
+        "DAX measures used for colors must return valid color names or hex strings.",
+        "The fx icon is your primary tool for connecting data logic to visual properties.",
+        "Use SELECTEDVALUE in DAX to capture user slicer inputs for titles.",
+        "Dynamic visuals provide a more interactive and professional user experience."
+      ],
+      "practiceActivity": "Create a simple bar chart of Sales by Category. Write a measure: 'ColorMeasure = IF(SUM(Sales[Amount]) > 50000, '#008000', '#FF0000')'. Apply this to your chart's bar colors using the 'Field value' option.",
+      "softwareNote": "Please note that menu names, icons, and layout positions in the Power BI interface may vary slightly depending on your specific software version or recent service updates.",
+      "generatedAt": "2026-11-29T08:38:19.704Z",
+      "verified": true
+    },
+    "power-bi:advanced:2:3:en": {
+      "courseId": "power-bi",
+      "level": "advanced",
+      "moduleIndex": 2,
+      "lessonIndex": 3,
+      "uiLang": "en",
+      "title": "Mastering Advanced Navigation: Bookmarks and Selection Panes in Power BI",
+      "learningGoals": [
+        "Understand how to use the Selection Pane to manage layer visibility.",
+        "Learn to create interactive bookmarks for app-like report navigation.",
+        "Master the art of creating toggles to switch between charts or views.",
+        "Implement state-saving features to improve user experience."
+      ],
+      "sections": [
+        {
+          "heading": "Managing Visual Layers with the Selection Pane",
+          "explanation": "The Selection Pane acts like a control center for every element on your report canvas. It allows you to rename visuals, hide them from view, or change their stacking order.",
+          "example": "If you have a complex dashboard with overlapping images, buttons, and charts, use the Selection Pane to 'hide' items you are not currently editing.",
+          "steps": [
+            "Go to the View ribbon and click the Selection button to open the pane.",
+            "Click the eye icon next to any object to toggle its visibility on the report page.",
+            "Drag and drop objects in the list to move them forward or backward in the visual layering."
+          ]
+        },
+        {
+          "heading": "Creating Interactive Experiences with Bookmarks",
+          "explanation": "Bookmarks capture the current state of a report page, including filtering, slicer selections, and object visibility. By linking these to buttons, you can build a navigation menu.",
+          "example": "Create a 'Summary' view and a 'Details' view on the same page, allowing users to toggle between them with a click.",
+          "steps": [
+            "Open the Bookmarks pane from the View ribbon.",
+            "Arrange your visual objects exactly how you want them to appear for a specific view.",
+            "Click 'Add' in the Bookmarks pane and rename it (e.g., 'Chart View').",
+            "Adjust your objects again and add a new bookmark for your second view (e.g., 'Table View')."
+          ]
+        },
+        {
+          "heading": "Building Buttons and Action Toggles",
+          "explanation": "You can connect your bookmarks to specific buttons, allowing your report users to trigger changes in the dashboard without needing to use the editing interface.",
+          "example": "Create a toggle button that switches a visual between a Bar Chart and a Pie Chart using two bookmarks.",
+          "steps": [
+            "Insert a button from the Insert ribbon under the Buttons menu.",
+            "Select the button, go to the Format pane, and turn on the Action property.",
+            "Set the Type to 'Bookmark' and choose the bookmark you created in the previous step from the dropdown menu."
+          ]
+        }
+      ],
+      "diagramOrTable": {
+        "caption": "Comparison of Selection Pane vs. Bookmarks Pane",
+        "headers": [
+          "Feature",
+          "Primary Purpose",
+          "Key Action"
+        ],
+        "rows": [
+          [
+            "Selection Pane",
+            "Layer Management",
+            "Show/Hide visuals"
+          ],
+          [
+            "Bookmarks Pane",
+            "State Management",
+            "Capture report snapshots"
+          ]
+        ]
+      },
+      "languageItems": [],
+      "difficultWords": [
+        {
+          "word": "Selection Pane",
+          "meaning": "A tool that shows a list of all objects on a page, allowing you to hide or reorder them."
+        },
+        {
+          "word": "Bookmark",
+          "meaning": "A saved snapshot of the report state, including which visuals are visible and what data is filtered."
+        },
+        {
+          "word": "Toggle",
+          "meaning": "An action that switches between two states, usually on and off."
+        },
+        {
+          "word": "Canvas",
+          "meaning": "The main area in Power BI where you place your visuals and build your report."
+        },
+        {
+          "word": "Layering",
+          "meaning": "The order in which objects overlap each other from front to back."
+        }
+      ],
+      "keyPoints": [
+        "Always rename your objects in the Selection Pane to stay organized.",
+        "Bookmarks save the current visibility, filters, and slicer settings.",
+        "Use the 'Update' button in the Bookmarks pane if you change your visual layout.",
+        "Buttons require the 'Action' property to be enabled to function as navigation links.",
+        "Ctrl + Click is the standard way to trigger buttons while in the Power BI Desktop editor mode."
+      ],
+      "practiceActivity": "Open a blank report page, add a chart and a text box. Open the Selection Pane, hide the text box, and save this as a 'Chart Only' bookmark. Then, make the text box visible again, show the chart, and save this as a 'Text Only' bookmark. Finally, add a button that switches between these two views.",
+      "softwareNote": "Note: Power BI updates frequently. Menu names like 'Insert', 'View', or 'Format' may be located in slightly different spots or have different icons depending on your specific version of Power BI Desktop.",
+      "generatedAt": "2026-11-29T08:38:29.958Z",
+      "verified": true
+    },
+    "seo:beginner:1:1:ml": {
+      "courseId": "seo",
+      "level": "beginner",
+      "moduleIndex": 1,
+      "lessonIndex": 1,
+      "uiLang": "ml",
+      "title": "SEO എന്താണ്? (What is SEO?)",
+      "learningGoals": [
+        "സെർച്ച് എഞ്ചിൻ ഓപ്റ്റിമൈസേഷൻ (SEO) എന്ന ആശയത്തെക്കുറിച്ച് അടിസ്ഥാന ധാരണ ലഭിക്കുന്നു.",
+        "ഗൂഗിൾ പോലുള്ള സെർച്ച് എഞ്ചിനുകൾ എങ്ങനെയാണ് വെബ്സൈറ്റുകളെ കാണുന്നതെന്ന് മനസ്സിലാക്കുന്നു.",
+        "ഒരു വെബ്സൈറ്റിന്റെ ദൃശ്യപരത (Visibility) വർദ്ധിപ്പിക്കാനുള്ള പ്രാഥമിക വഴികൾ പഠിക്കുന്നു."
+      ],
+      "sections": [
+        {
+          "heading": "എന്താണ് SEO?",
+          "explanation": "നിങ്ങളുടെ വെബ്സൈറ്റിലേക്ക് സെർച്ച് എഞ്ചിനുകളിൽ നിന്നും സൗജന്യമായി കൂടുതൽ ആളുകളെ എത്തിക്കുന്ന പ്രക്രിയയാണ് SEO. പ്രധാനമായും ഗൂഗിൾ പോലുള്ള സെർച്ച് എഞ്ചിനുകൾ നിങ്ങളുടെ ഉള്ളടക്കം കൃത്യമായി മനസ്സിലാക്കി, അത് ആവശ്യക്കാർക്ക് മുന്നിൽ എത്തിക്കുന്ന രീതിയാണിത്.",
+          "example": "ഒരു കേക്ക് കട നടത്തുന്നയാൾ 'Best Cake Shop in Kochi' എന്ന് ഗൂഗിളിൽ തിരയുന്നവർക്ക് തന്റെ കടയുടെ പേര് ആദ്യം ലഭിക്കാൻ ശ്രമിക്കുന്നത് ഒരു തരം SEO ആണ്.",
+          "steps": [
+            "വെബ്സൈറ്റിന്റെ ഉള്ളടക്കം കൃത്യമായി എഴുതുക",
+            "ഉപയോക്താക്കൾ എന്താണ് സെർച്ച് ചെയ്യുന്നത് എന്ന് പഠിക്കുക",
+            "വെബ്സൈറ്റ് വേഗത്തിൽ ലോഡ് ആകുന്നുണ്ടെന്ന് ഉറപ്പാക്കുക"
+          ]
+        },
+        {
+          "heading": "കീവേഡ് റിസർച്ച് (Keyword Research)",
+          "explanation": "ആളുകൾ ഗൂഗിളിൽ എന്തൊക്കെയാണ് തിരയുന്നത് എന്ന് കണ്ടെത്തുന്നതിനെയാണ് കീവേഡ് റിസർച്ച് എന്ന് പറയുന്നത്. ഈ വാക്കുകൾ നിങ്ങളുടെ വെബ്സൈറ്റിൽ ഉപയോഗിച്ചാൽ സെർച്ച് എഞ്ചിൻ റിസൾട്ടിൽ മുന്നിലെത്താൻ എളുപ്പമാണ്.",
+          "example": "ചായ വിൽക്കുന്ന ഒരാൾ 'Best Tea Powder' എന്ന കീവേഡ് ഉപയോഗിക്കുന്നത് വഴി ആ വാക്ക് തിരയുന്നവരിലേക്ക് എത്താൻ സാധിക്കുന്നു.",
+          "steps": [
+            "Google Keyword Planner അല്ലെങ്കിൽ സമാനമായ ടൂൾ തുറക്കുക",
+            "നിങ്ങളുടെ ബിസിനസ്സുമായി ബന്ധപ്പെട്ട വാക്കുകൾ ടൈപ്പ് ചെയ്യുക",
+            "ആളുകൾ ഏറ്റവും കൂടുതൽ തിരയുന്ന വാക്കുകൾ (High Search Volume) തിരഞ്ഞെടുക്കുക"
+          ]
+        },
+        {
+          "heading": "ഓൺ-പേജ് SEO (On-Page SEO)",
+          "explanation": "ഒരു വെബ്പേജിലെ ടൈറ്റിൽ, ഹെഡിംഗ്, വിവരങ്ങൾ എന്നിവ സെർച്ച് എഞ്ചിന് എളുപ്പത്തിൽ മനസ്സിലാക്കാൻ പാകത്തിൽ ക്രമീകരിക്കുന്നതാണ് ഓൺ-പേജ് SEO.",
+          "example": "ഒരു ബ്ലോഗ് പോസ്റ്റിന് ആകർഷകമായ തലക്കെട്ടും (Title Tag) അതിൽ കൃത്യമായ കീവേഡുകളും നൽകുന്നത് ഓൺ-പേജ് SEO ആണ്.",
+          "steps": [
+            "CMS (ഉദാഹരണത്തിന് WordPress) ഡാഷ്ബോർഡ് തുറക്കുക",
+            "Posts വിഭാഗത്തിൽ പോയി Edit ക്ലിക്ക് ചെയ്യുക",
+            "Title ടാഗിലും Meta Description ബോക്സിലും പ്രധാന കീവേഡുകൾ ചേർക്കുക"
+          ]
+        }
+      ],
+      "diagramOrTable": {
+        "caption": "SEO-യുടെ അടിസ്ഥാന വശങ്ങൾ",
+        "headers": [
+          "ഘടകം",
+          "ലക്ഷ്യം"
+        ],
+        "rows": [
+          [
+            "Keyword Research",
+            "ഉപയോക്താക്കൾ എന്താണ് തിരയുന്നത് എന്ന് മനസ്സിലാക്കുക"
+          ],
+          [
+            "On-Page SEO",
+            "വെബ്സൈറ്റിന്റെ ഉള്ളടക്കം ഒപ്റ്റിമൈസ് ചെയ്യുക"
+          ],
+          [
+            "Technical SEO",
+            "വെബ്സൈറ്റിന്റെ വേഗതയും സുരക്ഷയും ഉറപ്പാക്കുക"
+          ]
+        ]
+      },
+      "languageItems": [],
+      "difficultWords": [
+        {
+          "word": "Search Engine",
+          "meaning": "ഗൂഗിൾ, ബിംഗ് പോലെ വിവരങ്ങൾ തിരയാൻ സഹായിക്കുന്ന വെബ്സൈറ്റുകൾ."
+        },
+        {
+          "word": "Visibility",
+          "meaning": "ഒരാൾക്ക് നിങ്ങളുടെ വെബ്സൈറ്റ് എത്രത്തോളം എളുപ്പത്തിൽ കാണാൻ സാധിക്കുന്നു എന്ന അവസ്ഥ."
+        },
+        {
+          "word": "Keyword",
+          "meaning": "സെർച്ച് എഞ്ചിനിൽ ആളുകൾ തിരയാനായി ഉപയോഗിക്കുന്ന വാക്കുകൾ."
+        },
+        {
+          "word": "CMS (Content Management System)",
+          "meaning": "വെബ്സൈറ്റിലെ വിവരങ്ങൾ എളുപ്പത്തിൽ മാറ്റം വരുത്താൻ സഹായിക്കുന്ന സോഫ്റ്റ്‌വെയർ (ഉദാ: WordPress)."
+        }
+      ],
+      "keyPoints": [
+        "SEO എന്നത് ഒരു ഒറ്റ ദിവസത്തെ പ്രക്രിയയല്ല, തുടർച്ചയായ പരിശ്രമമാണ്.",
+        "ഉപയോക്താക്കൾക്ക് ഉപകാരപ്രദമായ ഉള്ളടക്കം (Content) നൽകുക എന്നതാണ് SEO-യുടെ അടിസ്ഥാനം.",
+        "കീവേഡ് റിസർച്ച് കൃത്യമായി ചെയ്താൽ മാത്രം പോരാ, അത് ഉള്ളടക്കത്തിൽ സ്വാഭാവികമായി ചേർക്കണം.",
+        "വെബ്സൈറ്റിന്റെ വേഗത (Speed) SEO-യിൽ വലിയ പങ്കുവഹിക്കുന്നു.",
+        "മെറ്റാ ഡിസ്ക്രിപ്ഷൻ (Meta Description) ആളുകളെ ക്ലിക്ക് ചെയ്യാൻ പ്രേരിപ്പിക്കുന്ന രീതിയിൽ ആയിരിക്കണം."
+      ],
+      "practiceActivity": "ഗൂഗിളിൽ പോയി നിങ്ങളുടെ മേഖലയുമായി ബന്ധപ്പെട്ട ഒരു വാക്ക് തിരയുക. ആദ്യത്തെ 3 വെബ്സൈറ്റുകൾ ശ്രദ്ധിക്കുക. അവരുടെ തലക്കെട്ടുകളിൽ (Titles) അവർ ഉപയോഗിച്ചിരിക്കുന്ന പ്രധാന വാക്കുകൾ എന്താണെന്ന് ഒരു നോട്ട്ബുക്കിൽ കുറിക്കുക.",
+      "softwareNote": "ഓരോ സോഫ്റ്റ്‌വെയറിന്റെയും പതിപ്പുകൾ (Versions) അനുസരിച്ച് മെനുവിന്റെ പേരുകളിലോ ബട്ടണുകളുടെ സ്ഥാനത്തിലോ ചെറിയ മാറ്റങ്ങൾ ഉണ്ടായേക്കാം.",
+      "generatedAt": "2026-11-30T09:26:20.118Z",
+      "verified": true
+    },
+    "seo:beginner:1:2:ml": {
+      "courseId": "seo",
+      "level": "beginner",
+      "moduleIndex": 1,
+      "lessonIndex": 2,
+      "uiLang": "ml",
+      "title": "സെർച്ച് എഞ്ചിനുകൾ എങ്ങനെ പ്രവർത്തിക്കുന്നു?",
+      "learningGoals": [
+        "സെർച്ച് എഞ്ചിൻ ക്രോളിങ് (Crawling) പ്രക്രിയ മനസ്സിലാക്കുക.",
+        "വെബ് പേജുകൾ ഇൻഡക്സിങ് (Indexing) ചെയ്യുന്ന രീതി പഠിക്കുക.",
+        "റാങ്കിങ് (Ranking) ഘടകങ്ങളെ കുറിച്ച് അറിവ് നേടുക."
+      ],
+      "sections": [
+        {
+          "heading": "ക്രോളിങ് (Crawling): വെബിലെ യാത്ര",
+          "explanation": "Google-ന്റെ ബോട്ടുകൾ (Search bots) ഇന്റർനെറ്റിലെ കോടിക്കണക്കിന് പേജുകൾ സന്ദർശിച്ച് വിവരങ്ങൾ ശേഖരിക്കുന്ന പ്രക്രിയയാണിത്.",
+          "example": "ഒരു ലൈബ്രേറിയൻ പുതിയ പുസ്തകങ്ങൾ തേടി ലൈബ്രറിയിലെ എല്ലാ അലമാരകളും പരിശോധിക്കുന്നത് പോലെ.",
+          "steps": [
+            "Google Search Console തുറക്കുക.",
+            "URL Inspection ടൂൾ ക്ലിക്ക് ചെയ്യുക.",
+            "നിങ്ങളുടെ സൈറ്റിലെ ഒരു URL ടൈപ്പ് ചെയ്ത് 'Test Live URL' നൽകുക.",
+            "സെർച്ച് എഞ്ചിന് നിങ്ങളുടെ പേജ് കാണാൻ കഴിയുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക."
+          ]
+        },
+        {
+          "heading": "ഇൻഡക്സിങ് (Indexing): വിവരങ്ങളുടെ ശേഖരണം",
+          "explanation": "ക്രോൾ ചെയ്ത വിവരങ്ങൾ ഒരു വലിയ ഡാറ്റാബേസിൽ (Database) അടുക്കിവെക്കുന്ന രീതിയാണിത്. വിവരങ്ങൾ ഇൻഡക്സ് ചെയ്താൽ മാത്രമേ സെർച്ച് റിസൾട്ടിൽ വരികയുള്ളൂ.",
+          "example": "ഒരു പുസ്തകത്തിന്റെ അവസാന പേജിലെ 'ഇൻഡക്സ്' നോക്കി ആവശ്യമുള്ള പേജ് കണ്ടെത്തുന്നത് പോലെ.",
+          "steps": [
+            "Google Search Console-ലെ 'Pages' റിപ്പോർട്ട് പരിശോധിക്കുക.",
+            "ഏതൊക്കെ പേജുകൾ 'Indexed' ആണെന്നും ഏതൊക്കെ 'Not Indexed' ആണെന്നും നോക്കുക.",
+            "സബ്മിറ്റ് ചെയ്യാത്ത പേജുകൾ ഉണ്ടെങ്കിൽ 'Sitemap' വഴി സമർപ്പിക്കുക."
+          ]
+        },
+        {
+          "heading": "റാങ്കിങ് (Ranking): കൃത്യമായ ഫലം നൽകൽ",
+          "explanation": "ഉപയോക്താവ് ഒരു വാക്ക് സെർച്ച് ചെയ്യുമ്പോൾ, ഏറ്റവും പ്രസക്തമായ പേജുകൾ മുന്നിലെത്തിക്കുന്ന രീതിയാണിത്.",
+          "example": "ഒരു മത്സരത്തിൽ പ്രകടനത്തിനനുസരിച്ച് ഒന്നാം സ്ഥാനം മുതൽ താഴേക്ക് റാങ്ക് നൽകുന്നത് പോലെ.",
+          "steps": [
+            "Google സെർച്ച് ബാറിൽ നിങ്ങളുടെ വെബ്സൈറ്റുമായി ബന്ധപ്പെട്ട ഒരു കീവേഡ് (Keyword) ടൈപ്പ് ചെയ്യുക.",
+            "ആദ്യത്തെ അഞ്ച് ഫലങ്ങൾ ശ്രദ്ധിക്കുക.",
+            "അവർ ഏത് തരത്തിലുള്ള വിവരങ്ങളാണ് നൽകുന്നതെന്ന് താരതമ്യം ചെയ്യുക."
+          ]
+        }
+      ],
+      "diagramOrTable": {
+        "caption": "സെർച്ച് എഞ്ചിൻ പ്രവർത്തന ഘട്ടങ്ങൾ",
+        "headers": [
+          "ഘട്ടം",
+          "പ്രവർത്തി",
+          "ലക്ഷ്യം"
+        ],
+        "rows": [
+          [
+            "ക്രോളിങ്",
+            "ലിങ്കുകൾ പിന്തുടരുന്നു",
+            "പേജുകൾ കണ്ടെത്താൻ"
+          ],
+          [
+            "ഇൻഡക്സിങ്",
+            "വിവരങ്ങൾ ശേഖരിക്കുന്നു",
+            "ഡാറ്റാബേസിൽ സൂക്ഷിക്കാൻ"
+          ],
+          [
+            "റാങ്കിങ്",
+            "പ്രസക്തി പരിശോധിക്കുന്നു",
+            "ഫലങ്ങൾ കാണിക്കാൻ"
+          ]
+        ]
+      },
+      "languageItems": [],
+      "difficultWords": [
+        {
+          "word": "Crawling",
+          "meaning": "സെർച്ച് എഞ്ചിനുകൾ വെബ് പേജുകൾ തേടി കണ്ടെത്തുന്ന പ്രക്രിയ."
+        },
+        {
+          "word": "Indexing",
+          "meaning": "കണ്ടെത്തിയ വിവരങ്ങൾ ക്രമീകരിച്ച് സൂക്ഷിക്കുന്ന രീതി."
+        },
+        {
+          "word": "Ranking",
+          "meaning": "പ്രസക്തിയനുസരിച്ച് ഫലങ്ങളെ ക്രമീകരിക്കുന്ന പ്രക്രിയ."
+        },
+        {
+          "word": "Search Bot",
+          "meaning": "വെബ്സൈറ്റുകൾ പരിശോധിക്കാൻ സെർച്ച് എഞ്ചിനുകൾ ഉപയോഗിക്കുന്ന സോഫ്റ്റ്‌വെയർ."
+        }
+      ],
+      "keyPoints": [
+        "ക്രോളിങ്, ഇൻഡക്സിങ്, റാങ്കിങ് എന്നിവയാണ് SEO-യുടെ അടിസ്ഥാന ഘടകങ്ങൾ.",
+        "Google Search Console വെബ്സൈറ്റ് ഉടമകൾക്ക് അത്യന്താപേക്ഷിതമായ ടൂളാണ്.",
+        "നല്ല ക്വാളിറ്റി ഉള്ള ഉള്ളടക്കം റാങ്കിങ്ങിന് സഹായിക്കുന്നു.",
+        "സൈറ്റ്മാപ്പ് (Sitemap) നൽകുന്നത് ഗൂഗിളിന് വിവരങ്ങൾ കണ്ടെത്താൻ എളുപ്പമാക്കുന്നു."
+      ],
+      "practiceActivity": "ഗൂഗിളിൽ പോയി നിങ്ങളുടെ വെബ്സൈറ്റിലെ ഏതെങ്കിലും ഒരു പേജ് 'site:yourwebsite.com' എന്ന് ടൈപ്പ് ചെയ്ത് സെർച്ച് ചെയ്യുക. ആ പേജ് ഇൻഡക്സ് ആയിട്ടുണ്ടോ എന്ന് പരിശോധിക്കുക.",
+      "softwareNote": "നിങ്ങൾ ഉപയോഗിക്കുന്ന സോഫ്റ്റ്‌വെയറിന്റെ വേർഷൻ അനുസരിച്ച് മെനുവിന്റെ പേരുകളിലോ ബട്ടണുകളുടെ സ്ഥാനത്തോ ചെറിയ മാറ്റങ്ങൾ വരാം.",
+      "generatedAt": "2026-11-30T09:26:27.199Z",
+      "verified": true
+    },
+    "seo:beginner:1:3:ml": {
+      "courseId": "seo",
+      "level": "beginner",
+      "moduleIndex": 1,
+      "lessonIndex": 3,
+      "uiLang": "ml",
+      "title": "SEO-യുടെ പ്രാധാന്യം: വെബ്‌സൈറ്റ് ട്രാഫിക് വർദ്ധിപ്പിക്കാൻ ഒരു തുടക്കം",
+      "learningGoals": [
+        "SEO എന്നാൽ എന്താണെന്നും അത് എങ്ങനെ പ്രവർത്തിക്കുന്നു എന്നും മനസ്സിലാക്കുക.",
+        "Organic Traffic-ന്റെ പ്രാധാന്യം തിരിച്ചറിയുക.",
+        "വെബ്‌സൈറ്റിൽ SEO മെച്ചപ്പെടുത്തുന്നതിനുള്ള അടിസ്ഥാന വഴികൾ പഠിക്കുക."
+      ],
+      "sections": [
+        {
+          "heading": "എന്താണ് SEO?",
+          "explanation": "Search Engine Optimization (SEO) എന്നാൽ ഗൂഗിൾ പോലുള്ള സെർച്ച് എഞ്ചിനുകളിൽ നിങ്ങളുടെ വെബ്‌സൈറ്റിന്റെ സ്ഥാനം മെച്ചപ്പെടുത്താനുള്ള പ്രക്രിയയാണ്. ഇതിലൂടെ ആളുകൾ തിരയുന്ന കാര്യങ്ങൾക്ക് നിങ്ങളുടെ വെബ്സൈറ്റ് മുന്നിലെത്തുന്നു.",
+          "example": "നിങ്ങൾ ഒരു മസാല ദോശയുടെ റെസിപ്പി ബ്ലോഗ് എഴുതുന്നു എന്ന് കരുതുക. ആളുകൾ 'Best Masala Dosa Recipe' എന്ന് സെർച്ച് ചെയ്യുമ്പോൾ നിങ്ങളുടെ ബ്ലോഗ് ആദ്യ പേജിൽ വന്നാൽ അത് SEO വിജയമാണ്.",
+          "steps": [
+            "ഗൂഗിൾ സെർച്ച് ബാറിൽ ഒരു വിഷയം തിരയുക.",
+            "ആദ്യത്തെ അഞ്ച് ഫലങ്ങൾ പരിശോധിക്കുക.",
+            "അവരുടെ വെബ്സൈറ്റിലെ ഉള്ളടക്കം (Content) എത്രത്തോളം കൃത്യമാണെന്ന് ശ്രദ്ധിക്കുക."
+          ]
+        },
+        {
+          "heading": "Organic Traffic-ന്റെ ശക്തി",
+          "explanation": "പണം നൽകി പരസ്യം നൽകാതെ തന്നെ സെർച്ച് എഞ്ചിനുകളിൽ നിന്ന് ലഭിക്കുന്ന സന്ദർശകരെയാണ് Organic Traffic എന്ന് പറയുന്നത്. ഇത് നിങ്ങളുടെ വെബ്‌സൈറ്റിന് സ്ഥിരമായ വളർച്ച നൽകുന്നു.",
+          "example": "ഒരു ഷോപ്പിംഗ് വെബ്സൈറ്റിൽ പരസ്യം നൽകിയാൽ പരസ്യം നിൽക്കുമ്പോൾ ട്രാഫിക് നിലയ്ക്കും. എന്നാൽ SEO വഴി ലഭിക്കുന്ന ട്രാഫിക് ദീർഘകാലത്തേക്ക് തുടരും.",
+          "steps": [
+            "Google Analytics ഡാഷ്‌ബോർഡിൽ ലോഗിൻ ചെയ്യുക.",
+            "Acquisition എന്ന മെനുവിൽ ക്ലിക്ക് ചെയ്യുക.",
+            "Organic Search എന്ന വിഭാഗത്തിൽ എത്ര പേർ വരുന്നു എന്ന് പരിശോധിക്കുക."
+          ]
+        },
+        {
+          "heading": "കീവേഡുകളുടെ പ്രാധാന്യം",
+          "explanation": "ആളുകൾ ഗൂഗിളിൽ ടൈപ്പ് ചെയ്യുന്ന വാക്കുകളാണ് Keywords. ഈ വാക്കുകൾ നിങ്ങളുടെ ലേഖനങ്ങളിൽ ഉൾപ്പെടുത്തിയാൽ ഗൂഗിളിന് നിങ്ങളുടെ സൈറ്റ് എന്തിനെക്കുറിച്ചാണെന്ന് എളുപ്പത്തിൽ മനസ്സിലാക്കാൻ സാധിക്കും.",
+          "example": "നിങ്ങൾ 'കേരള ടൂറിസം' എന്നതിനെക്കുറിച്ച് എഴുതുമ്പോൾ 'Best places to visit in Kerala' എന്ന കീവേഡ് തലക്കെട്ടിൽ ഉപയോഗിക്കുന്നത് നന്നായിരിക്കും.",
+          "steps": [
+            "Google Keyword Planner തുറക്കുക.",
+            "നിങ്ങളുടെ ബിസിനസ്സ് സംബന്ധമായ വാക്ക് 'Discover new keywords' എന്ന ബോക്സിൽ ടൈപ്പ് ചെയ്യുക.",
+            "അതിനൊപ്പം വരുന്ന Search Volume പരിശോധിക്കുക."
+          ]
+        }
+      ],
+      "diagramOrTable": {
+        "caption": "Paid vs Organic Traffic താരതമ്യം",
+        "headers": [
+          "സവിശേഷത",
+          "Paid Traffic (Ads)",
+          "Organic Traffic (SEO)"
+        ],
+        "rows": [
+          [
+            "ചെലവ്",
+            "പണം നൽകണം",
+            "സൗജന്യം"
+          ],
+          [
+            "ഫലം",
+            "തൽക്ഷണം",
+            "സമയമെടുക്കും"
+          ],
+          [
+            "ദൈർഘ്യം",
+            "പരസ്യം നിർത്തുന്നത് വരെ",
+            "തുടർച്ചയായി ലഭിക്കും"
+          ]
+        ]
+      },
+      "languageItems": [],
+      "difficultWords": [
+        {
+          "word": "Organic Traffic",
+          "meaning": "പണം നൽകാതെ സെർച്ച് എഞ്ചിനുകൾ വഴി വെബ്‌സൈറ്റിലേക്ക് എത്തുന്ന സന്ദർശകർ."
+        },
+        {
+          "word": "Keywords",
+          "meaning": "ഉപയോക്താക്കൾ ഗൂഗിളിൽ തിരയാൻ ഉപയോഗിക്കുന്ന പ്രധാന വാക്കുകൾ."
+        },
+        {
+          "word": "Search Engine",
+          "meaning": "ഗൂഗിൾ, ബിംഗ് തുടങ്ങിയ വിവരങ്ങൾ തിരയാൻ സഹായിക്കുന്ന സംവിധാനങ്ങൾ."
+        },
+        {
+          "word": "Algorithm",
+          "meaning": "സെർച്ച് എഞ്ചിനുകൾ വെബ്സൈറ്റുകളെ റാങ്ക് ചെയ്യാൻ ഉപയോഗിക്കുന്ന ഗണിതപരമായ നിയമങ്ങൾ."
+        }
+      ],
+      "keyPoints": [
+        "SEO സൗജന്യമായി വെബ്‌സൈറ്റിലേക്ക് ആളുകളെ കൊണ്ടുവരുന്നു.",
+        "നല്ല ഉള്ളടക്കം SEO-യുടെ ഏറ്റവും പ്രധാനപ്പെട്ട ഘടകമാണ്.",
+        "Keywords കൃത്യമായി ഉപയോഗിക്കുന്നത് റാങ്കിംഗ് ഉയർത്താൻ സഹായിക്കും.",
+        "ഫലങ്ങൾ കാണാൻ സമയമെടുക്കും, ക്ഷമയോടെ കാത്തിരിക്കുക.",
+        "SEO എന്നത് ഒരു തുടർച്ചയായ പ്രക്രിയയാണ്."
+      ],
+      "practiceActivity": "ഗൂഗിളിൽ നിങ്ങളുടെ മേഖലയുമായി ബന്ധപ്പെട്ട ഒരു വാക്ക് (ഉദാഹരണത്തിന്: 'Digital Marketing Tips') സെർച്ച് ചെയ്യുക. ആദ്യത്തെ 3 വെബ്സൈറ്റുകൾ തുറന്നു നോക്കി അവർ എങ്ങനെയുള്ള തലക്കെട്ടുകളാണ് (Headings) ഉപയോഗിച്ചിരിക്കുന്നതെന്ന് കുറിച്ചുവെക്കുക.",
+      "softwareNote": "നിങ്ങൾ ഉപയോഗിക്കുന്ന സോഫ്റ്റ്‌വെയറിന്റെ വേർഷൻ അനുസരിച്ച് മെനുവിന്റെ പേരുകളിലും ലേഔട്ടിലും ചെറിയ മാറ്റങ്ങൾ ഉണ്ടാകാം.",
+      "generatedAt": "2026-11-30T09:26:34.276Z",
+      "verified": true
+    },
+    "excel:beginner:1:1:ml": {
+      "courseId": "excel",
+      "level": "beginner",
+      "moduleIndex": 1,
+      "lessonIndex": 1,
+      "uiLang": "ml",
+      "title": "മൈക്രോസോഫ്റ്റ് എക്സൽ ഇന്റർഫേസ് പരിചയപ്പെടാം",
+      "learningGoals": [
+        "Excel-ലെ പ്രധാനപ്പെട്ട Ribbon ടാബുകളെക്കുറിച്ച് മനസ്സിലാക്കുക.",
+        "Quick Access Toolbar ഉപയോഗിക്കാൻ പഠിക്കുക.",
+        "Spreadsheet-ലെ കോളങ്ങൾ (Columns), വരികൾ (Rows), സെല്ലുകൾ (Cells) എന്നിവ തിരിച്ചറിയുക.",
+        "Status Bar-ന്റെ ഉപയോഗം മനസ്സിലാക്കുക."
+      ],
+      "sections": [
+        {
+          "heading": "Ribbon ടാബുകളും ഗ്രൂപ്പുകളും",
+          "explanation": "Excel-ന്റെ മുകൾഭാഗത്ത് കാണുന്ന പ്രധാന മെനു ഭാഗമാണ് Ribbon. ഇത് വിവിധ ടാബുകളായി (Tabs) വിഭജിച്ചിരിക്കുന്നു. ഓരോ ടാബിലും അനുബന്ധ കമാൻഡുകൾ ഗ്രൂപ്പുകളായി (Groups) ക്രമീകരിച്ചിരിക്കുന്നു.",
+          "example": "ഒരു ലളിതമായ ബഡ്ജറ്റ് തയ്യാറാക്കുമ്പോൾ, അക്ഷരങ്ങളുടെ വലിപ്പം കൂട്ടാൻ Home ടാബിലെ Font ഗ്രൂപ്പ് ഉപയോഗിക്കുന്നു.",
+          "steps": [
+            "Excel തുറക്കുക.",
+            "മുകൾഭാഗത്തുള്ള Home, Insert, Page Layout തുടങ്ങിയ ടാബുകളിൽ ക്ലിക്ക് ചെയ്യുക.",
+            "ഓരോ ടാബിന് താഴെയും കാണുന്ന വിവിധ ഐക്കണുകൾ ശ്രദ്ധിക്കുക."
+          ]
+        },
+        {
+          "heading": "Quick Access Toolbar",
+          "explanation": "ഏറ്റവും കൂടുതൽ ഉപയോഗിക്കുന്ന കമാൻഡുകൾ എളുപ്പത്തിൽ ലഭിക്കാൻ സ്ക്രീനിന്റെ ഏറ്റവും മുകളിൽ ഇടത് വശത്തായി നൽകിയിരിക്കുന്ന ടൂൾബാറാണിത്.",
+          "example": "തുടർച്ചയായി Save ചെയ്യേണ്ടി വരുമ്പോൾ, ഓരോ തവണയും മെനുവിൽ പോകാതെ ഈ ടൂൾബാറിലെ സേവ് ബട്ടൺ ഉപയോഗിക്കാം.",
+          "steps": [
+            "സ്ക്രീനിന്റെ ഏറ്റവും മുകളിൽ ഇടത് വശത്തുള്ള ചെറിയ ആരോ (Down Arrow) ഐക്കണിൽ ക്ലിക്ക് ചെയ്യുക.",
+            "നിങ്ങൾക്ക് വേണ്ട കമാൻഡുകൾ (ഉദാഹരണത്തിന് Print Preview) ടിക്ക് ചെയ്ത് ചേർക്കുക.",
+            "ഇനി ആ ബട്ടണിൽ നേരിട്ട് ക്ലിക്ക് ചെയ്ത് പ്രവർത്തനം വേഗത്തിലാക്കുക."
+          ]
+        },
+        {
+          "heading": "Spreadsheet-ലെ അടിസ്ഥാന ഘടകങ്ങൾ",
+          "explanation": "Excel എന്നത് സെല്ലുകൾ ചേർന്ന ഒരു വലിയ ഗ്രിഡ് ആണ്. ലംബമായുള്ളവ കോളങ്ങൾ (Columns) എന്നും തിരശ്ചീനമായുള്ളവ വരികൾ (Rows) എന്നും അറിയപ്പെടുന്നു. ഇവ ചേരുന്ന സ്ഥലമാണ് സെൽ (Cell).",
+          "example": "ഒരു വിദ്യാർത്ഥിയുടെ പേര് ഒരു കോളത്തിലും (Column), മാർക്ക് മറ്റൊരു കോളത്തിലുമായി ക്രമീകരിക്കാൻ ഇത് സഹായിക്കുന്നു.",
+          "steps": [
+            "ഏതെങ്കിലും ഒരു കോളത്തിലെ അക്ഷരത്തിൽ (A, B, C...) ക്ലിക്ക് ചെയ്യുക.",
+            "ഏതെങ്കിലും ഒരു വരി നമ്പറിൽ (1, 2, 3...) ക്ലിക്ക് ചെയ്യുക.",
+            "ഒരു സെല്ലിൽ ക്ലിക്ക് ചെയ്ത് ടൈപ്പ് ചെയ്യാൻ തുടങ്ങുക."
+          ]
+        }
+      ],
+      "diagramOrTable": {
+        "caption": "Excel ഇന്റർഫേസ് ഘടകങ്ങൾ",
+        "headers": [
+          "ഭാഗം (Part)",
+          "സ്ഥാനം (Location)",
+          "ഉപയോഗം (Usage)"
+        ],
+        "rows": [
+          [
+            "Ribbon",
+            "മുകൾ ഭാഗം",
+            "വിവിധ കമാൻഡുകൾ നൽകാൻ"
+          ],
+          [
+            "Quick Access",
+            "ഏറ്റവും മുകളിൽ",
+            "വേഗത്തിലുള്ള പ്രവർത്തനങ്ങൾക്ക്"
+          ],
+          [
+            "Cell",
+            "ഗ്രിഡ് ഏരിയ",
+            "വിവരങ്ങൾ രേഖപ്പെടുത്താൻ"
+          ],
+          [
+            "Status Bar",
+            "ഏറ്റവും താഴെ",
+            "വിവരങ്ങൾ കാണാൻ"
+          ]
+        ]
+      },
+      "languageItems": [],
+      "difficultWords": [
+        {
+          "word": "Ribbon",
+          "meaning": "Excel-ന്റെ മുകൾഭാഗത്ത് ടൂളുകൾ ക്രമീകരിച്ചിരിക്കുന്ന മെനു ബാർ."
+        },
+        {
+          "word": "Spreadsheet",
+          "meaning": "വിവരങ്ങൾ പട്ടിക രൂപത്തിൽ രേഖപ്പെടുത്തുന്ന എക്സൽ വർക്ക് ഏരിയ."
+        },
+        {
+          "word": "Column",
+          "meaning": "മുകളിൽ നിന്ന് താഴേക്ക് (Vertical) ഉള്ള കോളങ്ങൾ."
+        },
+        {
+          "word": "Row",
+          "meaning": "ഇടത്തുനിന്ന് വലത്തോട്ട് (Horizontal) ഉള്ള വരികൾ."
+        },
+        {
+          "word": "Cell",
+          "meaning": "ഒരു വരിയും കോളവും ചേരുന്ന ചെറിയ ചതുരശ്ര ബോക്സ്."
+        }
+      ],
+      "keyPoints": [
+        "Ribbon ടാബുകൾ ജോലി എളുപ്പമാക്കുന്നു.",
+        "Quick Access Toolbar വഴി സമയം ലാഭിക്കാം.",
+        "എല്ലാ സെല്ലുകൾക്കും ഒരു അഡ്രസ് ഉണ്ട് (ഉദാഹരണത്തിന് A1).",
+        "മെനു ഓപ്ഷനുകൾ എപ്പോഴും ടാബുകളിൽ ഗ്രൂപ്പുകളായി കാണപ്പെടുന്നു.",
+        "ഏറ്റവും താഴെയുള്ള Status Bar-ൽ ചിലപ്പോൾ ലളിതമായ കണക്കുകൾ (Sum, Average) കാണാൻ സാധിക്കും."
+      ],
+      "practiceActivity": "Excel തുറക്കുക. Ribbon-ലെ 'Insert' ടാബിൽ ക്ലിക്ക് ചെയ്ത്, അവിടെയുള്ള 'Table' എന്ന ഓപ്ഷൻ കണ്ടെത്തുക. ശേഷം Quick Access Toolbar-ൽ 'New' എന്ന് തുടങ്ങുന്ന ഒരു ഫയൽ തുറക്കാനുള്ള ബട്ടൺ ചേർക്കുക.",
+      "softwareNote": "നിങ്ങൾ ഉപയോഗിക്കുന്ന Excel വേർഷൻ അനുസരിച്ച് (ഉദാഹരണത്തിന് Excel 2016, 2019, Office 365) മെനുവിന്റെ പേരുകളിലോ ഐക്കണുകളുടെ രൂപത്തിലോ ചെറിയ മാറ്റങ്ങൾ ഉണ്ടായേക്കാം.",
+      "generatedAt": "2026-11-30T09:26:44.135Z",
+      "verified": true
+    },
+    "excel:beginner:1:2:ml": {
+      "courseId": "excel",
+      "level": "beginner",
+      "moduleIndex": 1,
+      "lessonIndex": 2,
+      "uiLang": "ml",
+      "title": "Microsoft Excel: Worksheet കൈകാര്യം ചെയ്യൽ",
+      "learningGoals": [
+        "പുതിയ Worksheet-കൾ എളുപ്പത്തിൽ ചേർക്കാൻ പഠിക്കുക.",
+        "Worksheet-ന് അനുയോജ്യമായ പേര് നൽകുക.",
+        "Tab-കളിൽ നിറങ്ങൾ നൽകി ഡാറ്റ ക്രമീകരിക്കുക.",
+        "Worksheet ഡിലീറ്റ് ചെയ്യാനും മറ്റൊരിടത്തേക്ക് മാറ്റാനും പഠിക്കുക."
+      ],
+      "sections": [
+        {
+          "heading": "പുതിയ Worksheet ചേർക്കുന്ന രീതി",
+          "explanation": "ഒരു Excel ഫയലിൽ ഒരേസമയം പല തരം വിവരങ്ങൾ സൂക്ഷിക്കാൻ ഒന്നിലധികം Worksheet-കൾ ഉപയോഗിക്കാം. ഇതിനായി എളുപ്പത്തിൽ പുതിയ ഷീറ്റുകൾ ആഡ് ചെയ്യാം.",
+          "example": "ഒരു മാസത്തെ വരുമാനവും ചെലവും വെവ്വേറെ ഷീറ്റുകളിൽ രേഖപ്പെടുത്താൻ ഇത് സഹായിക്കുന്നു.",
+          "steps": [
+            "Excel വിൻഡോയുടെ താഴെയുള്ള Sheet Tab ബാറിൽ നോക്കുക.",
+            "അവിടെയുള്ള '+' ഐക്കണിൽ (New Sheet button) ക്ലിക്ക് ചെയ്യുക.",
+            "ഇപ്പോൾ 'Sheet2' എന്ന പേരിൽ പുതിയൊരു ഷീറ്റ് പ്രത്യക്ഷപ്പെടും."
+          ]
+        },
+        {
+          "heading": "Worksheet-ന് പേര് നൽകലും നിറം നൽകലും",
+          "explanation": "Sheet-കൾക്ക് പേര് നൽകുന്നത് അവ തിരിച്ചറിയാൻ സഹായിക്കുന്നു. Tab-കളിൽ നിറം നൽകുന്നത് (Tab Color) പ്രധാനപ്പെട്ട ഷീറ്റുകളെ പെട്ടെന്ന് കണ്ടെത്താൻ ഉപകരിക്കും.",
+          "example": "ജനുവരി മാസത്തെ കണക്കുകൾക്ക് നീല നിറവും ഫെബ്രുവരിക്ക് പച്ച നിറവും നൽകി വേർതിരിക്കാം.",
+          "steps": [
+            "മാറ്റം വരുത്തേണ്ട Sheet Tab-ൽ റൈറ്റ് ക്ലിക്ക് (Right-click) ചെയ്യുക.",
+            "Rename ഓപ്ഷൻ തിരഞ്ഞെടുത്ത് പുതിയ പേര് ടൈപ്പ് ചെയ്യുക.",
+            "വീണ്ടും റൈറ്റ് ക്ലിക്ക് ചെയ്ത് Tab Color ഓപ്ഷനിൽ പോയി ഇഷ്ടമുള്ള നിറം തിരഞ്ഞെടുക്കുക."
+          ]
+        },
+        {
+          "heading": "Worksheet ഡിലീറ്റ് ചെയ്യുന്നതും നീക്കുന്നതും",
+          "explanation": "ആവശ്യമില്ലാത്ത ഷീറ്റുകൾ നീക്കം ചെയ്യാനും ഷീറ്റുകളുടെ ക്രമം മാറ്റാനും എക്സൽ അനുവദിക്കുന്നു. ഇതിനായി മൗസ് ഉപയോഗിച്ച് ഡ്രാഗ് ചെയ്താൽ മതിയാകും.",
+          "example": "ഒരു തെറ്റായ ഷീറ്റ് ഡിലീറ്റ് ചെയ്യാനോ പ്രധാനപ്പെട്ട ഷീറ്റിനെ ആദ്യം കൊണ്ടുവരാനോ ഇത് സഹായിക്കുന്നു.",
+          "steps": [
+            "നീക്കം ചെയ്യേണ്ട ഷീറ്റിൽ റൈറ്റ് ക്ലിക്ക് ചെയ്യുക.",
+            "Delete ഓപ്ഷൻ ക്ലിക്ക് ചെയ്യുക.",
+            "ഷീറ്റുകൾക്ക് സ്ഥാനം മാറ്റാൻ, Tab-ൽ പിടിച്ചു കൊണ്ട് മൗസ് ഉപയോഗിച്ച് ആവശ്യമുള്ള ഭാഗത്തേക്ക് ഡ്രാഗ് (Drag) ചെയ്യുക."
+          ]
+        }
+      ],
+      "diagramOrTable": {
+        "caption": "Worksheet കൺട്രോൾ ഷോർട്ട്കട്ട് ഗൈഡ്",
+        "headers": [
+          "പ്രവർത്തി (Action)",
+          "ചെയ്യേണ്ട രീതി"
+        ],
+        "rows": [
+          [
+            "പുതിയ ഷീറ്റ്",
+            "+ ചിഹ്നത്തിൽ ക്ലിക്ക് ചെയ്യുക"
+          ],
+          [
+            "പേര് മാറ്റാൻ",
+            "Tab-ൽ ഡബിൾ ക്ലിക്ക് ചെയ്യുക"
+          ],
+          [
+            "നിറം മാറ്റാൻ",
+            "റൈറ്റ് ക്ലിക്ക് -> Tab Color"
+          ]
+        ]
+      },
+      "languageItems": [],
+      "difficultWords": [
+        {
+          "word": "Worksheet",
+          "meaning": "എക്സൽ ഫയലിലെ ഒരു പേജ് അഥവാ വിവരങ്ങൾ രേഖപ്പെടുത്തുന്ന ഭാഗം."
+        },
+        {
+          "word": "Tab",
+          "meaning": "ഷീറ്റുകളുടെ പേര് കാണിക്കുന്ന വിൻഡോയുടെ താഴെയുള്ള ചെറിയ ബട്ടണുകൾ."
+        },
+        {
+          "word": "Rename",
+          "meaning": "ഒരു ഫയലിനോ ഷീറ്റിനോ പുതിയ പേര് നൽകുക."
+        },
+        {
+          "word": "Drag",
+          "meaning": "മൗസ് ബട്ടൺ അമർത്തിപ്പിടിച്ച് ഒരു വസ്തുവിനെ ഒരിടത്തുനിന്ന് മറ്റൊരിടത്തേക്ക് മാറ്റുക."
+        }
+      ],
+      "keyPoints": [
+        "Excel ഫയലിൽ എത്ര വേണമെങ്കിലും പുതിയ ഷീറ്റുകൾ ആഡ് ചെയ്യാം.",
+        "റൈറ്റ് ക്ലിക്ക് മെനുവിലൂടെ എല്ലാ ഷീറ്റ് കൺട്രോളുകളും ലഭിക്കും.",
+        "ഷീറ്റുകൾക്ക് നിറം നൽകുന്നത് ഡാറ്റ മാനേജ്മെന്റ് എളുപ്പമാക്കും.",
+        "ഷീറ്റ് ഡിലീറ്റ് ചെയ്യുമ്പോൾ സൂക്ഷിക്കുക, കാരണം അത് പിന്നീട് തിരിച്ചെടുക്കാൻ പ്രയാസമാണ്."
+      ],
+      "practiceActivity": "ഇപ്പോൾ തന്നെ നിങ്ങളുടെ എക്സൽ ഫയലിൽ രണ്ട് പുതിയ ഷീറ്റുകൾ ആഡ് ചെയ്യുക. ആദ്യത്തേതിന് 'Sales' എന്നും രണ്ടാമത്തേതിന് 'Expenses' എന്നും പേര് നൽകി, അവയ്ക്ക് യഥാക്രമം നീലയും ചുവപ്പും നിറം നൽകുക.",
+      "softwareNote": "നിങ്ങൾ ഉപയോഗിക്കുന്ന Excel വേർഷൻ അനുസരിച്ച് മെനു ഓപ്ഷനുകളുടെ പേരിലോ ഐക്കണുകളുടെ രൂപത്തിലോ ചെറിയ മാറ്റങ്ങൾ ഉണ്ടായേക്കാം.",
+      "generatedAt": "2026-11-30T09:26:51.101Z",
+      "verified": true
+    },
+    "excel:beginner:1:3:ml": {
+      "courseId": "excel",
+      "level": "beginner",
+      "moduleIndex": 1,
+      "lessonIndex": 3,
+      "uiLang": "ml",
+      "title": "Microsoft Excel: Data Entry എളുപ്പമാക്കാം",
+      "learningGoals": [
+        "എക്സൽ സെല്ലുകളിൽ വിവരങ്ങൾ എളുപ്പത്തിൽ ടൈപ്പ് ചെയ്യാൻ പഠിക്കുന്നു.",
+        "ടൈപ്പ് ചെയ്ത വിവരങ്ങൾ എഡിറ്റ് ചെയ്യാനും തിരുത്താനും പരിശീലിക്കുന്നു.",
+        "അനാവശ്യമായ വിവരങ്ങൾ സെല്ലുകളിൽ നിന്ന് നീക്കം ചെയ്യുക.",
+        "ഓട്ടോ-ഫിൽ (Auto-fill) ഫീച്ചർ ഉപയോഗിച്ച് സമയം ലാഭിക്കുന്നു."
+      ],
+      "sections": [
+        {
+          "heading": "സെല്ലുകളിൽ ഡാറ്റ ടൈപ്പ് ചെയ്യാം",
+          "explanation": "എക്സൽ സ്പ്രെഡ്ഷീറ്റിലെ ഓരോ കൊച്ചു ബോക്സിനെയും സെൽ (Cell) എന്ന് വിളിക്കുന്നു. ഇതിലാണ് നമ്മൾ വിവരങ്ങൾ രേഖപ്പെടുത്തുന്നത്.",
+          "example": "ഒരു ഷോപ്പിംഗ് ലിസ്റ്റ് ഉണ്ടാക്കാൻ 'Item' എന്ന സെല്ലിൽ 'Apple' എന്ന് ടൈപ്പ് ചെയ്യുന്നു.",
+          "steps": [
+            "ആവശ്യമുള്ള സെല്ലിൽ മൗസ് ഉപയോഗിച്ച് ക്ലിക്ക് ചെയ്യുക.",
+            "കീബോർഡ് ഉപയോഗിച്ച് വിവരങ്ങൾ ടൈപ്പ് ചെയ്യുക.",
+            "അടുത്ത സെല്ലിലേക്ക് പോകാൻ കീബോർഡിലെ 'Enter' കീ അമർത്തുക."
+          ]
+        },
+        {
+          "heading": "വിവരങ്ങൾ എഡിറ്റ് ചെയ്യൽ (Editing)",
+          "explanation": "ടൈപ്പ് ചെയ്തതിൽ തെറ്റുകൾ ഉണ്ടെങ്കിൽ അത് തിരുത്താൻ പല വഴികളുണ്ട്.",
+          "example": "തെറ്റായി ടൈപ്പ് ചെയ്ത 'Apel' എന്ന വാക്ക് 'Apple' എന്ന് തിരുത്തുന്നു.",
+          "steps": [
+            "തിരുത്തേണ്ട സെല്ലിൽ ഡബിൾ ക്ലിക്ക് (Double Click) ചെയ്യുക.",
+            "അല്ലെങ്കിൽ സെൽ സെലക്ട് ചെയ്ത ശേഷം മുകളിലുള്ള ഫോർമുല ബാറിൽ (Formula Bar) ക്ലിക്ക് ചെയ്യുക.",
+            "തെറ്റുകൾ തിരുത്തിയ ശേഷം 'Enter' കീ അമർത്തുക."
+          ]
+        },
+        {
+          "heading": "ഡാറ്റ നീക്കം ചെയ്യുക (Delete)",
+          "explanation": "സെല്ലിലെ വിവരങ്ങൾ പൂർണ്ണമായും ഒഴിവാക്കാൻ ഈ മാർഗ്ഗം ഉപയോഗിക്കാം.",
+          "example": "ലിസ്റ്റിൽ നിന്ന് അനാവശ്യമായ ഒരു ഐറ്റം നീക്കം ചെയ്യുന്നു.",
+          "steps": [
+            "ഏത് സെല്ലിലെ വിവരമാണോ നീക്കം ചെയ്യേണ്ടത് ആ സെൽ സെലക്ട് ചെയ്യുക.",
+            "കീബോർഡിലെ 'Delete' കീ അമർത്തുക.",
+            "സെല്ലിലെ കണ്ടന്റ് മാത്രം മായുകയും ഫോർമാറ്റിംഗ് നിലനിൽക്കുകയും ചെയ്യും."
+          ]
+        }
+      ],
+      "diagramOrTable": {
+        "caption": "ഡാറ്റ എൻട്രി ഷോർട്ട്കട്ടുകൾ",
+        "headers": [
+          "പ്രവർത്തി",
+          "ഷോർട്ട്കട്ട് കീ"
+        ],
+        "rows": [
+          [
+            "അടുത്ത സെല്ലിലേക്ക് പോകാൻ",
+            "Enter"
+          ],
+          [
+            "എഡിറ്റ് ചെയ്യാൻ",
+            "F2"
+          ],
+          [
+            "ഡാറ്റ നീക്കം ചെയ്യാൻ",
+            "Delete"
+          ]
+        ]
+      },
+      "languageItems": [],
+      "difficultWords": [
+        {
+          "word": "Cell",
+          "meaning": "എക്സലിലെ ഓരോ ചെറിയ ചതുര പെട്ടി."
+        },
+        {
+          "word": "Formula Bar",
+          "meaning": "സെല്ലിലുള്ള വിവരങ്ങൾ കാണാനും എഡിറ്റ് ചെയ്യാനും സഹായിക്കുന്ന മുകളിലെ ബാർ."
+        },
+        {
+          "word": "Active Cell",
+          "meaning": "നിലവിൽ നമ്മൾ ക്ലിക്ക് ചെയ്ത് തിരഞ്ഞെടുത്തിരിക്കുന്ന സെൽ."
+        },
+        {
+          "word": "Auto-fill",
+          "meaning": "തുടർച്ചയായ വിവരങ്ങൾ വേഗത്തിൽ പൂരിപ്പിക്കാനുള്ള സംവിധാനം."
+        }
+      ],
+      "keyPoints": [
+        "ഡാറ്റ ടൈപ്പ് ചെയ്യാൻ സെല്ലിൽ ക്ലിക്ക് ചെയ്ത് കീബോർഡ് ഉപയോഗിക്കുക.",
+        "എഡിറ്റ് ചെയ്യാൻ ഡബിൾ ക്ലിക്ക് അല്ലെങ്കിൽ ഫോർമുല ബാർ ഉപയോഗിക്കാം.",
+        "Delete കീ ഉപയോഗിച്ച് ഡാറ്റ മായ്ക്കാം.",
+        "എക്സലിന്റെ വിവിധ വേർഷനുകളിൽ മെനു ലേഔട്ട് ചെറിയ മാറ്റങ്ങൾ വരാം.",
+        "എപ്പോഴും സേവ് (Save) ചെയ്യാൻ മറക്കരുത്."
+      ],
+      "practiceActivity": "ഒരു പുതിയ എക്സൽ ഷീറ്റ് തുറക്കുക. A1 മുതൽ A5 വരെയുള്ള സെല്ലുകളിൽ 1 മുതൽ 5 വരെയുള്ള അക്കങ്ങൾ ടൈപ്പ് ചെയ്യുക. ശേഷം B1 സെല്ലിൽ 'Test' എന്ന് ടൈപ്പ് ചെയ്യുക, തുടർന്ന് അത് എഡിറ്റ് ചെയ്ത് 'Data' എന്ന് മാറ്റി സേവ് ചെയ്യുക.",
+      "softwareNote": "നിങ്ങൾ ഉപയോഗിക്കുന്ന മൈക്രോസോഫ്റ്റ് എക്സൽ വേർഷൻ (Excel 2016, 2019, 365) അനുസരിച്ച് മെനുവിന്റെ പേരുകളും ഐക്കണുകളും ചെറിയ രീതിയിൽ മാറാൻ സാധ്യതയുണ്ട്.",
+      "generatedAt": "2026-11-30T09:26:58.095Z",
+      "verified": true
+    }
+  },
+  "quizzes": {
+    "excel:beginner:1:1:en": {
+      "courseId": "excel",
+      "level": "beginner",
+      "moduleIndex": 1,
+      "lessonIndex": 1,
+      "uiLang": "en",
+      "questions": [
+        {
+          "id": "q-1",
+          "type": "mcq",
+          "prompt": "Which part of the Excel window sits at the very top and holds icons for frequently used tasks such as Save, Undo, and Redo?",
+          "options": [
+            "Quick Access Toolbar",
+            "Formula Bar",
+            "Name Box",
+            "Sheet Tabs"
+          ],
+          "correctAnswer": "Quick Access Toolbar",
+          "explanation": "The Quick Access Toolbar sits at the very top of the Excel window and keeps everyday actions like Save, Undo, and Redo within one-click reach."
+        },
+        {
+          "id": "q-2",
+          "type": "mcq",
+          "prompt": "How is the Ribbon organized in Microsoft Excel?",
+          "options": [
+            "Into tabs such as Home, Insert, and Formulas",
+            "Into numbered rows starting from 1",
+            "Into vertical columns labeled A, B, and C",
+            "Into separate pages at the bottom-left corner"
+          ],
+          "correctAnswer": "Into tabs such as Home, Insert, and Formulas",
+          "explanation": "The Ribbon is organized into tabs like Home, Insert, Page Layout, and Formulas, and clicking a tab reveals groups of related buttons."
+        },
+        {
+          "id": "q-3",
+          "type": "mcq",
+          "prompt": "If cell C5 displays the total 250, what might the Formula Bar reveal when you click cell C5?",
+          "options": [
+            "The underlying calculation such as =C2+C3+C4",
+            "Only the column letter C",
+            "A list of extra toolbar shortcuts",
+            "The names of all Sheet Tabs in the workbook"
+          ],
+          "correctAnswer": "The underlying calculation such as =C2+C3+C4",
+          "explanation": "The Formula Bar shows the exact text, number, or underlying calculation typed inside the selected cell rather than only the displayed result."
+        },
+        {
+          "id": "q-4",
+          "type": "mcq",
+          "prompt": "What is the cell address where column B and row 4 meet?",
+          "options": [
+            "B4",
+            "4B",
+            "B+4",
+            "Sheet4"
+          ],
+          "correctAnswer": "B4",
+          "explanation": "Every cell has a unique address made of its column letter followed by its row number, so column B and row 4 form cell B4."
+        },
+        {
+          "id": "q-5",
+          "type": "mcq",
+          "prompt": "How can you add a new worksheet tab inside an Excel workbook?",
+          "options": [
+            "Click the plus (+) button next to Sheet1 at the bottom-left",
+            "Click the downward arrow next to the Quick Access Toolbar",
+            "Type a new name inside the Name Box",
+            "Click the Font group on the Home tab"
+          ],
+          "correctAnswer": "Click the plus (+) button next to Sheet1 at the bottom-left",
+          "explanation": "At the bottom-left corner of the window, clicking the plus (+) button next to Sheet1 adds a new worksheet tab to the workbook."
+        },
+        {
+          "id": "q-6",
+          "type": "mcq",
+          "prompt": "How does Excel for the Web sometimes display the Ribbon by default compared to desktop versions?",
+          "options": [
+            "As a simpler, single-line Ribbon",
+            "At the bottom of the screen next to Sheet1",
+            "With an extra top menu bar outside the window",
+            "With numbers replacing the Ribbon tab names"
+          ],
+          "correctAnswer": "As a simpler, single-line Ribbon",
+          "explanation": "Excel for the Web sometimes displays a simpler, single-line Ribbon by default, though you can switch it to the Classic Ribbon view."
+        },
+        {
+          "id": "q-7",
+          "type": "true_false",
+          "prompt": "Clicking a tab on the Ribbon, such as Home, reveals groups of related buttons like Font or Alignment.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Each Ribbon tab opens groups of related tool buttons, such as Font or Alignment on the Home tab."
+        },
+        {
+          "id": "q-8",
+          "type": "true_false",
+          "prompt": "The Name Box sits to the right of the Formula Bar and hides the address of the selected cell.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "The Name Box sits to the left of the Formula Bar and always displays the address of the currently selected cell."
+        },
+        {
+          "id": "q-9",
+          "type": "true_false",
+          "prompt": "In the worksheet grid, horizontal sections running left to right are called rows and are labeled with numbers.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Rows run horizontally from left to right and are labeled with numbers (1, 2, 3, and so on)."
+        },
+        {
+          "id": "q-10",
+          "type": "true_false",
+          "prompt": "A single Excel workbook file can only hold one worksheet page.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "One Excel workbook can contain multiple separate pages managed through the Sheet Tabs at the bottom-left."
+        },
+        {
+          "id": "q-11",
+          "type": "fill_blank",
+          "prompt": "The wide horizontal strip below the Quick Access Toolbar that holds all of Excel's main tools is called the ____.",
+          "correctAnswer": "Ribbon",
+          "explanation": "Directly below the Quick Access Toolbar is the Ribbon, which holds all of Excel's main tools organized into tabs."
+        },
+        {
+          "id": "q-12",
+          "type": "fill_blank",
+          "prompt": "Every single box where a column and a row meet in the worksheet grid is called a ____.",
+          "correctAnswer": "cell",
+          "explanation": "A cell is the individual box formed at the intersection of a column and a row."
+        },
+        {
+          "id": "q-13",
+          "type": "fill_blank",
+          "prompt": "Vertical sections running up and down in the worksheet grid and labeled with letters are called ____.",
+          "correctAnswer": "columns",
+          "explanation": "Columns run vertically up and down the worksheet grid and are labeled with letters such as A, B, and C."
+        },
+        {
+          "id": "q-14",
+          "type": "match_pairs",
+          "prompt": "Match each Excel interface component to its function.",
+          "pairs": [
+            {
+              "left": "Quick Access Toolbar",
+              "right": "Small strip at the very top with Save, Undo, and Redo icons"
+            },
+            {
+              "left": "Name Box",
+              "right": "Displays the address of the currently selected cell"
+            },
+            {
+              "left": "Formula Bar",
+              "right": "White strip showing the exact text, number, or calculation in a cell"
+            }
+          ],
+          "correctAnswer": {
+            "Quick Access Toolbar": "Small strip at the very top with Save, Undo, and Redo icons",
+            "Name Box": "Displays the address of the currently selected cell",
+            "Formula Bar": "White strip showing the exact text, number, or calculation in a cell"
+          },
+          "explanation": "The Quick Access Toolbar holds common shortcuts at the top, the Name Box shows the active cell's address, and the Formula Bar displays the cell's exact contents."
+        },
+        {
+          "id": "q-15",
+          "type": "match_pairs",
+          "prompt": "Match each worksheet term to its correct description.",
+          "pairs": [
+            {
+              "left": "Rows",
+              "right": "Horizontal sections labeled with numbers"
+            },
+            {
+              "left": "Sheet Tabs",
+              "right": "Tabs at the bottom-left for organizing separate pages in one workbook"
+            },
+            {
+              "left": "Active Cell",
+              "right": "Currently selected box outlined with a thick border"
+            }
+          ],
+          "correctAnswer": {
+            "Rows": "Horizontal sections labeled with numbers",
+            "Sheet Tabs": "Tabs at the bottom-left for organizing separate pages in one workbook",
+            "Active Cell": "Currently selected box outlined with a thick border"
+          },
+          "explanation": "Rows are numbered horizontal sections, Sheet Tabs organize multiple pages in one workbook, and the Active Cell is the currently selected box ready for typing."
+        }
+      ],
+      "generatedAt": "2026-11-29T08:10:38.491Z"
+    },
+    "seo:beginner:1:1:en": {
+      "courseId": "seo",
+      "level": "beginner",
+      "moduleIndex": 1,
+      "lessonIndex": 1,
+      "uiLang": "en",
+      "questions": [
+        {
+          "id": "q-1",
+          "type": "mcq",
+          "prompt": "What does the term 'SERP' stand for in the context of search engines?",
+          "options": [
+            "Search Engine Ranking Position",
+            "Search Engine Results Page",
+            "Site Engagement Reporting Program",
+            "Systematic Entry Reference Process"
+          ],
+          "correctAnswer": "Search Engine Results Page",
+          "explanation": "SERP stands for Search Engine Results Page, which is the page shown after you type a query into a search engine."
+        },
+        {
+          "id": "q-2",
+          "type": "mcq",
+          "prompt": "How are paid advertisements typically identified on a search results page?",
+          "options": [
+            "They appear in a different font color.",
+            "They are marked with labels like 'Sponsored' or 'Ad'.",
+            "They always appear on the right-hand side of the screen.",
+            "They have a green border around the link."
+          ],
+          "correctAnswer": "They are marked with labels like 'Sponsored' or 'Ad'.",
+          "explanation": "Paid advertisements appear at the top or bottom of the page and are explicitly labeled as Sponsored or Ad."
+        },
+        {
+          "id": "q-3",
+          "type": "mcq",
+          "prompt": "Why should you use an Incognito or Private window when testing search results?",
+          "options": [
+            "To increase your internet connection speed.",
+            "To automatically highlight the best organic results.",
+            "To prevent viruses from entering your computer.",
+            "To prevent your personal search history from influencing the results."
+          ],
+          "correctAnswer": "To prevent your personal search history from influencing the results.",
+          "explanation": "Using a Private or Incognito window helps ensure that your personal search history does not change or bias the results you see."
+        },
+        {
+          "id": "q-4",
+          "type": "mcq",
+          "prompt": "Which of the following is a primary benefit of organic results over paid advertisements?",
+          "options": [
+            "They are guaranteed to always appear at the very top of the page.",
+            "They provide free, continuous visibility without requiring payment for clicks.",
+            "They are the only way to get people to visit your website.",
+            "They allow you to choose exactly which search terms to display for."
+          ],
+          "correctAnswer": "They provide free, continuous visibility without requiring payment for clicks.",
+          "explanation": "Organic results do not require payment for every click, whereas paid advertising traffic stops the moment you stop paying."
+        },
+        {
+          "id": "q-5",
+          "type": "mcq",
+          "prompt": "What is the primary role of a 'snippet' in an organic search listing?",
+          "options": [
+            "To provide a short, two-line summary of the page content.",
+            "To tell the search engine exactly how much to charge for a click.",
+            "To store the website's password and login information.",
+            "To automatically redirect the user to the homepage."
+          ],
+          "correctAnswer": "To provide a short, two-line summary of the page content.",
+          "explanation": "A snippet is the short, gray text underneath the title link that gives users a quick preview of what the page is about."
+        },
+        {
+          "id": "q-6",
+          "type": "mcq",
+          "prompt": "What is the main goal of Search Engine Optimization (SEO)?",
+          "options": [
+            "To force users to click on advertisements.",
+            "To eliminate the need for any written content on a website.",
+            "To help search engines understand content to show it to relevant users.",
+            "To hide the website from search engine bots."
+          ],
+          "correctAnswer": "To help search engines understand content to show it to relevant users.",
+          "explanation": "SEO is the practice of improving a website so search engines can easily understand its content and match it to relevant user queries."
+        },
+        {
+          "id": "q-7",
+          "type": "true_false",
+          "prompt": "Organic results are selected automatically by the search engine based on relevance.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Organic results are unpaid listings chosen by the search engine because their content matches the user's search query."
+        },
+        {
+          "id": "q-8",
+          "type": "true_false",
+          "prompt": "You can buy your way into the top organic search spots.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Organic spots are earned through SEO; you cannot pay to be listed as an organic result."
+        },
+        {
+          "id": "q-9",
+          "type": "true_false",
+          "prompt": "The traffic from paid advertisements continues even after you stop paying the search engine.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Paid traffic stops the moment you stop paying."
+        },
+        {
+          "id": "q-10",
+          "type": "true_false",
+          "prompt": "Users generally trust organic search results more than paid advertisements.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Users tend to trust organic results because they know websites cannot simply buy their way into those top spots."
+        },
+        {
+          "id": "q-11",
+          "type": "fill_blank",
+          "prompt": "The short preview text shown below a clickable Title Link on a search results page is known as a ____.",
+          "correctAnswer": "snippet",
+          "explanation": "A snippet provides a two-line summary of the webpage content."
+        },
+        {
+          "id": "q-12",
+          "type": "fill_blank",
+          "prompt": "If you want to view search results without your personal history influencing them, you should open a(n) ____ window.",
+          "correctAnswer": "incognito",
+          "explanation": "Incognito or private windows ensure that your past browsing does not skew the search results."
+        },
+        {
+          "id": "q-13",
+          "type": "fill_blank",
+          "prompt": "The practice of improving a website so search engines understand its content is called ____.",
+          "correctAnswer": "SEO",
+          "explanation": "SEO stands for Search Engine Optimization."
+        },
+        {
+          "id": "q-14",
+          "type": "match_pairs",
+          "prompt": "Match the term to its correct definition.",
+          "pairs": [
+            {
+              "left": "SEO",
+              "right": "Improving website visibility in search engines"
+            },
+            {
+              "left": "SERP",
+              "right": "The results page shown after a query"
+            },
+            {
+              "left": "Organic Results",
+              "right": "Unpaid listings selected by relevance"
+            }
+          ],
+          "correctAnswer": {
+            "SEO": "Improving website visibility in search engines",
+            "SERP": "The results page shown after a query",
+            "Organic Results": "Unpaid listings selected by relevance"
+          },
+          "explanation": "These are the core definitions of SEO, SERP, and organic results."
+        },
+        {
+          "id": "q-15",
+          "type": "match_pairs",
+          "prompt": "Match the component of an organic result to its description.",
+          "pairs": [
+            {
+              "left": "Title Link",
+              "right": "The clickable blue title of the page"
+            },
+            {
+              "left": "Snippet",
+              "right": "The short summary text below the link"
+            },
+            {
+              "left": "Site Name",
+              "right": "The web address or brand name at the top"
+            }
+          ],
+          "correctAnswer": {
+            "Title Link": "The clickable blue title of the page",
+            "Snippet": "The short summary text below the link",
+            "Site Name": "The web address or brand name at the top"
+          },
+          "explanation": "Organic results consist of the site name, the title link, and the summary snippet."
+        }
+      ],
+      "generatedAt": "2026-11-29T08:40:38.707Z"
+    }
+  },
+  "levelTests": {
+    "excel:en": {
+      "courseId": "excel",
+      "uiLang": "en",
+      "questions": [
+        {
+          "id": "lt-1",
+          "difficulty": "beginner",
+          "prompt": "In the Microsoft Excel interface, where do you view and edit the exact formula stored inside an active cell? (Note: panel labels can vary slightly by software version.)",
+          "options": [
+            "Formula Bar",
+            "Status Bar",
+            "Quick Access Toolbar",
+            "Navigation Pane"
+          ],
+          "correctAnswer": "Formula Bar"
+        },
+        {
+          "id": "lt-2",
+          "difficulty": "beginner",
+          "prompt": "Which symbol must you type first in a cell to begin any calculation or formula in Excel?",
+          "options": [
+            "Equals sign (=)",
+            "Hash symbol (#)",
+            "At symbol (@)",
+            "Dollar sign ($)"
+          ],
+          "correctAnswer": "Equals sign (=)"
+        },
+        {
+          "id": "lt-3",
+          "difficulty": "beginner",
+          "prompt": "On the Home tab (or Formulas tab, depending on your version), which button automatically inserts a SUM formula for adjacent numeric cells?",
+          "options": [
+            "AutoSum",
+            "Format Painter",
+            "Wrap Text",
+            "Merge & Center"
+          ],
+          "correctAnswer": "AutoSum"
+        },
+        {
+          "id": "lt-4",
+          "difficulty": "beginner",
+          "prompt": "When copying a formula to other cells, which symbol locks a column or row reference (for example, $A$1) so it does not shift?",
+          "options": [
+            "Dollar sign ($)",
+            "Percent sign (%)",
+            "Ampersand (&)",
+            "Asterisk (*)"
+          ],
+          "correctAnswer": "Dollar sign ($)"
+        },
+        {
+          "id": "lt-5",
+          "difficulty": "intermediate",
+          "prompt": "Which workflow on the Home tab highlights cells automatically when their values exceed a target number? (Menu names can vary slightly by version.)",
+          "options": [
+            "Conditional Formatting > Highlight Cells Rules",
+            "Insert > Recommended Charts",
+            "Data > Remove Duplicates",
+            "View > Freeze Panes"
+          ],
+          "correctAnswer": "Conditional Formatting > Highlight Cells Rules"
+        },
+        {
+          "id": "lt-6",
+          "difficulty": "intermediate",
+          "prompt": "Which modern lookup function searches a row or column for a match and includes a built-in argument for custom text if no match is found?",
+          "options": [
+            "XLOOKUP",
+            "CONCAT",
+            "SUMIF",
+            "SUBTOTAL"
+          ],
+          "correctAnswer": "XLOOKUP"
+        },
+        {
+          "id": "lt-7",
+          "difficulty": "intermediate",
+          "prompt": "To summarize a large table interactively by dragging fields into Rows, Columns, and Values areas, which tool do you select on the Insert tab?",
+          "options": [
+            "PivotTable",
+            "Sparklines",
+            "Data Validation",
+            "Flash Fill"
+          ],
+          "correctAnswer": "PivotTable"
+        },
+        {
+          "id": "lt-8",
+          "difficulty": "advanced",
+          "prompt": "In the Data tab's Get & Transform Data group (naming can vary slightly by version), which tool lets you record repeatable steps to clean and combine data from multiple files?",
+          "options": [
+            "Power Query Editor",
+            "Watch Window",
+            "Name Manager",
+            "Format Cells"
+          ],
+          "correctAnswer": "Power Query Editor"
+        },
+        {
+          "id": "lt-9",
+          "difficulty": "advanced",
+          "prompt": "Which dynamic array function extracts all rows from a range that meet one or more logical conditions and spills the results automatically?",
+          "options": [
+            "FILTER",
+            "VLOOKUP",
+            "COUNTIFS",
+            "TRIM"
+          ],
+          "correctAnswer": "FILTER"
+        },
+        {
+          "id": "lt-10",
+          "difficulty": "advanced",
+          "prompt": "Under Data > What-If Analysis (menu labels may vary slightly by version), which tool finds the exact input value needed for a formula cell to reach a specific target result?",
+          "options": [
+            "Goal Seek",
+            "Text to Columns",
+            "Remove Duplicates",
+            "Consolidate"
+          ],
+          "correctAnswer": "Goal Seek"
+        }
+      ],
+      "generatedAt": "2026-11-29T08:13:47.732Z"
+    }
+  },
+  "exams": {},
+  "examSessions": {},
+  "examCooldowns": {},
+  "certificates": {},
+  "reportCounts": {},
+  "backups": {},
+  "mistakeReports": [],
+  "feedbackList": [
+    {
+      "id": "fb_1795939499289_3vcf",
+      "rating": 5,
+      "category": "general",
+      "message": "Great free app!",
+      "uiLang": "en",
+      "createdAt": "2026-11-29T08:04:59.289Z"
+    }
+  ],
+  "errorLogs": [
+    {
+      "id": "err_1796030440559_so50",
+      "source": "api/tts",
+      "message": "{\"error\":{\"code\":404,\"message\":\"models/gemini-3.8-flash-lite-tts is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\",\"statu",
+      "createdAt": "2026-11-30T09:20:40.559Z"
+    },
+    {
+      "id": "err_1796030440424_pol6",
+      "source": "api/tts",
+      "message": "{\"error\":{\"code\":404,\"message\":\"models/gemini-3.8-flash-lite-tts is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\",\"statu",
+      "createdAt": "2026-11-30T09:20:40.425Z"
+    },
+    {
+      "id": "err_1795941593235_fvaz",
+      "source": "api/tts",
+      "message": "{\"error\":{\"code\":404,\"message\":\"models/gemini-3.8-flash-lite-tts is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\",\"statu",
+      "createdAt": "2026-11-29T08:39:53.235Z"
+    },
+    {
+      "id": "err_1795941545504_zo1h",
+      "source": "api/tts",
+      "message": "{\"error\":{\"code\":404,\"message\":\"models/gemini-3.8-flash-lite-tts is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\",\"statu",
+      "createdAt": "2026-11-29T08:39:05.504Z"
+    },
+    {
+      "id": "err_1795941542256_dums",
+      "source": "api/tts",
+      "message": "{\"error\":{\"code\":404,\"message\":\"models/gemini-3.8-flash-lite-tts is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\",\"statu",
+      "createdAt": "2026-11-29T08:39:02.256Z"
+    },
+    {
+      "id": "err_1795941535890_s6y2",
+      "source": "api/tts",
+      "message": "{\"error\":{\"code\":404,\"message\":\"models/gemini-3.8-flash-lite-tts is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\",\"statu",
+      "createdAt": "2026-11-29T08:38:55.890Z"
+    },
+    {
+      "id": "err_1795941533878_k2ax",
+      "source": "api/tts",
+      "message": "{\"error\":{\"code\":404,\"message\":\"models/gemini-3.8-flash-lite-tts is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\",\"statu",
+      "createdAt": "2026-11-29T08:38:53.878Z"
+    },
+    {
+      "id": "err_1795941508028_2zyd",
+      "source": "api/tts",
+      "message": "{\"error\":{\"code\":404,\"message\":\"models/gemini-3.8-flash-lite-tts is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\",\"statu",
+      "createdAt": "2026-11-29T08:38:28.028Z"
+    },
+    {
+      "id": "err_1795941136449_axks",
+      "source": "api/tts",
+      "message": "{\"error\":{\"code\":404,\"message\":\"models/gemini-3.8-flash-lite-tts is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\",\"statu",
+      "createdAt": "2026-11-29T08:32:16.449Z"
+    },
+    {
+      "id": "err_1795940155046_m2em",
+      "source": "api/tts",
+      "message": "{\"error\":{\"code\":404,\"message\":\"models/gemini-3.8-flash-lite-tts is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\",\"statu",
+      "createdAt": "2026-11-29T08:15:55.046Z"
+    },
+    {
+      "id": "err_1795940100662_c46w",
+      "source": "api/tts",
+      "message": "{\"error\":{\"code\":404,\"message\":\"models/gemini-3.8-flash-lite-tts is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\",\"statu",
+      "createdAt": "2026-11-29T08:15:00.662Z"
+    },
+    {
+      "id": "err_1795940052006_fjgi",
+      "source": "api/tts",
+      "message": "{\"error\":{\"code\":400,\"message\":\"Invalid JSON payload received. Unknown name \\\"speechMetadata\\\" at 'contents[0].parts[0]': Cannot find field.\\nInvalid JSON payload received. Unknown name \\\"speechConfig\\\" at 'generation_config': Cannot find f",
+      "createdAt": "2026-11-29T08:14:12.006Z"
+    },
+    {
+      "id": "err_1795939871806_k01r",
+      "source": "api/level-test/start",
+      "message": "Could not build placement test right now.",
+      "createdAt": "2026-11-29T08:11:11.806Z"
+    },
+    {
+      "id": "err_1795939603838_un75",
+      "source": "api/outline",
+      "message": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}",
+      "createdAt": "2026-11-29T08:06:43.838Z"
+    },
+    {
+      "id": "err_1795939566144_9hh3",
+      "source": "api/outline",
+      "message": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}",
+      "createdAt": "2026-11-29T08:06:06.144Z"
+    }
+  ],
+  "courseHits": {
+    "excel": 12,
+    "seo": 20,
+    "social-media-marketing": 1,
+    "video-editing": 5,
+    "power-bi": 1
+  },
+  "aiPaused": false,
+  "hiddenLessons": [],
+  "announcement": {
+    "active": false,
+    "en": "",
+    "ml": "",
+    "updatedAt": "2026-11-29T08:04:47.267Z"
+  },
+  "dailyUsage": {
+    "date": "2026-11-30",
+    "aiGenerations": 8,
+    "tutorCalls": 0,
+    "speakingCalls": 0,
+    "ttsCalls": 9
+  },
+  "pregenConfig": {
+    "paused": false,
+    "dailyCostLimitUsd": 2.5,
+    "failedItems": []
+  },
+  "timingMetrics": [
+    {
+      "route": "/api/lesson",
+      "courseId": "excel",
+      "cached": false,
+      "dbReadMs": 0,
+      "aiWriteMs": 4753,
+      "aiVerifyMs": 1759,
+      "totalMs": 10732,
+      "id": "tm_1796030804138_a78",
+      "createdAt": "2026-11-30T09:26:44.138Z"
+    },
+    {
+      "route": "/api/lesson",
+      "courseId": "seo",
+      "cached": false,
+      "dbReadMs": 0,
+      "aiWriteMs": 5344,
+      "aiVerifyMs": 2233,
+      "totalMs": 11726,
+      "id": "tm_1796030780121_t5k",
+      "createdAt": "2026-11-30T09:26:20.121Z"
+    },
+    {
+      "route": "/api/lesson/stream",
+      "courseId": "power-bi",
+      "cached": false,
+      "dbReadMs": 0,
+      "aiWriteMs": 3765,
+      "aiVerifyMs": 1103,
+      "totalMs": 8782,
+      "id": "tm_1795941492044_ch4",
+      "createdAt": "2026-11-29T08:38:12.044Z"
+    },
+    {
+      "route": "/api/lesson/stream",
+      "courseId": "video-editing",
+      "cached": false,
+      "dbReadMs": 0,
+      "aiWriteMs": 7960,
+      "aiVerifyMs": 904,
+      "totalMs": 8867,
+      "id": "tm_1795941383966_296",
+      "createdAt": "2026-11-29T08:36:23.966Z"
+    },
+    {
+      "route": "/api/outline",
+      "courseId": "video-editing",
+      "cached": false,
+      "dbReadMs": 0,
+      "aiWriteMs": 4022,
+      "aiVerifyMs": 0,
+      "totalMs": 4026,
+      "id": "tm_1795941375088_v0x",
+      "createdAt": "2026-11-29T08:36:15.088Z"
+    }
+  ],
+  "ttsDailyLimit": 500,
+  "customExams": {},
+  "examLessons": {},
+  "examQuizzes": {},
+  "examMockSessions": {},
+  "currentAffairsCache": {},
+  "examMistakeReports": []
+}

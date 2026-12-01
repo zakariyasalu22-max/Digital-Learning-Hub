@@ -1,0 +1,933 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Global Default Deny Catch-All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 1. Global Hardened Helpers
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 160 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && (
+        request.auth.token.email_verified == true ||
+        request.auth.token.firebase.sign_in_provider == 'phone'
+      );
+    }
+
+    function isOwner(uid) {
+      return isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email == 'zakariyamuhammed654@gmail.com';
+    }
+
+    function is18PlusAccount(uid) {
+      return exists(/databases/$(database)/documents/userAccounts/$(uid)) &&
+        get(/databases/$(database)/documents/userAccounts/$(uid)).data.is18Plus == true;
+    }
+
+    function isNotSuspended() {
+      return !exists(/databases/$(database)/documents/suspendedUsers/$(request.auth.uid));
+    }
+
+    function isNonEmptyStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptStr(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isBoundedList(val, maxItems) {
+      return val is list && val.size() <= maxItems && (val.size() == 0 || val[0] is string || val[0] is map);
+    }
+
+    function isBoundedStringList(val, maxItems) {
+      return val is list && val.size() <= maxItems && (val.size() == 0 || val[0] is string);
+    }
+
+    // 2. Entity Validation Helpers (Anti-Update-Gap Blueprints)
+    function isValidUserAccount(d, uid) {
+      return d.keys().hasAll(['uid', 'fullName', 'dob', 'is18Plus', 'termsAcceptedAt', 'createdAt', 'updatedAt']) &&
+        d.keys().hasOnly(['uid', 'fullName', 'dob', 'is18Plus', 'termsAcceptedAt', 'email', 'phone', 'createdAt', 'updatedAt']) &&
+        d.uid == uid &&
+        isNonEmptyStr(d.fullName, 2, 80) &&
+        isNonEmptyStr(d.dob, 10, 10) &&
+        d.dob.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        d.is18Plus is bool &&
+        isNonEmptyStr(d.termsAcceptedAt, 10, 40) &&
+        (!('email' in d) || isOptStr(d.email, 120)) &&
+        (!('phone' in d) || isOptStr(d.phone, 30)) &&
+        isNonEmptyStr(d.createdAt, 10, 40) &&
+        isNonEmptyStr(d.updatedAt, 10, 40);
+    }
+
+    function isValidLearningSync(d, uid) {
+      return d.keys().hasAll(['uid', 'updatedAt']) &&
+        d.keys().hasOnly(['uid', 'enrolledCount', 'completedCount', 'streakDays', 'badges', 'certificateIds', 'snapshotJson', 'updatedAt']) &&
+        d.uid == uid &&
+        (!('enrolledCount' in d) || (d.enrolledCount is int && d.enrolledCount >= 0 && d.enrolledCount <= 500)) &&
+        (!('completedCount' in d) || (d.completedCount is int && d.completedCount >= 0 && d.completedCount <= 5000)) &&
+        (!('streakDays' in d) || (d.streakDays is int && d.streakDays >= 0 && d.streakDays <= 36500)) &&
+        (!('badges' in d) || isBoundedList(d.badges, 40)) &&
+        (!('certificateIds' in d) || isBoundedList(d.certificateIds, 200)) &&
+        (!('snapshotJson' in d) || isOptStr(d.snapshotJson, 120000)) &&
+        isNonEmptyStr(d.updatedAt, 10, 40);
+    }
+
+    function isValidProfile(d, uid) {
+      return d.keys().hasAll(['uid', 'fullName', 'headline', 'createdAt', 'updatedAt']) &&
+        d.keys().hasOnly([
+          'uid', 'fullName', 'headline', 'about', 'location', 'photoDataUrl',
+          'skills', 'languages', 'education', 'experience', 'projects',
+          'verifiedCertIds', 'showEmail', 'showPhone', 'publicEmail', 'publicPhone',
+          'createdAt', 'updatedAt'
+        ]) &&
+        d.uid == uid &&
+        isNonEmptyStr(d.fullName, 2, 80) &&
+        isOptStr(d.headline, 140) &&
+        (!('about' in d) || isOptStr(d.about, 1500)) &&
+        (!('location' in d) || isOptStr(d.location, 100)) &&
+        (!('photoDataUrl' in d) || isOptStr(d.photoDataUrl, 220000)) &&
+        (!('skills' in d) || isBoundedList(d.skills, 25)) &&
+        (!('languages' in d) || isBoundedList(d.languages, 15)) &&
+        (!('education' in d) || isBoundedList(d.education, 15)) &&
+        (!('experience' in d) || isBoundedList(d.experience, 15)) &&
+        (!('projects' in d) || isBoundedList(d.projects, 15)) &&
+        (!('verifiedCertIds' in d) || isBoundedList(d.verifiedCertIds, 30)) &&
+        (!('showEmail' in d) || d.showEmail is bool) &&
+        (!('showPhone' in d) || d.showPhone is bool) &&
+        (!('publicEmail' in d) || (d.publicEmail == '' || (d.showEmail == true && isOptStr(d.publicEmail, 120)))) &&
+        (!('publicPhone' in d) || (d.publicPhone == '' || (d.showPhone == true && isOptStr(d.publicPhone, 30)))) &&
+        isNonEmptyStr(d.createdAt, 10, 40) &&
+        isNonEmptyStr(d.updatedAt, 10, 40);
+    }
+
+    function isValidResume(d, uid) {
+      return d.keys().hasAll(['uid', 'fileName', 'dataUrl', 'allowedEmployerUids', 'updatedAt']) &&
+        d.keys().hasOnly(['uid', 'fileName', 'dataUrl', 'allowedEmployerUids', 'updatedAt']) &&
+        d.uid == uid &&
+        isNonEmptyStr(d.fileName, 1, 120) &&
+        isNonEmptyStr(d.dataUrl, 10, 750000) &&
+        isBoundedList(d.allowedEmployerUids, 100) &&
+        isNonEmptyStr(d.updatedAt, 10, 40);
+    }
+
+    function isValidEmployer(d, uid) {
+      return d.keys().hasAll(['uid', 'companyName', 'industry', 'location', 'description', 'verificationStatus', 'createdAt', 'updatedAt']) &&
+        d.keys().hasOnly(['uid', 'companyName', 'industry', 'location', 'website', 'description', 'contactEmail', 'verificationStatus', 'createdAt', 'updatedAt']) &&
+        d.uid == uid &&
+        isNonEmptyStr(d.companyName, 2, 120) &&
+        isNonEmptyStr(d.industry, 2, 80) &&
+        isNonEmptyStr(d.location, 2, 100) &&
+        (!('website' in d) || isOptStr(d.website, 200)) &&
+        isNonEmptyStr(d.description, 10, 1500) &&
+        (!('contactEmail' in d) || isOptStr(d.contactEmail, 120)) &&
+        d.verificationStatus in ['pending', 'approved', 'rejected'] &&
+        isNonEmptyStr(d.createdAt, 10, 40) &&
+        isNonEmptyStr(d.updatedAt, 10, 40);
+    }
+
+    function isValidJob(d, jobId) {
+      return d.keys().hasAll(['jobId', 'employerUid', 'companyName', 'title', 'description', 'skills', 'location', 'isRemote', 'jobType', 'lastDate', 'status', 'createdAt', 'updatedAt']) &&
+        d.keys().hasOnly(['jobId', 'employerUid', 'companyName', 'title', 'description', 'skills', 'location', 'isRemote', 'jobType', 'salary', 'lastDate', 'status', 'createdAt', 'updatedAt']) &&
+        d.jobId == jobId &&
+        isValidId(d.employerUid) &&
+        isNonEmptyStr(d.companyName, 2, 120) &&
+        isNonEmptyStr(d.title, 3, 120) &&
+        isNonEmptyStr(d.description, 20, 3000) &&
+        isBoundedList(d.skills, 15) &&
+        isNonEmptyStr(d.location, 2, 100) &&
+        d.isRemote is bool &&
+        d.jobType in ['full_time', 'part_time', 'internship', 'freelance', 'contract'] &&
+        (!('salary' in d) || isOptStr(d.salary, 80)) &&
+        isNonEmptyStr(d.lastDate, 10, 10) &&
+        d.status in ['open', 'closed', 'removed'] &&
+        isNonEmptyStr(d.createdAt, 10, 40) &&
+        isNonEmptyStr(d.updatedAt, 10, 40);
+    }
+
+    function isValidApplication(d, appId) {
+      return d.keys().hasAll(['appId', 'jobId', 'employerUid', 'applicantUid', 'applicantName', 'status', 'createdAt', 'updatedAt']) &&
+        d.keys().hasOnly(['appId', 'jobId', 'employerUid', 'applicantUid', 'applicantName', 'headline', 'jobTitle', 'companyName', 'coverNote', 'hasResume', 'status', 'createdAt', 'updatedAt']) &&
+        d.appId == appId &&
+        isValidId(d.jobId) &&
+        isValidId(d.employerUid) &&
+        isValidId(d.applicantUid) &&
+        isNonEmptyStr(d.applicantName, 2, 80) &&
+        (!('headline' in d) || isOptStr(d.headline, 140)) &&
+        (!('jobTitle' in d) || isOptStr(d.jobTitle, 120)) &&
+        (!('companyName' in d) || isOptStr(d.companyName, 120)) &&
+        (!('coverNote' in d) || isOptStr(d.coverNote, 1000)) &&
+        (!('hasResume' in d) || d.hasResume is bool) &&
+        d.status in ['applied', 'shortlisted', 'rejected'] &&
+        isNonEmptyStr(d.createdAt, 10, 40) &&
+        isNonEmptyStr(d.updatedAt, 10, 40);
+    }
+
+    function isValidSavedJob(d) {
+      return d.keys().hasAll(['uid', 'jobId', 'createdAt']) &&
+        d.keys().hasOnly(['uid', 'jobId', 'createdAt']) &&
+        isValidId(d.uid) &&
+        isValidId(d.jobId) &&
+        isNonEmptyStr(d.createdAt, 10, 40);
+    }
+
+    function isValidConnection(d, connId) {
+      return d.keys().hasAll(['connId', 'userA', 'userB', 'requesterUid', 'status', 'createdAt', 'updatedAt']) &&
+        d.keys().hasOnly(['connId', 'userA', 'userB', 'requesterUid', 'status', 'createdAt', 'updatedAt']) &&
+        d.connId == connId &&
+        isValidId(d.userA) &&
+        isValidId(d.userB) &&
+        d.userA != d.userB &&
+        (d.requesterUid == d.userA || d.requesterUid == d.userB) &&
+        d.status in ['pending', 'accepted', 'rejected'] &&
+        isNonEmptyStr(d.createdAt, 10, 40) &&
+        isNonEmptyStr(d.updatedAt, 10, 40);
+    }
+
+    function isValidFollow(d) {
+      return d.keys().hasAll(['followerUid', 'targetUid', 'createdAt']) &&
+        d.keys().hasOnly(['followerUid', 'targetUid', 'createdAt']) &&
+        isValidId(d.followerUid) &&
+        isValidId(d.targetUid) &&
+        d.followerUid != d.targetUid &&
+        isNonEmptyStr(d.createdAt, 10, 40);
+    }
+
+    function isValidPost(d, postId) {
+      return d.keys().hasAll(['postId', 'authorUid', 'authorName', 'text', 'likeCount', 'commentCount', 'createdAt', 'updatedAt']) &&
+        d.keys().hasOnly(['postId', 'authorUid', 'authorName', 'authorHeadline', 'text', 'imageDataUrl', 'likeCount', 'commentCount', 'flagged', 'createdAt', 'updatedAt']) &&
+        d.postId == postId &&
+        isValidId(d.authorUid) &&
+        isNonEmptyStr(d.authorName, 2, 80) &&
+        (!('authorHeadline' in d) || isOptStr(d.authorHeadline, 140)) &&
+        isNonEmptyStr(d.text, 2, 1500) &&
+        (!('imageDataUrl' in d) || isOptStr(d.imageDataUrl, 280000)) &&
+        d.likeCount is int && d.likeCount >= 0 && d.likeCount <= 1000000 &&
+        d.commentCount is int && d.commentCount >= 0 && d.commentCount <= 1000000 &&
+        (!('flagged' in d) || d.flagged is bool) &&
+        isNonEmptyStr(d.createdAt, 10, 40) &&
+        isNonEmptyStr(d.updatedAt, 10, 40);
+    }
+
+    function isValidComment(d, commentId) {
+      return d.keys().hasAll(['commentId', 'authorUid', 'authorName', 'text', 'createdAt']) &&
+        d.keys().hasOnly(['commentId', 'authorUid', 'authorName', 'text', 'createdAt']) &&
+        d.commentId == commentId &&
+        isValidId(d.authorUid) &&
+        isNonEmptyStr(d.authorName, 2, 80) &&
+        isNonEmptyStr(d.text, 1, 500) &&
+        isNonEmptyStr(d.createdAt, 10, 40);
+    }
+
+    function isValidMessage(d, msgId) {
+      return d.keys().hasAll(['msgId', 'senderUid', 'senderName', 'recipientUid', 'text', 'createdAt']) &&
+        d.keys().hasOnly(['msgId', 'senderUid', 'senderName', 'recipientUid', 'text', 'createdAt']) &&
+        d.msgId == msgId &&
+        isValidId(d.senderUid) &&
+        isNonEmptyStr(d.senderName, 2, 80) &&
+        isValidId(d.recipientUid) &&
+        d.senderUid != d.recipientUid &&
+        isNonEmptyStr(d.text, 1, 1000) &&
+        isNonEmptyStr(d.createdAt, 10, 40);
+    }
+
+    function isValidNotification(d, notifId) {
+      return d.keys().hasAll(['notifId', 'recipientUid', 'actorUid', 'type', 'title', 'body', 'read', 'createdAt']) &&
+        d.keys().hasOnly(['notifId', 'recipientUid', 'actorUid', 'type', 'title', 'body', 'read', 'createdAt']) &&
+        d.notifId == notifId &&
+        isValidId(d.recipientUid) &&
+        isValidId(d.actorUid) &&
+        d.type in [
+          'connection_request', 'connection_accepted', 'job_status', 'comment', 'system',
+          'class_request', 'class_accepted', 'class_scheduled', 'class_review', 'teacher_status'
+        ] &&
+        isNonEmptyStr(d.title, 1, 120) &&
+        isNonEmptyStr(d.body, 1, 300) &&
+        d.read is bool &&
+        isNonEmptyStr(d.createdAt, 10, 40);
+    }
+
+    function isValidSafetyReport(d, reportId) {
+      return d.keys().hasAll(['reportId', 'reporterUid', 'targetType', 'targetId', 'reason', 'status', 'createdAt']) &&
+        d.keys().hasOnly(['reportId', 'reporterUid', 'targetType', 'targetId', 'reason', 'aiFlagReason', 'status', 'createdAt']) &&
+        d.reportId == reportId &&
+        isValidId(d.reporterUid) &&
+        d.targetType in ['profile', 'job', 'post', 'comment', 'message', 'teacher', 'class_note', 'teacher_review', 'teacher_message'] &&
+        isNonEmptyStr(d.targetId, 1, 180) &&
+        isNonEmptyStr(d.reason, 4, 500) &&
+        (!('aiFlagReason' in d) || isOptStr(d.aiFlagReason, 300)) &&
+        d.status in ['pending', 'resolved', 'dismissed'] &&
+        isNonEmptyStr(d.createdAt, 10, 40);
+    }
+
+    function isValidBlock(d) {
+      return d.keys().hasAll(['blockerUid', 'blockedUid', 'createdAt']) &&
+        d.keys().hasOnly(['blockerUid', 'blockedUid', 'createdAt']) &&
+        isValidId(d.blockerUid) &&
+        isValidId(d.blockedUid) &&
+        d.blockerUid != d.blockedUid &&
+        isNonEmptyStr(d.createdAt, 10, 40);
+    }
+
+    // Step 10 & Step 13 TeacherProfile Entity
+    function isValidTeacherProfile(d, uid) {
+      return d.keys().hasAll([
+          'uid', 'fullName', 'headline', 'subjects', 'languagesTaught',
+          'experienceYears', 'experienceSummary', 'qualifications',
+          'qualificationsVerificationStatus', 'classType', 'availableDays',
+          'availableTimeRange', 'timezone', 'feeDisplay', 'isFree',
+          'approvalStatus', 'verifiedBadge', 'ratingAverage', 'ratingCount',
+          'createdAt', 'updatedAt'
+        ]) &&
+        d.keys().hasOnly([
+          'uid', 'fullName', 'headline', 'photoDataUrl', 'subjects',
+          'classesTaught', 'syllabi', 'languagesTaught',
+          'experienceYears', 'experienceSummary', 'qualifications',
+          'qualificationsVerificationStatus', 'classType', 'availableDays',
+          'availableTimeRange', 'timingSlot', 'timezone', 'feeDisplay',
+          'feeAmount', 'feePeriod', 'isFree',
+          'approvalStatus', 'verifiedBadge', 'ratingAverage', 'ratingCount',
+          'createdAt', 'updatedAt'
+        ]) &&
+        d.uid == uid &&
+        isNonEmptyStr(d.fullName, 2, 80) &&
+        isNonEmptyStr(d.headline, 3, 140) &&
+        (!('photoDataUrl' in d) || isOptStr(d.photoDataUrl, 220000)) &&
+        isBoundedStringList(d.subjects, 20) && d.subjects.size() >= 1 &&
+        (!('classesTaught' in d) || isBoundedStringList(d.classesTaught, 20)) &&
+        (!('syllabi' in d) || isBoundedStringList(d.syllabi, 10)) &&
+        isBoundedStringList(d.languagesTaught, 10) && d.languagesTaught.size() >= 1 &&
+        d.experienceYears is int && d.experienceYears >= 0 && d.experienceYears <= 70 &&
+        isNonEmptyStr(d.experienceSummary, 5, 1000) &&
+        isBoundedStringList(d.qualifications, 15) &&
+        d.qualificationsVerificationStatus in ['self_declared', 'verified'] &&
+        d.classType in ['one_to_one', 'group', 'both'] &&
+        isBoundedStringList(d.availableDays, 7) && d.availableDays.size() >= 1 &&
+        isNonEmptyStr(d.availableTimeRange, 3, 60) &&
+        (!('timingSlot' in d) || d.timingSlot in ['Morning', 'Afternoon', 'Evening', 'Weekend', 'Flexible']) &&
+        isNonEmptyStr(d.timezone, 2, 60) &&
+        isNonEmptyStr(d.feeDisplay, 2, 60) &&
+        (!('feeAmount' in d) || ((d.feeAmount is int || d.feeAmount is float) && d.feeAmount >= 0 && d.feeAmount <= 100000)) &&
+        (!('feePeriod' in d) || d.feePeriod in ['per_hour', 'per_month']) &&
+        d.isFree is bool &&
+        d.approvalStatus in ['pending', 'approved', 'rejected', 'suspended'] &&
+        d.verifiedBadge is bool &&
+        (d.ratingAverage is int || d.ratingAverage is float) && d.ratingAverage >= 0 && d.ratingAverage <= 5 &&
+        d.ratingCount is int && d.ratingCount >= 0 && d.ratingCount <= 100000 &&
+        isNonEmptyStr(d.createdAt, 10, 40) &&
+        isNonEmptyStr(d.updatedAt, 10, 40);
+    }
+
+    function isValidTeacherVerificationDoc(d, uid) {
+      return d.keys().hasAll(['uid', 'docType', 'fileName', 'mimeType', 'dataUrl', 'submittedAt']) &&
+        d.keys().hasOnly(['uid', 'docType', 'fileName', 'mimeType', 'dataUrl', 'submittedAt']) &&
+        d.uid == uid &&
+        d.docType in ['id_proof', 'qualification'] &&
+        isNonEmptyStr(d.fileName, 1, 120) &&
+        d.mimeType in ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'] &&
+        isNonEmptyStr(d.dataUrl, 10, 750000) &&
+        isNonEmptyStr(d.submittedAt, 10, 40);
+    }
+
+    function isValidClassRequest(d, reqId) {
+      return d.keys().hasAll([
+          'reqId', 'teacherUid', 'teacherName', 'studentParentUid', 'requesterName',
+          'bookerMode', 'learnerName', 'learnerAgeGroup', 'subject', 'preferredTime',
+          'message', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        d.keys().hasOnly([
+          'reqId', 'teacherUid', 'teacherName', 'studentParentUid', 'requesterName',
+          'bookerMode', 'learnerName', 'learnerAgeGroup', 'subject', 'preferredTime',
+          'message', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        d.reqId == reqId &&
+        isValidId(d.teacherUid) &&
+        isNonEmptyStr(d.teacherName, 2, 80) &&
+        isValidId(d.studentParentUid) &&
+        d.teacherUid != d.studentParentUid &&
+        isNonEmptyStr(d.requesterName, 2, 80) &&
+        d.bookerMode in ['adult_self', 'child_via_parent'] &&
+        isNonEmptyStr(d.learnerName, 2, 80) &&
+        d.learnerAgeGroup in ['18_plus', 'under_18_parent_managed'] &&
+        isNonEmptyStr(d.subject, 2, 80) &&
+        isNonEmptyStr(d.preferredTime, 2, 80) &&
+        isNonEmptyStr(d.message, 4, 600) &&
+        d.status in ['pending', 'accepted', 'declined', 'cancelled'] &&
+        isNonEmptyStr(d.createdAt, 10, 40) &&
+        isNonEmptyStr(d.updatedAt, 10, 40);
+    }
+
+    function isValidTeacherChatMessage(d, msgId, reqId) {
+      return d.keys().hasAll(['msgId', 'reqId', 'senderUid', 'senderName', 'recipientUid', 'text', 'createdAt']) &&
+        d.keys().hasOnly(['msgId', 'reqId', 'senderUid', 'senderName', 'recipientUid', 'text', 'createdAt']) &&
+        d.msgId == msgId &&
+        d.reqId == reqId &&
+        isValidId(d.senderUid) &&
+        isNonEmptyStr(d.senderName, 2, 80) &&
+        isValidId(d.recipientUid) &&
+        d.senderUid != d.recipientUid &&
+        isNonEmptyStr(d.text, 1, 1000) &&
+        isNonEmptyStr(d.createdAt, 10, 40);
+    }
+
+    function isValidOnlineClass(d, classId) {
+      return d.keys().hasAll([
+          'classId', 'teacherUid', 'teacherName', 'title', 'subject', 'classType',
+          'scheduledAtIso', 'durationMinutes', 'timezone', 'meetLink',
+          'acceptedUids', 'attendedUids', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        d.keys().hasOnly([
+          'classId', 'teacherUid', 'teacherName', 'title', 'subject', 'classType',
+          'scheduledAtIso', 'durationMinutes', 'timezone', 'meetLink',
+          'acceptedUids', 'attendedUids', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        d.classId == classId &&
+        isValidId(d.teacherUid) &&
+        isNonEmptyStr(d.teacherName, 2, 80) &&
+        isNonEmptyStr(d.title, 3, 120) &&
+        isNonEmptyStr(d.subject, 2, 80) &&
+        d.classType in ['one_to_one', 'group'] &&
+        isNonEmptyStr(d.scheduledAtIso, 10, 40) &&
+        d.durationMinutes is int && d.durationMinutes >= 15 && d.durationMinutes <= 240 &&
+        isNonEmptyStr(d.timezone, 2, 60) &&
+        isNonEmptyStr(d.meetLink, 12, 260) &&
+        d.meetLink.matches('^https://([a-z0-9-]+\\.)?(meet\\.google\\.com|zoom\\.us)/.*$') &&
+        isBoundedStringList(d.acceptedUids, 50) &&
+        isBoundedStringList(d.attendedUids, 50) &&
+        d.status in ['scheduled', 'rescheduled', 'completed', 'cancelled'] &&
+        isNonEmptyStr(d.createdAt, 10, 40) &&
+        isNonEmptyStr(d.updatedAt, 10, 40);
+    }
+
+    function isValidClassNote(d, noteId, classId) {
+      return d.keys().hasAll(['noteId', 'classId', 'authorUid', 'authorName', 'title', 'text', 'participantUids', 'createdAt']) &&
+        d.keys().hasOnly(['noteId', 'classId', 'authorUid', 'authorName', 'title', 'text', 'fileName', 'mimeType', 'fileDataUrl', 'participantUids', 'createdAt']) &&
+        d.noteId == noteId &&
+        d.classId == classId &&
+        isValidId(d.authorUid) &&
+        isNonEmptyStr(d.authorName, 2, 80) &&
+        isNonEmptyStr(d.title, 2, 120) &&
+        isNonEmptyStr(d.text, 1, 3000) &&
+        (!('fileName' in d) || isOptStr(d.fileName, 120)) &&
+        (!('mimeType' in d) || d.mimeType in ['', 'application/pdf', 'text/plain', 'text/markdown', 'image/png', 'image/jpeg']) &&
+        (!('fileDataUrl' in d) || isOptStr(d.fileDataUrl, 450000)) &&
+        isBoundedStringList(d.participantUids, 52) &&
+        isNonEmptyStr(d.createdAt, 10, 40);
+    }
+
+    function isValidTeacherReview(d, reviewId) {
+      return d.keys().hasAll(['reviewId', 'teacherUid', 'reviewerUid', 'reviewerName', 'classId', 'rating', 'comment', 'createdAt']) &&
+        d.keys().hasOnly(['reviewId', 'teacherUid', 'reviewerUid', 'reviewerName', 'classId', 'rating', 'comment', 'createdAt']) &&
+        d.reviewId == reviewId &&
+        isValidId(d.teacherUid) &&
+        isValidId(d.reviewerUid) &&
+        d.teacherUid != d.reviewerUid &&
+        isNonEmptyStr(d.reviewerName, 2, 80) &&
+        isValidId(d.classId) &&
+        d.rating is int && d.rating >= 1 && d.rating <= 5 &&
+        isNonEmptyStr(d.comment, 4, 600) &&
+        isNonEmptyStr(d.createdAt, 10, 40);
+    }
+
+    function isValidSuspendedUser(d, uid) {
+      return d.keys().hasAll(['uid', 'reason', 'suspendedBy', 'createdAt']) &&
+        d.keys().hasOnly(['uid', 'reason', 'suspendedBy', 'createdAt']) &&
+        d.uid == uid &&
+        isNonEmptyStr(d.reason, 3, 300) &&
+        isNonEmptyStr(d.suspendedBy, 1, 128) &&
+        isNonEmptyStr(d.createdAt, 10, 40);
+    }
+
+    // 3. Collection Rules
+    match /test/connection {
+      allow get: if true;
+    }
+
+    match /siteConfig/{docId} {
+      allow get: if isValidId(docId);
+      allow create, update, delete: if isValidId(docId) && isAdmin();
+    }
+
+    // Suspended Users Registry (Self can check own status; ONLY Admin can list or mutate)
+    match /suspendedUsers/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isValidId(uid) && isAdmin() && isValidSuspendedUser(incoming(), uid);
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+
+    // Private PII Account Info (Strictly Owner or Admin; zero list queries)
+    match /userAccounts/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow create: if isValidId(uid) && isOwner(uid) && isValidUserAccount(incoming(), uid);
+      allow update: if isValidId(uid) && isValidUserAccount(incoming(), uid) && (
+        isAdmin() ||
+        (isOwner(uid) &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'dob', 'is18Plus', 'email', 'phone', 'updatedAt']))
+      );
+      allow delete: if isValidId(uid) && (isOwner(uid) || isAdmin());
+    }
+
+    // Synced Device Learning Progress (Strictly Owner or Admin)
+    match /userLearningSync/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow create: if isValidId(uid) && isOwner(uid) && isValidLearningSync(incoming(), uid);
+      allow update: if isValidId(uid) && isOwner(uid) && isValidLearningSync(incoming(), uid) &&
+        incoming().uid == existing().uid;
+      allow delete: if isValidId(uid) && (isOwner(uid) || isAdmin());
+    }
+
+    // 18+ Professional Profiles (No private PII; verified signed-in users can browse)
+    match /profiles/{uid} {
+      allow get: if isValidId(uid) && isVerifiedUser();
+      allow list: if isVerifiedUser() && existing().uid is string;
+      allow create: if isValidId(uid) && isOwner(uid) && isNotSuspended() &&
+        isValidProfile(incoming(), uid) && is18PlusAccount(uid);
+      allow update: if isValidId(uid) && isValidProfile(incoming(), uid) && (
+        isAdmin() ||
+        (isOwner(uid) && isNotSuspended() &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'fullName', 'headline', 'about', 'location', 'photoDataUrl',
+            'skills', 'languages', 'education', 'experience', 'projects',
+            'verifiedCertIds', 'showEmail', 'showPhone', 'publicEmail', 'publicPhone', 'updatedAt'
+          ]))
+      );
+      allow delete: if isValidId(uid) && (isOwner(uid) || isAdmin());
+    }
+
+    // Confidential Resumes (Only Owner, Admin, or Employers explicitly applied to)
+    match /profileResumes/{uid} {
+      allow get: if isValidId(uid) && (
+        isOwner(uid) ||
+        isAdmin() ||
+        (isVerifiedUser() && request.auth.uid in existing().allowedEmployerUids)
+      );
+      allow create: if isValidId(uid) && isOwner(uid) && isNotSuspended() &&
+        isValidResume(incoming(), uid) && is18PlusAccount(uid);
+      allow update: if isValidId(uid) && isOwner(uid) && isNotSuspended() &&
+        isValidResume(incoming(), uid) && incoming().uid == existing().uid;
+      allow delete: if isValidId(uid) && (isOwner(uid) || isAdmin());
+    }
+
+    // Employers (Owner creates as 'pending'; ONLY Admin can approve/reject)
+    match /employers/{uid} {
+      allow get: if isValidId(uid) && isVerifiedUser();
+      allow list: if isVerifiedUser() && (isAdmin() || existing().uid == request.auth.uid || existing().verificationStatus == 'approved');
+      allow create: if isValidId(uid) && isOwner(uid) && isNotSuspended() && isValidEmployer(incoming(), uid) &&
+        incoming().verificationStatus == 'pending' && is18PlusAccount(uid);
+      allow update: if isValidId(uid) && isValidEmployer(incoming(), uid) && (
+        (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['verificationStatus', 'updatedAt'])) ||
+        (isOwner(uid) && isNotSuspended() &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().verificationStatus == existing().verificationStatus &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['companyName', 'industry', 'location', 'website', 'description', 'contactEmail', 'updatedAt']))
+      );
+      allow delete: if isValidId(uid) && (isOwner(uid) || isAdmin());
+    }
+
+    // Jobs (Only Admin-approved employers may create)
+    match /jobs/{jobId} {
+      allow get: if isValidId(jobId) && isVerifiedUser();
+      allow list: if isVerifiedUser() && (existing().status == 'open' || existing().employerUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(jobId) && isVerifiedUser() && isNotSuspended() && isValidJob(incoming(), jobId) &&
+        incoming().employerUid == request.auth.uid &&
+        incoming().status == 'open' &&
+        get(/databases/$(database)/documents/employers/$(request.auth.uid)).data.verificationStatus == 'approved';
+      allow update: if isValidId(jobId) && isValidJob(incoming(), jobId) && (
+        (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+        (isVerifiedUser() && isNotSuspended() &&
+          existing().employerUid == request.auth.uid &&
+          existing().status != 'removed' &&
+          incoming().employerUid == existing().employerUid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'skills', 'location', 'isRemote', 'jobType', 'salary', 'lastDate', 'status', 'updatedAt']) &&
+          incoming().status in ['open', 'closed'])
+      );
+      allow delete: if isValidId(jobId) && (isAdmin() || (isVerifiedUser() && existing().employerUid == request.auth.uid));
+    }
+
+    // Job Applications
+    match /jobApplications/{appId} {
+      allow get: if isValidId(appId) && isVerifiedUser() && (
+        existing().applicantUid == request.auth.uid ||
+        existing().employerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isVerifiedUser() && (
+        existing().applicantUid == request.auth.uid ||
+        existing().employerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow create: if isValidId(appId) && isVerifiedUser() && isNotSuspended() && isValidApplication(incoming(), appId) &&
+        incoming().applicantUid == request.auth.uid &&
+        incoming().status == 'applied' &&
+        is18PlusAccount(request.auth.uid) &&
+        exists(/databases/$(database)/documents/jobs/$(incoming().jobId)) &&
+        get(/databases/$(database)/documents/jobs/$(incoming().jobId)).data.status == 'open' &&
+        get(/databases/$(database)/documents/jobs/$(incoming().jobId)).data.employerUid == incoming().employerUid;
+      allow update: if isValidId(appId) && isValidApplication(incoming(), appId) && (
+        isAdmin() ||
+        (isVerifiedUser() && isNotSuspended() &&
+          existing().employerUid == request.auth.uid &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+          incoming().status in ['shortlisted', 'rejected'])
+      );
+      allow delete: if isValidId(appId) && (isAdmin() || (isVerifiedUser() && existing().applicantUid == request.auth.uid));
+    }
+
+    // Saved Jobs
+    match /savedJobs/{savedId} {
+      allow get: if isValidId(savedId) && isVerifiedUser() && existing().uid == request.auth.uid;
+      allow list: if isVerifiedUser() && existing().uid == request.auth.uid;
+      allow create: if isValidId(savedId) && isVerifiedUser() && isNotSuspended() && isValidSavedJob(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        exists(/databases/$(database)/documents/jobs/$(incoming().jobId));
+      allow delete: if isValidId(savedId) && isVerifiedUser() && existing().uid == request.auth.uid;
+    }
+
+    // Connections
+    match /connections/{connId} {
+      allow get: if isValidId(connId) && isVerifiedUser() && (existing().userA == request.auth.uid || existing().userB == request.auth.uid);
+      allow list: if isVerifiedUser() && (existing().userA == request.auth.uid || existing().userB == request.auth.uid);
+      allow create: if isValidId(connId) && isVerifiedUser() && isNotSuspended() && isValidConnection(incoming(), connId) &&
+        incoming().requesterUid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        is18PlusAccount(request.auth.uid);
+      allow update: if isValidId(connId) && isVerifiedUser() && isNotSuspended() &&
+        is18PlusAccount(request.auth.uid) &&
+        isValidConnection(incoming(), connId) &&
+        (existing().userA == request.auth.uid || existing().userB == request.auth.uid) &&
+        existing().requesterUid != request.auth.uid &&
+        existing().status == 'pending' &&
+        incoming().status in ['accepted', 'rejected'] &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(connId) && isVerifiedUser() && (existing().userA == request.auth.uid || existing().userB == request.auth.uid);
+    }
+
+    // Follows
+    match /follows/{followId} {
+      allow get: if isValidId(followId) && isVerifiedUser();
+      allow list: if isVerifiedUser() && (existing().followerUid == request.auth.uid || existing().targetUid == request.auth.uid);
+      allow create: if isValidId(followId) && isVerifiedUser() && isNotSuspended() && isValidFollow(incoming()) &&
+        incoming().followerUid == request.auth.uid;
+      allow delete: if isValidId(followId) && isVerifiedUser() && existing().followerUid == request.auth.uid;
+    }
+
+    // Community Feed Posts + Likes & Comments
+    match /posts/{postId} {
+      allow get: if isValidId(postId) && isVerifiedUser();
+      allow list: if isVerifiedUser() && existing().postId is string;
+      allow create: if isValidId(postId) && isVerifiedUser() && isNotSuspended() && isValidPost(incoming(), postId) &&
+        incoming().authorUid == request.auth.uid &&
+        incoming().likeCount == 0 &&
+        incoming().commentCount == 0 &&
+        is18PlusAccount(request.auth.uid);
+      allow update: if isValidId(postId) && isValidPost(incoming(), postId) && (
+        isAdmin() ||
+        (isVerifiedUser() && isNotSuspended() &&
+          existing().authorUid == request.auth.uid &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['text', 'updatedAt'])) ||
+        (isVerifiedUser() && isNotSuspended() &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['likeCount', 'updatedAt']) &&
+          ((incoming().likeCount == existing().likeCount + 1 &&
+            existsAfter(/databases/$(database)/documents/posts/$(postId)/likes/$(request.auth.uid))) ||
+           (incoming().likeCount == existing().likeCount - 1 &&
+            !existsAfter(/databases/$(database)/documents/posts/$(postId)/likes/$(request.auth.uid))))) ||
+        (isVerifiedUser() && isNotSuspended() &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['commentCount', 'updatedAt']) &&
+          incoming().commentCount == existing().commentCount + 1)
+      );
+      allow delete: if isValidId(postId) && (isAdmin() || (isVerifiedUser() && existing().authorUid == request.auth.uid));
+
+      match /likes/{uid} {
+        allow get: if isValidId(postId) && isValidId(uid) && isVerifiedUser();
+        allow list: if isVerifiedUser() && existing().uid is string;
+        allow create: if isValidId(postId) && isValidId(uid) && isOwner(uid) && isNotSuspended() &&
+          incoming().keys().hasAll(['uid', 'createdAt']) &&
+          incoming().keys().hasOnly(['uid', 'createdAt']) &&
+          incoming().uid == uid &&
+          exists(/databases/$(database)/documents/posts/$(postId));
+        allow delete: if isValidId(postId) && isValidId(uid) && isOwner(uid);
+      }
+
+      match /comments/{commentId} {
+        allow get: if isValidId(postId) && isValidId(commentId) && isVerifiedUser();
+        allow list: if isVerifiedUser() && existing().commentId is string;
+        allow create: if isValidId(postId) && isValidId(commentId) && isVerifiedUser() && isNotSuspended() &&
+          isValidComment(incoming(), commentId) &&
+          incoming().authorUid == request.auth.uid &&
+          exists(/databases/$(database)/documents/posts/$(postId));
+        allow delete: if isValidId(postId) && isValidId(commentId) && (
+          isAdmin() || (isVerifiedUser() && existing().authorUid == request.auth.uid)
+        );
+      }
+    }
+
+    // Private 1-on-1 Chat Messages (Master Gate: Requires ACCEPTED Connection)
+    match /chats/{connId}/messages/{msgId} {
+      allow get: if isValidId(connId) && isValidId(msgId) && isVerifiedUser() &&
+        get(/databases/$(database)/documents/connections/$(connId)).data.status == 'accepted' &&
+        (get(/databases/$(database)/documents/connections/$(connId)).data.userA == request.auth.uid ||
+         get(/databases/$(database)/documents/connections/$(connId)).data.userB == request.auth.uid);
+      allow list: if isVerifiedUser() &&
+        (existing().senderUid == request.auth.uid || existing().recipientUid == request.auth.uid);
+      allow create: if isValidId(connId) && isValidId(msgId) && isVerifiedUser() && isNotSuspended() &&
+        is18PlusAccount(request.auth.uid) &&
+        isValidMessage(incoming(), msgId) &&
+        incoming().senderUid == request.auth.uid &&
+        get(/databases/$(database)/documents/connections/$(connId)).data.status == 'accepted' &&
+        (get(/databases/$(database)/documents/connections/$(connId)).data.userA == request.auth.uid ||
+         get(/databases/$(database)/documents/connections/$(connId)).data.userB == request.auth.uid) &&
+        (get(/databases/$(database)/documents/connections/$(connId)).data.userA == incoming().recipientUid ||
+         get(/databases/$(database)/documents/connections/$(connId)).data.userB == incoming().recipientUid);
+      allow delete: if isValidId(connId) && isValidId(msgId) && (
+        isAdmin() || (isVerifiedUser() && existing().senderUid == request.auth.uid)
+      );
+    }
+
+    // Notifications
+    match /notifications/{notifId} {
+      allow get: if isValidId(notifId) && isVerifiedUser() && existing().recipientUid == request.auth.uid;
+      allow list: if isVerifiedUser() && existing().recipientUid == request.auth.uid;
+      allow create: if isValidId(notifId) && isVerifiedUser() && isNotSuspended() && isValidNotification(incoming(), notifId) &&
+        incoming().actorUid == request.auth.uid &&
+        incoming().read == false;
+      allow update: if isValidId(notifId) && isVerifiedUser() && isValidNotification(incoming(), notifId) &&
+        existing().recipientUid == request.auth.uid &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+      allow delete: if isValidId(notifId) && (isAdmin() || (isVerifiedUser() && existing().recipientUid == request.auth.uid));
+    }
+
+    // Safety Reports
+    match /safetyReports/{reportId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(reportId) && isVerifiedUser() && isNotSuspended() && isValidSafetyReport(incoming(), reportId) &&
+        incoming().reporterUid == request.auth.uid &&
+        incoming().status == 'pending';
+      allow update: if isValidId(reportId) && isAdmin() && isValidSafetyReport(incoming(), reportId) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isValidId(reportId) && isAdmin();
+    }
+
+    // User Blocks
+    match /userBlocks/{blockId} {
+      allow get: if isValidId(blockId) && isVerifiedUser() && existing().blockerUid == request.auth.uid;
+      allow list: if isVerifiedUser() && existing().blockerUid == request.auth.uid;
+      allow create: if isValidId(blockId) && isVerifiedUser() && isValidBlock(incoming()) &&
+        incoming().blockerUid == request.auth.uid;
+      allow delete: if isValidId(blockId) && isVerifiedUser() && existing().blockerUid == request.auth.uid;
+    }
+
+    // --- Step 10: Teacher Connect Collections ---
+
+    // Teacher Directory Profiles (Public approved browse; mandatory re-approval on key edits; ONLY Admin approves/verifies)
+    match /teacherProfiles/{uid} {
+      allow get: if isValidId(uid) && (
+        existing().approvalStatus == 'approved' ||
+        isOwner(uid) ||
+        isAdmin()
+      );
+      allow list: if existing().approvalStatus == 'approved' ||
+        (isVerifiedUser() && existing().uid == request.auth.uid) ||
+        isAdmin();
+      allow create: if isValidId(uid) && isOwner(uid) && isNotSuspended() &&
+        isValidTeacherProfile(incoming(), uid) &&
+        is18PlusAccount(uid) &&
+        incoming().approvalStatus == 'pending' &&
+        incoming().verifiedBadge == false &&
+        incoming().qualificationsVerificationStatus == 'self_declared' &&
+        incoming().ratingAverage == 0 &&
+        incoming().ratingCount == 0;
+      allow update: if isValidId(uid) && isValidTeacherProfile(incoming(), uid) && (
+        (isAdmin() &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'approvalStatus', 'verifiedBadge', 'qualificationsVerificationStatus', 'updatedAt'
+          ])) ||
+        (isOwner(uid) && isNotSuspended() &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().verifiedBadge == existing().verifiedBadge &&
+          incoming().qualificationsVerificationStatus == existing().qualificationsVerificationStatus &&
+          incoming().ratingAverage == existing().ratingAverage &&
+          incoming().ratingCount == existing().ratingCount &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'fullName', 'headline', 'photoDataUrl', 'subjects', 'classesTaught', 'syllabi',
+            'languagesTaught', 'experienceYears', 'experienceSummary', 'qualifications', 'classType',
+            'availableDays', 'availableTimeRange', 'timingSlot', 'timezone',
+            'feeDisplay', 'feeAmount', 'feePeriod', 'isFree', 'approvalStatus', 'updatedAt'
+          ]) &&
+          ((incoming().diff(existing()).affectedKeys().hasAny(['subjects', 'classesTaught', 'syllabi', 'qualifications']) &&
+            incoming().approvalStatus == 'pending') ||
+           (!incoming().diff(existing()).affectedKeys().hasAny(['subjects', 'classesTaught', 'syllabi', 'qualifications']) &&
+            incoming().approvalStatus == existing().approvalStatus))) ||
+        (isVerifiedUser() && isNotSuspended() &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().ratingCount == existing().ratingCount + 1 &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['ratingAverage', 'ratingCount', 'updatedAt']) &&
+          !exists(/databases/$(database)/documents/teacherReviews/$(uid + '_' + request.auth.uid)) &&
+          existsAfter(/databases/$(database)/documents/teacherReviews/$(uid + '_' + request.auth.uid)))
+      );
+      allow delete: if isValidId(uid) && (isOwner(uid) || isAdmin());
+    }
+
+    // Private Teacher Verification Documents (Strictly Owner & Admin; deleted immediately after review)
+    match /teacherVerifications/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isValidId(uid) && isOwner(uid) && isNotSuspended() &&
+        isValidTeacherVerificationDoc(incoming(), uid) && is18PlusAccount(uid);
+      allow delete: if isValidId(uid) && (isOwner(uid) || isAdmin());
+    }
+
+    // Class Requests (18+ adult learner or Parent/Guardian for child; no teacher-child direct chat)
+    match /classRequests/{reqId} {
+      allow get: if isValidId(reqId) && isVerifiedUser() && (
+        existing().teacherUid == request.auth.uid ||
+        existing().studentParentUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isVerifiedUser() && (
+        existing().teacherUid == request.auth.uid ||
+        existing().studentParentUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow create: if isValidId(reqId) && isVerifiedUser() && isNotSuspended() &&
+        isValidClassRequest(incoming(), reqId) &&
+        incoming().studentParentUid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        is18PlusAccount(request.auth.uid) &&
+        exists(/databases/$(database)/documents/teacherProfiles/$(incoming().teacherUid)) &&
+        get(/databases/$(database)/documents/teacherProfiles/$(incoming().teacherUid)).data.approvalStatus == 'approved';
+      allow update: if isValidId(reqId) && isValidClassRequest(incoming(), reqId) && (
+        isAdmin() ||
+        (isVerifiedUser() && isNotSuspended() &&
+          existing().status in ['pending', 'accepted'] &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+          ((existing().teacherUid == request.auth.uid && existing().status == 'pending' && incoming().status in ['accepted', 'declined']) ||
+           ((existing().teacherUid == request.auth.uid || existing().studentParentUid == request.auth.uid) && incoming().status == 'cancelled')))
+      );
+      allow delete: if isValidId(reqId) && (
+        isAdmin() || (isVerifiedUser() && existing().studentParentUid == request.auth.uid && existing().status == 'pending')
+      );
+    }
+
+    // Teacher Connect Accepted-Only Chat (Master Gate: Requires ACCEPTED Class Request)
+    match /teacherChats/{reqId}/messages/{msgId} {
+      allow get: if isValidId(reqId) && isValidId(msgId) && isVerifiedUser() &&
+        get(/databases/$(database)/documents/classRequests/$(reqId)).data.status == 'accepted' &&
+        (get(/databases/$(database)/documents/classRequests/$(reqId)).data.teacherUid == request.auth.uid ||
+         get(/databases/$(database)/documents/classRequests/$(reqId)).data.studentParentUid == request.auth.uid);
+      allow list: if isVerifiedUser() &&
+        (existing().senderUid == request.auth.uid || existing().recipientUid == request.auth.uid);
+      allow create: if isValidId(reqId) && isValidId(msgId) && isVerifiedUser() && isNotSuspended() &&
+        isValidTeacherChatMessage(incoming(), msgId, reqId) &&
+        incoming().senderUid == request.auth.uid &&
+        get(/databases/$(database)/documents/classRequests/$(reqId)).data.status == 'accepted' &&
+        (get(/databases/$(database)/documents/classRequests/$(reqId)).data.teacherUid == request.auth.uid ||
+         get(/databases/$(database)/documents/classRequests/$(reqId)).data.studentParentUid == request.auth.uid) &&
+        (get(/databases/$(database)/documents/classRequests/$(reqId)).data.teacherUid == incoming().recipientUid ||
+         get(/databases/$(database)/documents/classRequests/$(reqId)).data.studentParentUid == incoming().recipientUid);
+      allow delete: if isValidId(reqId) && isValidId(msgId) && (
+        isAdmin() || (isVerifiedUser() && existing().senderUid == request.auth.uid)
+      );
+    }
+
+    // Online Classes & Notes (Meet/Zoom links visible ONLY to teacher or acceptedUids or Admin)
+    match /onlineClasses/{classId} {
+      allow get: if isValidId(classId) && isVerifiedUser() && (
+        existing().teacherUid == request.auth.uid ||
+        request.auth.uid in existing().acceptedUids ||
+        isAdmin()
+      );
+      allow list: if isVerifiedUser() && (
+        existing().teacherUid == request.auth.uid ||
+        request.auth.uid in existing().acceptedUids ||
+        isAdmin()
+      );
+      allow create: if isValidId(classId) && isVerifiedUser() && isNotSuspended() &&
+        isValidOnlineClass(incoming(), classId) &&
+        incoming().teacherUid == request.auth.uid &&
+        incoming().status == 'scheduled' &&
+        incoming().attendedUids.size() == 0 &&
+        get(/databases/$(database)/documents/teacherProfiles/$(request.auth.uid)).data.approvalStatus == 'approved';
+      allow update: if isValidId(classId) && isValidOnlineClass(incoming(), classId) && (
+        isAdmin() ||
+        (isVerifiedUser() && isNotSuspended() &&
+          existing().teacherUid == request.auth.uid &&
+          existing().status != 'cancelled' &&
+          incoming().teacherUid == existing().teacherUid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'scheduledAtIso', 'durationMinutes', 'timezone', 'meetLink',
+            'acceptedUids', 'attendedUids', 'status', 'updatedAt'
+          ]))
+      );
+      allow delete: if isValidId(classId) && (
+        isAdmin() || (isVerifiedUser() && existing().teacherUid == request.auth.uid)
+      );
+
+      match /notes/{noteId} {
+        allow get: if isValidId(classId) && isValidId(noteId) && isVerifiedUser() && (
+          get(/databases/$(database)/documents/onlineClasses/$(classId)).data.teacherUid == request.auth.uid ||
+          request.auth.uid in get(/databases/$(database)/documents/onlineClasses/$(classId)).data.acceptedUids ||
+          isAdmin()
+        );
+        allow list: if isVerifiedUser() && existing().classId == classId && (
+          existing().authorUid == request.auth.uid ||
+          request.auth.uid in existing().participantUids ||
+          isAdmin()
+        );
+        allow create: if isValidId(classId) && isValidId(noteId) && isVerifiedUser() && isNotSuspended() &&
+          isValidClassNote(incoming(), noteId, classId) &&
+          incoming().authorUid == request.auth.uid &&
+          exists(/databases/$(database)/documents/onlineClasses/$(classId)) &&
+          (get(/databases/$(database)/documents/onlineClasses/$(classId)).data.teacherUid == request.auth.uid ||
+           request.auth.uid in get(/databases/$(database)/documents/onlineClasses/$(classId)).data.acceptedUids);
+        allow delete: if isValidId(classId) && isValidId(noteId) && (
+          isAdmin() || (isVerifiedUser() && existing().authorUid == request.auth.uid)
+        );
+      }
+    }
+
+    // Teacher Reviews (Strictly ONCE per teacher via deterministic ID, ONLY by attended student/parent)
+    match /teacherReviews/{reviewId} {
+      allow get: if isValidId(reviewId) && isVerifiedUser();
+      allow list: if isVerifiedUser() && existing().reviewId is string;
+      allow create: if isValidId(reviewId) && isVerifiedUser() && isNotSuspended() &&
+        isValidTeacherReview(incoming(), reviewId) &&
+        incoming().reviewerUid == request.auth.uid &&
+        reviewId == (incoming().teacherUid + '_' + request.auth.uid) &&
+        exists(/databases/$(database)/documents/onlineClasses/$(incoming().classId)) &&
+        get(/databases/$(database)/documents/onlineClasses/$(incoming().classId)).data.teacherUid == incoming().teacherUid &&
+        request.auth.uid in get(/databases/$(database)/documents/onlineClasses/$(incoming().classId)).data.attendedUids;
+      allow delete: if isValidId(reviewId) && (isAdmin() || (isVerifiedUser() && existing().reviewerUid == request.auth.uid));
+    }
+  }
+}
